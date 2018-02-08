@@ -36,7 +36,6 @@
             </ul>
         </li>
         @endgrant
-
         @foreach(Module::getOrdered() as $module)
             @include($module->alias.'::backend.nav')
         @endforeach
