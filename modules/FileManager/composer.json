@@ -1,0 +1,19 @@
+{
+    "name": "rdev/file-manager",
+    "type": "mms-module",
+    "license": "properiarty",
+    "authors": [
+        {
+            "name": "Rdev",
+            "email": "rdev@rdev.pl"
+        }
+    ],
+    "require": {
+        "rdev/mms-installer": "^1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\FileManager\\": ""
+        }
+    }
+}

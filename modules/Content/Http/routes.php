@@ -1,0 +1,40 @@
+<?php
+
+Route::group([
+    'middleware' => ['web', 'auth:backend'],
+    'prefix'     => 'content',
+    'as'         => 'backend.content.',
+    'namespace'  => 'Modules\Content\Http\Controllers\Backend',
+    'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
+], function() {
+    Route::resource('tree', 'TreeController')->except(['show']);
+    Route::post('tree/position', 'TreeController@position')->name('tree.position');
+
+    Route::group([
+        'prefix' => 'content',
+        'as' => 'content.',
+    ], function () {
+        Route::get('{tree_id?}', 'ContentController@index')->name('index');
+        Route::get('{tree_id}/{type}/{space}/create', 'ContentController@create')->name('create');
+        Route::get('{tree_id}/{content_id}', 'ContentController@edit')->name('edit');
+        Route::put('{tree_id}/{content_id}', 'ContentController@update')->name('update');
+        Route::post('position', 'ContentController@position')->name('position');
+        Route::get('status/{content_id}/{is_active}', 'ContentController@status')->name('status');
+        Route::get('{tree_id}/{content_id}/duplicate', 'ContentController@duplicate')->name('duplicate');
+        Route::delete('{tree_id}/{content_id}', 'ContentController@destroy')->name('destroy');
+    });
+});
+
+Route::group([
+    'middleware' => ['web', 'frontend.domain'],
+    'prefix'     => '{lang}/content',
+    'as'         => 'frontend.content.',
+], function() {
+    Route::group([
+        'prefix'     => 'type',
+        'as'         => 'type.',
+        'namespace'  => 'Modules\Content\Http\Controllers\Types',
+    ], function() {
+        Route::post('contact-form', 'ComponentContactFormController@send')->name('contact-form');
+    });
+});

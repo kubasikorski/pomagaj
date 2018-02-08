@@ -1,0 +1,20 @@
+{
+    "name": "rdev/mms-module-content",
+    "description": "MMS Content Module",
+    "type": "mms-module",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Rdev",
+            "email": "rdev@rdev.pl"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Modules\\Content\\": ""
+        }
+    },
+    "require": {
+        "rdev/mms-installer": "^1.0"
+    }
+}

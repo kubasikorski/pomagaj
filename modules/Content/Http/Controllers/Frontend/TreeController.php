@@ -1,0 +1,135 @@
+<?php
+
+namespace Modules\Content\Http\Controllers\Frontend;
+
+use App\Http\Controllers\Frontend\Controller;
+use Illuminate\Support\Collection;
+use Modules\Content\Entities\Content;
+use Modules\Content\Entities\Tree;
+
+/**
+ * Class TreeController
+ * @package Modules\Content\Http\Controllers\Frontend
+ */
+class TreeController extends Controller
+{
+    /**
+     * @param int $id
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector|\Illuminate\View\View|void
+     */
+    public function render($id)
+    {
+        $data = [];
+
+        /** @var Tree $node */
+        $node = self::getNode($id);
+
+
+        if ($node->redirect) {
+            return redirect(murl(\App::getLocale(), $node->redirect));
+        }
+
+        /** @var Collection $breadcrumbs */
+        $breadcrumbs = self::getBreadcrumbs($node);
+
+        return self::display('content::frontend.templates.'.$node->template, [
+            'node'        => $node,
+            'breadcrumbs' => $breadcrumbs,
+            'content'     => self::getContent($node),
+        ]);
+    }
+
+    /**
+     * @param int $id
+     * @return Tree|\Illuminate\Database\Eloquent\Model
+     */
+    public static function getNode($id)
+    {
+        return Tree::active()
+            ->select([
+                'id',
+                'title',
+                '_lft',
+                '_rgt',
+                'parent_id',
+                'deleted_at',
+                'template',
+                'redirect',
+            ])
+            ->findOrFail($id);
+    }
+
+    /**
+     * @param Tree $node
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public static function getBreadcrumbs(Tree $node)
+    {
+        $breadcrumbs = $node
+            ->ancestors()
+            ->with([
+                'url' => function ($query) {
+                    $query->select(['url', 'model_id']);
+                },
+            ])
+            ->get(['id', 'title', 'parent_id', '_lft', '_rgt']);
+        $breadcrumbs->push($node);
+
+        return $breadcrumbs;
+    }
+
+    /**
+     * @param Tree $node
+     * @return \stdClass
+     */
+    public static function getContent(Tree $node)
+    {
+        $content = new \stdClass();
+        $types = config('content.types');
+        $template = collect(config('content.templates'))->first(function ($item) use ($node) {
+            return $item['slug'] == $node->template;
+        });
+
+        if ($template) {
+            foreach ($template['spaces'] as $space) {
+                $content->{$space['slug']} = $node->contents()
+                    ->active()
+                    ->where('space', $space['slug'])
+                    ->whereIn('type', $space['types'])
+                    ->with([
+                        'file'  => function ($query) {
+                            $query->select('id', 'hash', 'file_name', 'title');
+                        },
+                        'files' => function ($query) {
+                            $query->select('id', 'hash', 'file_name', 'size');
+                        }
+                    ])
+                    ->orderBy('position')
+                    ->get();
+            }
+        }
+
+        return $content;
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public static function getTreeNav()
+    {
+        return Tree::active()
+            ->visible()
+            ->defaultOrder()
+            ->domainLocale()
+            ->with(
+                [
+                    'url' => function ($query) {
+                        $query->select(['url', 'model_id']);
+                    },
+                ],
+                'children.url'
+            )
+            ->get(['id', 'title', 'parent_id', '_lft', '_rgt', 'is_home'])
+            ->toTree();
+    }
+}
