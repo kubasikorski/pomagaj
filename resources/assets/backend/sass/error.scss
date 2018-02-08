@@ -1,0 +1,96 @@
+$brand-primary: #12AFCB;
+
+
+html, body {
+  background-color: #fff;
+  color: $brand-primary;
+  font-family: aktiv-grotesk, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue;
+  height: 100vh;
+  margin: 0;
+  min-width: 320px;
+}
+
+.container {
+  align-items: center;
+  display: flex;
+  height: 100vh;
+  justify-content: center;
+  position: relative;
+}
+
+.content {
+  text-align: center;
+}
+
+.header {
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 60px;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.sub-header {
+  font-size: 24px;
+  line-height: 46px;
+}
+
+.context {
+  font-size: 16px;
+  line-height: 27px;
+}
+
+.buttons-container {
+  margin-top: 45px;
+  overflow: hidden;
+  text-align: center;
+
+  .button {
+    border: 2px solid $brand-primary;
+    color: $brand-primary;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 30px 9px;
+    text-decoration: none;
+  }
+
+  .button + .button {
+    margin-left: 25px;
+  }
+
+  .button:hover {
+    background-color: $brand-primary;
+    color: #fff;
+  }
+}
+
+hr {
+  background-color: $brand-primary;
+  border: none;
+  height: 1px;
+  margin: 30px auto;
+  width: 50%;
+}
+
+footer {
+  color: #666666;
+  font-size: 12px;
+  height: 40px;
+  line-height: 40px;
+  padding: 0 15px;
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  img {
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+
+  span {
+    float: right;
+  }
+}

@@ -1,0 +1,81 @@
+#navbar {
+  margin-bottom: 0;
+  min-width: $body-min-width;
+  @include mms-transition;
+
+  .navbar-brand {
+    font-weight: bold;
+  }
+
+  .navbar-button {
+    background-color: transparent;
+    border: none;
+    display: none;
+    font-size: 20px;
+    height: $navbar-height;
+    line-height: $navbar-height;
+    padding: 0 15px;
+    text-decoration: none;
+    &:hover {
+      color: lighten($gray-light, 15%);
+    }
+  }
+
+  &.navbar-default {
+    .navbar-button {
+      color: $navbar-default-link-color;
+
+      &:hover {
+        color: $navbar-default-link-hover-color;
+      }
+    }
+  }
+
+  &.navbar-inverse {
+    .navbar-button {
+      color: $navbar-inverse-link-color;
+
+      &:hover {
+        color: $navbar-inverse-link-hover-color;
+      }
+    }
+  }
+
+  .fa {
+    @include mms-fa-fw;
+  }
+}
+
+@media (max-width: $screen-xs-max) {
+  #navbar {
+    .navbar-brand {
+      display: block;
+      float: none;
+      margin: 0 60px;
+      text-align: center;
+    }
+
+    .navbar-button {
+      display: inline-block;
+    }
+
+    #navbar-collapse {
+      .navbar-nav {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+@media (min-width: $screen-sm-min) {
+  #navbar {
+    margin-left: 60px;
+  }
+}
+
+@media (min-width: $screen-lg-min) {
+  #navbar {
+    margin-left: 270px;
+  }
+}

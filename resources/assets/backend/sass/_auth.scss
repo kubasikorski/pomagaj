@@ -1,0 +1,28 @@
+#auth {
+  margin-top: 80px;
+
+  #navbar, footer {
+    margin-left: 0;
+  }
+
+  .center-block {
+    float: none;
+  }
+
+  .panel {
+    border: 1px solid $panel-default-border;
+    padding: 15px;
+  }
+
+  h1 {
+    font-weight: 100;
+    color: $gray-light;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  p {
+    margin-bottom: 20px;
+  }
+}

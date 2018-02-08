@@ -1,0 +1,23 @@
+@import "../../backend/sass/variables";
+
+@import "node_modules/bootstrap-sass/assets/stylesheets/bootstrap";
+@import "node_modules/font-awesome/scss/font-awesome";
+
+body {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.content-item {
+  padding-bottom: 15px;
+}
+
+label.required:after {
+  content: ' *';
+  color: $brand-danger;
+  font-size: 12px;
+}
+
+#menu ul.nav li.dropdown:hover ul.dropdown-menu {
+  display: block;
+}

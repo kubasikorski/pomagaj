@@ -1,0 +1,7 @@
+Vue.filter('uppercase', function (value) {
+    if (! value) {
+        return '';
+    }
+
+    return value.toString().toUpperCase()
+});
