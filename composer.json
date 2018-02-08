@@ -23,9 +23,7 @@
         "laravel/horizon": "^1.0",
         "laravel/tinker": "~1.0",
         "nwidart/laravel-modules": "^2.1",
-        "rdev/file-manager": "^1.1",
         "rdev/mms-image": "^1.7",
-        "rdev/mms-module-content": "dev-master",
         "rdev/mms-url": "^1.1",
         "spatie/laravel-sluggable": "^2.1",
         "spatie/laravel-translatable": "^2.1"
