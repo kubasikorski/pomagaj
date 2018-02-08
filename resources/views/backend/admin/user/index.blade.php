@@ -4,7 +4,8 @@
 
 @section('buttons')
     @grant('backend-user-create')
-    <a href="{{ route('backend.admin.user.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj wpis')</a>
+    <a href="{{ route('backend.admin.user.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj
+        wpis')</a>
     @endgrant
 @endsection
 
@@ -17,7 +18,7 @@
 
             @if($list->isNotEmpty())
                 <div class="table-responsive">
-                    <table class="table table-striped">
+                    <table class="table table-striped datatable">
                         <thead>
                         <tr>
                             <th>#</th>
@@ -36,14 +37,17 @@
                                 <td>{{ $v->name }}</td>
                                 <td class="action">
                                     @grant('backend-user-update')
-                                        <a href="{{ route('backend.admin.user.edit', $v->id) }}" class="btn btn-xs btn-default"><i class="fa fa-fw fa-edit"></i></a>
+                                    <a href="{{ route('backend.admin.user.edit', $v->id) }}"
+                                       class="btn btn-xs btn-default"><i class="fa fa-fw fa-edit"></i></a>
                                     @endgrant
                                     @grant('backend-user-delete')
-                                        <form method="post" action="{{ route('backend.admin.user.destroy', $v->id) }}" class="form-delete">
-                                            {{ csrf_field() }}
-                                            {{ method_field('DELETE') }}
-                                            <button type="button" class="confirm-delete btn btn-xs btn-danger"><i class="fa fa-fw fa-trash"></i></button>
-                                        </form>
+                                    <form method="post" action="{{ route('backend.admin.user.destroy', $v->id) }}"
+                                          class="form-delete">
+                                        {{ csrf_field() }}
+                                        {{ method_field('DELETE') }}
+                                        <button type="button" class="confirm-delete btn btn-xs btn-danger"><i
+                                                    class="fa fa-fw fa-trash"></i></button>
+                                    </form>
                                     @endgrant
                                 </td>
                             </tr>
@@ -57,4 +61,12 @@
 
         </div>
     </div>
+@endsection
+
+@section('js')
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.datatable').DataTable();
+        });
+    </script>
 @endsection

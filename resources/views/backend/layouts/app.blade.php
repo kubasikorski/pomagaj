@@ -71,13 +71,13 @@
 </div>
 
 <footer>
-    &copy; 2016 - {{ date('Y') }}
-    <a href="http://rdev.pl">
-        <img src="{{ asset('backend/images/logo-rdev.png') }}" alt="Rdev">
+    &copy; {{ date('Y') }}
+    <a href="http://cubedev.pl">
+        CubeDev.pl
     </a>
     <span class="pull-right">
         powered by
-        <img src="{{ asset('backend/images/logo-mms.png') }}" alt="MMS">
+        <img src="{{ asset('backend/images/logo-mms.png') }}" alt="MMS"> & GetLurid.com
     </span>
 </footer>
 
