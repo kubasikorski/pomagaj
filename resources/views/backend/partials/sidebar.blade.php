@@ -22,22 +22,22 @@
                 <li{!! is_active_url('admin/user') !!}><a href="{{ route('backend.admin.user.index') }}">@gt('Użytkownicy')</a></li>
                 @endgrant
                 @grant('backend-translation-index')
-                <li{!! is_active_url('admin/translation') !!}><a href="{{ route('backend.admin.translation.index') }}">@gt('Tłumaczenia')</a></li>
+                {{--<li{!! is_active_url('admin/translation') !!}><a href="{{ route('backend.admin.translation.index') }}">@gt('Tłumaczenia')</a></li>--}}
                 @endgrant
                 @grant('backend-domain-index')
-                <li{!! is_active_url('admin/domain') !!}><a href="{{ route('backend.admin.domain.index') }}">@gt('Domeny')</a></li>
+                {{--<li{!! is_active_url('admin/domain') !!}><a href="{{ route('backend.admin.domain.index') }}">@gt('Domeny')</a></li>--}}
                 @endgrant
                 @grant('backend-locale-index')
-                <li{!! is_active_url('admin/locale') !!}><a href="{{ route('backend.admin.locale.index') }}">@gt('Języki')</a></li>
+                {{--<li{!! is_active_url('admin/locale') !!}><a href="{{ route('backend.admin.locale.index') }}">@gt('Języki')</a></li>--}}
                 @endgrant
                 @grant('backend-horizon-index')
-                <li><a href="{{ url('horizon') }}" target="_blank">@gt('Horizon')</a></li>
+                {{--<li><a href="{{ url('horizon') }}" target="_blank">@gt('Horizon')</a></li>--}}
                 @endgrant
             </ul>
         </li>
         @endgrant
-        @foreach(Module::getOrdered() as $module)
-            @include($module->alias.'::backend.nav')
-        @endforeach
+        @include('filemanager::backend.nav')
+        @include('content::backend.nav')
+        @include('crm::backend.nav')
     </ul>
 </nav>
