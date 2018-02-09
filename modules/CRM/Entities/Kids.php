@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * Class Tree
- * @package Modules\Content\Entities
+ * Class Kids
+ * @package Modules\CRM\Entities
  */
 class Kids extends Model
 {
@@ -22,9 +22,21 @@ class Kids extends Model
      * @var array
      */
     protected $fillable = [
+        'id',
         'name',
         'surname',
+        'birth_date',
+        'join_date',
+        'contract_expiration_date',
         'email',
+        'phone',
+        'address',
+        'correspondence_address',
+        'comment',
+        'legal_guardian_name',
+        'legal_guardian_phone',
+        'accountant_number',
+        'diagnosis_of_the_disease'
     ];
 
     /**
@@ -58,5 +70,10 @@ class Kids extends Model
         return $this->hasOne('App\User', 'kid_id', 'id');
     }
 
+
+    public function certificates()
+    {
+        return $this->hasMany('Modules\CRM\Entities\KidsCertificates', 'kid_id', 'id');
+    }
 
 }

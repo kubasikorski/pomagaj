@@ -5,6 +5,7 @@ namespace Modules\CRM\Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 
+
 class CRMDatabaseSeeder extends Seeder
 {
     /**
@@ -16,6 +17,6 @@ class CRMDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        // $this->call("OthersTableSeeder");
+        $this->call("Modules\CRM\Database\Seeders\KidsSeederTableSeeder");
     }
 }

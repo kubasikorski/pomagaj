@@ -105,6 +105,17 @@ class KidsController extends Controller
         ]);
     }
 
+    public function show($id)
+    {
+        $this->grant('crm-kids-index');
+
+        /** @var Kids $model */
+        $model = Kids::findOrFail($id);
+        return view('crm::backend.kids.show', [
+            'model' => $model,
+        ]);
+    }
+
     /**
      * @param Request $request
      * @param int $id

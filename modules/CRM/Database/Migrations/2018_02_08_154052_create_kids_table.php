@@ -29,6 +29,7 @@ class CreateKidsTable extends Migration
             $table->text('diagnosis_of_the_disease')->nullable();
             $table->date('contract_expiration_date')->nullable();
             $table->string('photo_file')->nullable();
+            $table->text('comment')->nullable();
             $table->boolean('is_active')->nullable()->default(false);
             $table->boolean('is_visible')->nullable()->default(false);
             $table->timestamps();

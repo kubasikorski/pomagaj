@@ -8,14 +8,14 @@
         @gt('Powrót do listy')</a>
     @endgrant
     @grant('backend-user-create')
-    <a href="{{ route('backend.crm.kids.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj
+    <a href="{{ route('backend.crm.kids.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj nowy
         wpis')</a>
     @endgrant
 @endsection
 
 @section('content')
     <div class="row">
-        <div class="col-xs-12 col-md-8">
+        <div class="col-xs-12 col-md-7">
             <form action="{{ route('backend.crm.kids.update', $model->id) }}" method="post">
                 {{ csrf_field() }}
                 {{ method_field('put') }}
@@ -30,12 +30,34 @@
 
                     </div>
                     <div class="panel-footer">
-                        <button type="submit" class="btn btn-primary">@gt('Zapisz')</button>
+                        <button type="submit" class="btn btn-primary">@gt('Zapisz zmiany')</button>
                     </div>
                 </div>
             </form>
         </div>
-        <div class="col-xs-12 col-md-4">
+        <div class="col-xs-12 col-md-5">
+            <div class="panel panel-mms">
+                <div class="panel-body">
+                    <h3>{{$model->name}} {{$model->surname}}</h3>
+                    <h4>{{$model->birth_date}}</h4>
+                </div>
+            </div>
+            <form action="{{ route('backend.crm.kids.certificates', $model->id) }}" method="post">
+                {{ csrf_field() }}
+                {{ method_field('post') }}
+
+                <div class="panel panel-mms">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">@gt('Orzeczenie o niepełnosprawności')</h3>
+                    </div>
+                    <div class="panel-body">
+                        @include('crm::backend.kids._certificates')
+                    </div>
+                    <div class="panel-footer">
+                        <button type="submit" class="btn btn-primary">@gt('Zapisz zmiany')</button>
+                    </div>
+                </div>
+            </form>
             <form action="{{ route('backend.crm.kids.password', $model->id) }}" method="post">
                 {{ csrf_field() }}
                 {{ method_field('put') }}
@@ -48,14 +70,22 @@
                         @include('crm::backend.kids._password')
                     </div>
                     <div class="panel-footer">
-                        <button type="submit" class="btn btn-primary">@gt('Zapisz')</button>
+                        <button type="submit" class="btn btn-primary">@gt('Zapisz zmiany')</button>
                     </div>
                 </div>
             </form>
+
         </div>
     </div>
+@endsection
 
-
-
-
+@section('js')
+    <script type="text/javascript">
+        $(function () {
+            $('.datepicker').datetimepicker({
+                locale: 'pl',
+                format: 'YYYY-MM-DD'
+            });
+        });
+    </script>
 @endsection

@@ -53,6 +53,20 @@ return [
             'strict' => true,
             'engine' => null,
         ],
+        'import' => [
+            'driver' => 'mysql',
+            'host' => 'sql.pomagaj.home.pl',
+            'port' => '3306',
+            'database' => 'pomagaj1',
+            'username' => 'pomagaj1',
+            'password' => 'pomagaj143',
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'latin2',
+            'collation' => 'latin2_general_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+        ],
 
         'pgsql' => [
             'driver' => 'pgsql',
