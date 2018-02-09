@@ -18,11 +18,11 @@
             </div>
             <div class="panel-body">
 
-                @include('crm::backend.kids._form')
+                @include('crm::backend.kids._createform')
 
             </div>
             <div class="panel-footer">
-                <button type="submit" class="btn btn-primary">@gt('Zapisz')</button>
+                <button type="submit" class="btn btn-primary">@gt('Dalej')</button>
             </div>
         </div>
     </form>

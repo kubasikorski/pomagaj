@@ -24,6 +24,7 @@
                             <th>#</th>
                             <th>@gt('Imię')</th>
                             <th>@gt('Nazwisko')</th>
+                            <th>@gt('Login')</th>
                             <th class="action">@gt('Akcje')</th>
                         </tr>
                         </thead>
@@ -33,6 +34,7 @@
                                 <th scope="row">{{ $v->id }}</th>
                                 <td>{{ $v->name }}</td>
                                 <td>{{ $v->surname }}</td>
+                                <td>{{ $v->user->login }}</td>
                                 <td class="action">
                                     @grant('crm-kids-update')
                                     <a href="{{ route('backend.crm.kids.edit', $v->id) }}"

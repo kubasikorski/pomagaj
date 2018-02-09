@@ -8,10 +8,10 @@
             <form method="POST" action="{{ route('frontend.login', $lang) }}">
                 {{ csrf_field() }}
 
-                <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
-                    <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" autofocus required placeholder="@lang('auth.email')">
-                    @if ($errors->has('email'))
-                        <div class="help-block">{{ $errors->first('email') }}</div>
+                <div class="form-group{{ $errors->has('login') ? ' has-error' : '' }}">
+                    <input id="login" type="text" class="form-control" name="login" value="{{ old('login') }}" autofocus required placeholder="@lang('auth.email')">
+                    @if ($errors->has('login'))
+                        <div class="help-block">{{ $errors->first('login') }}</div>
                     @endif
                 </div>
 

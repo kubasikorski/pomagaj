@@ -8,4 +8,5 @@ Route::group([
     'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
 ], function() {
     Route::resource('kids', 'KidsController')->except(['show']);
+    Route::put('kids/{id}/password', 'KidsController@resetPassword')->name('kids.password');
 });

@@ -5,6 +5,7 @@ namespace Modules\CRM\Http\Controllers\Backend;
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\CRM\Entities\Kids;
+use App\User;
 
 /**
  * Class UserController.
@@ -44,6 +45,7 @@ class KidsController extends Controller
         /** @var \Illuminate\Validation\Validator $validator */
         $request->validate([
             'name' => 'required',
+            'surname' => 'required',
             'email' => 'required|email',
         ]);
 
@@ -51,8 +53,40 @@ class KidsController extends Controller
         $model = new Kids();
         $model->fill(array_merge($request->all(), [
         ]))->save();
-        alert('Wpis został utworzony!', 'success');
+
+        $createUser = $this->createUser($model);
+
+        alert('Wpis został utworzony! - Login: ' . $createUser['login'] . ' / Hasło: ' . $createUser['password'], 'success');
         return redirect(route('backend.crm.kids.edit', $model->id));
+    }
+
+    public function createUser(Kids $model)
+    {
+        $login = str_slug($model->name . ' ' . $model->surname);
+        $sub = '';
+        while ($this->checkLoginFree($login . $sub) == false) {
+            if ($sub == '') {
+                $sub = 1;
+            } else {
+                $sub++;
+            }
+        }
+        //
+        $password = uniqid();
+        $user = new User();
+        $user->name = $model->name . ' ' . $model->surname;
+        $user->login = $login . $sub;
+        $user->email = $model->email;
+        $user->kid_id = $model->id;
+        $user->password = bcrypt($password);
+        $user->save();
+        return ['login' => $user->login, 'password' => $password, 'id' => $user->id];
+    }
+
+    private function checkLoginFree($login)
+    {
+        $login = User::where('login', $login)->first(['id']);
+        return (isset($login->id) ? false : true);
     }
 
     /**
@@ -97,20 +131,17 @@ class KidsController extends Controller
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
-    public function password(Request $request, $id)
+    public function resetPassword(Request $request, $id)
     {
         $this->grant('crm-kids-update');
 
         $request->validate([
             'password' => 'required|min:6|confirmed',
         ]);
-
         /** @var Kids $model */
         $model = Kids::findOrFail($id);
-        $model->update(['password' => bcrypt($request->get('password'))]);
-
+        $model->user->update(['password' => bcrypt($request->get('password'))]);
         alert('Wpis został zaktualizowany', 'success');
-
         return redirect(route('backend.crm.kids.edit', $model->id));
     }
 

@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Kids extends Model
 {
-    use SoftDeletes;
+    //use SoftDeletes;
 
     /**
      * @var string
@@ -51,6 +51,11 @@ class Kids extends Model
     public function scopeVisible($query)
     {
         return $query->where('is_visible', 1);
+    }
+
+    public function user()
+    {
+        return $this->hasOne('App\User', 'kid_id', 'id');
     }
 
 
