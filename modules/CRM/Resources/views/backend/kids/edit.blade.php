@@ -42,22 +42,21 @@
                     <h4>{{$model->birth_date}}</h4>
                 </div>
             </div>
-            <form action="{{ route('backend.crm.kids.certificates', $model->id) }}" method="post">
-                {{ csrf_field() }}
-                {{ method_field('post') }}
 
-                <div class="panel panel-mms">
-                    <div class="panel-heading">
-                        <h3 class="panel-title">@gt('Orzeczenie o niepełnosprawności')</h3>
-                    </div>
-                    <div class="panel-body">
-                        @include('crm::backend.kids._certificates')
-                    </div>
-                    <div class="panel-footer">
-                        <button type="submit" class="btn btn-primary">@gt('Zapisz zmiany')</button>
-                    </div>
+
+            <div class="panel panel-mms">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Orzeczenie o niepełnosprawności')</h3>
                 </div>
-            </form>
+                <div class="panel-body">
+                    @include('crm::backend.kids._certificates')
+                </div>
+                <div class="panel-footer">
+                    <a href="" class="btn btn-default openmodal-certificates"><i class="fa fa-plus"></i> @gt('Dodaj
+                        wpis')</a>
+                </div>
+            </div>
+           
             <form action="{{ route('backend.crm.kids.password', $model->id) }}" method="post">
                 {{ csrf_field() }}
                 {{ method_field('put') }}
@@ -74,13 +73,18 @@
                     </div>
                 </div>
             </form>
-
         </div>
     </div>
+    @include('crm::backend.kids._certmodal')
 @endsection
 
 @section('js')
     <script type="text/javascript">
+        $('.openmodal-certificates').click(function (event) {
+            $('#kid-certificates-modal').modal('show');
+            event.preventDefault()
+        });
+
         $(function () {
             $('.datepicker').datetimepicker({
                 locale: 'pl',

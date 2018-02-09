@@ -9,5 +9,6 @@ Route::group([
 ], function() {
     Route::resource('kids', 'KidsController')->except([]);
     Route::put('kids/{id}/password', 'KidsController@resetPassword')->name('kids.password');
-    Route::post('kids/{id}/certificates', 'KidsCertificatesController@saveCertificates')->name('kids.certificates');
+    Route::post('kids/{id}/certificates/store', 'KidsCertificatesController@store')->name('kids.certificates.store');
+    Route::delete('kids/{kidid}/certificates/destroy/{id}', 'KidsCertificatesController@destroy')->name('kids.certificates.destroy');
 });

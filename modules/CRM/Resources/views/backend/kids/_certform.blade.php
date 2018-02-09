@@ -1,0 +1,3 @@
+@include('backend.components.formgroup',['fieldtitle'=>'Data certyfikatu','fieldname'=>'certificate_date','fieldtype'=>'text','required'=>true,'datepicker'=>true])
+@include('backend.components.formgroup',['fieldtitle'=>'Początek okresu','fieldname'=>'begin_date','fieldtype'=>'text','required'=>true,'datepicker'=>true])
+@include('backend.components.formgroup',['fieldtitle'=>'Koniec okresu','fieldname'=>'end_date','fieldtype'=>'text','required'=>true,'datepicker'=>true])
