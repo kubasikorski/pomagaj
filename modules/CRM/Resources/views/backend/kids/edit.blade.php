@@ -38,8 +38,30 @@
         <div class="col-xs-12 col-md-5">
             <div class="panel panel-mms">
                 <div class="panel-body">
-                    <h3>{{$model->name}} {{$model->surname}}</h3>
-                    <h4>{{$model->birth_date}}</h4>
+                    <div class="row">
+                        <div class="col-xs-4 col-md-2">
+                            @if($model->photo_file == null)
+                                <img src="/backend/images/profile-pictures.png" class="img-responsive">
+                                <br>
+                                <a href="#" class="openmodal-photos btn btn-xs btn-default"><i
+                                            class="fa fa-edit"></i></a>
+                            @else
+                                <img src="/imagecache/kid_template/kids/{{$model->photo_file}}" class="img-responsive"
+                                     style="border-radius: 50%;">
+                                <br>
+                                <a href="#" class="openmodal-photos btn btn-xs btn-default"><i
+                                            class="fa fa-edit"></i></a> <a
+                                        href="{{route('backend.crm.kids.photo.delete',[$model->id])}}"
+                                        class="btn btn-xs btn-danger"><i class="fa fa-times"></i></a>
+                            @endif
+
+                        </div>
+                        <div class="col-xs-8 col-md-10">
+                            <h3>{{$model->name}} {{$model->surname}}</h3>
+                            <h4>{{$model->birth_date}}</h4>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -52,11 +74,11 @@
                     @include('crm::backend.kids._certificates')
                 </div>
                 <div class="panel-footer">
-                    <a href="" class="btn btn-default openmodal-certificates"><i class="fa fa-plus"></i> @gt('Dodaj
+                    <a href="#" class="btn btn-default openmodal-certificates"><i class="fa fa-plus"></i> @gt('Dodaj
                         wpis')</a>
                 </div>
             </div>
-           
+
             <form action="{{ route('backend.crm.kids.password', $model->id) }}" method="post">
                 {{ csrf_field() }}
                 {{ method_field('put') }}
@@ -75,13 +97,18 @@
             </form>
         </div>
     </div>
-    @include('crm::backend.kids._certmodal')
+    @include('crm::backend.kids.modals._certmodal')
+    @include('crm::backend.kids.modals._photomodal')
 @endsection
 
 @section('js')
     <script type="text/javascript">
         $('.openmodal-certificates').click(function (event) {
             $('#kid-certificates-modal').modal('show');
+            event.preventDefault()
+        });
+        $('.openmodal-photos').click(function (event) {
+            $('#kid-photos-modal').modal('show');
             event.preventDefault()
         });
 

@@ -58,6 +58,12 @@ return [
             'method' => 'crop',
             'bg'     => '#FFFFFF',
         ],
+        'kid_template' => [
+            'width'  => 400,
+            'height' => 400,
+            'method' => 'crop',
+            'bg'     => '#FFFFFF',
+        ],
         'optimize' => [
             'width'  => null,
             'height' => null,

@@ -4,6 +4,8 @@ namespace Modules\CRM\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
+use Modules\CRM\Entities as Entities;
+use Modules\CRM\Listeners as Listeners;
 
 class CRMServiceProvider extends ServiceProvider
 {
@@ -26,6 +28,9 @@ class CRMServiceProvider extends ServiceProvider
         $this->registerViews();
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
+
+        Entities\Kids::observe(Listeners\KidListener::class);
+
     }
 
     /**
