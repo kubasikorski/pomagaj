@@ -11,4 +11,15 @@
         @endgrant
     </ul>
 </li>
+<li class="sidebar-dropdown{!! is_active_url('crm/transactions', ' active open') !!}">
+    <a class="sidebar-dropdown-toggle waves-effect" href="#">
+        <i class="fa fa-fw fa-user"></i>
+        <span>@gt('Transakcje') <i class="arrow fa fa-angle-left"></i></span>
+    </a>
+    <ul class="sidebar-dropdown-menu">
+        @grant('crm-transactions-import')
+        <li{!! is_active_url('crm/transactions/import') !!}><a href="{{ route('backend.crm.transactions.import.index') }}">@gt('Importuj transakcje')</a></li>
+        @endgrant
+    </ul>
+</li>
 @endgrant
