@@ -80,14 +80,14 @@
 <nav class="navbar navbar-default navbar-fixed-bottom">
     <div class="container">
         <p class="navbar-text">
-            &copy; 2016 - {{ date('Y') }}
-            <a href="http://rdev.pl">
-                <img src="{{ asset('backend/images/logo-rdev.png') }}" alt="Rdev">
+            &copy; 2018
+            <a href="http://cubedev.pl">
+                cubedev.pl
             </a>
         </p>
         <p class="navbar-text navbar-right">
             powered by
-            <img src="{{ asset('backend/images/logo-mms.png') }}" alt="MMS">
+            GetLurid.com
         </p>
     </div>
 </nav>
