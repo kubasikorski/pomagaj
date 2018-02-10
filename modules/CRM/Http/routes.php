@@ -17,4 +17,5 @@ Route::group([
     Route::get('kids/{id}/photo/delete', 'KidsPhotoController@delete')->name('kids.photo.delete');
     //
     Route::get('transactions/import/index', 'Transactions\ImportController@index')->name('transactions.import.index');
+    Route::post('transactions/import/upload', 'Transactions\ImportController@upload')->name('transactions.import.upload');
 });

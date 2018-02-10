@@ -22,6 +22,7 @@
         "laravel/framework": "5.5.*",
         "laravel/horizon": "^1.0",
         "laravel/tinker": "~1.0",
+        "maatwebsite/excel": "~2.1.0",
         "neitanod/forceutf8": "^2.0",
         "nwidart/laravel-modules": "^2.1",
         "rdev/mms-image": "^1.7",
