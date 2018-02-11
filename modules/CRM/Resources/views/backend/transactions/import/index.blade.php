@@ -32,6 +32,19 @@
             </div>
         </form>
     </div>
+    @if(isset($files) && count($files)>0)
+        <div class="panel panel-mms">
+
+            <div class="panel-heading">
+                <h3 class="panel-title">@gt('Lista przesłanych plików')</h3>
+            </div>
+            <div class="panel-body">
+                @foreach($files as $file)
+                    <p><a href="{{route('backend.crm.transactions.import.confirm',[$file])}}">{{$file}}</a></p>
+                @endforeach
+            </div>
+        </div>
+    @endif
 @endsection
 
 @section('js')

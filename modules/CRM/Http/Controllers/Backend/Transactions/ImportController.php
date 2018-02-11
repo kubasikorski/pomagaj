@@ -13,29 +13,72 @@ class ImportController extends Controller
 {
 
 
+    /**
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
     public function index()
     {
+        $files = \Storage::allFiles('import');
         $this->grant('crm-transactions-import');
         return view('crm::backend.transactions.import.index', [
+            'files' => $this->processFiles($files)
         ]);
     }
 
+    /**
+     * @param $files
+     * @return array
+     */
+    private function processFiles($files)
+    {
+        if (isset($files) && is_array($files) && count($files) > 0) {
+            foreach ($files as $key => $file) {
+                $files[$key] = str_replace('import/', '', $file);
+            }
+        }
+        return $files;
+    }
+
+    /**
+     * @param $file
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function confirm($file)
+    {
+        $this->grant('crm-transactions-import');
+        return view('crm::backend.transactions.import.confirm', [
+            'file' => $file,
+            'data' => $this->readXLS($file)
+        ]);
+    }
+
+
+    /**
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
     public function upload(Request $request)
     {
         $this->grant('crm-transactions-import');
         $request->validate([
             'import_file' => 'required|file|mimes:xls,xlsx',
         ]);
-        $this->readXLS($request->file('import_file'));
+        $oriname = $request->import_file->getClientOriginalName();
+        $oriname = str_replace('.' . $request->import_file->extension(), '', $oriname);
+        $filename = str_slug($oriname) . '-' . \Carbon\Carbon::now()->toDateString() . '.xls';
+        $storeFile = $request->import_file->storeAs('import', $filename);
+        alert('Plik został poprawnie wczytany', 'success');
+        return redirect(route('backend.crm.transactions.import.confirm', $filename));
     }
 
+    /**
+     * @param $file
+     * @return mixed
+     */
     private function readXLS($file)
     {
-        \Excel::selectSheets('Arkusz1')->load($file, function ($reader) {
-            $results = $reader->all();
-            foreach ($results as $item) {
-                dd($item);
-            }
-        });
+        $reader = \Excel::selectSheets('Arkusz1')->load(storage_path() . '/app/import/' . $file);
+        $results = $reader->noHeading()->get()->toArray();
+        return $results;
     }
 }
