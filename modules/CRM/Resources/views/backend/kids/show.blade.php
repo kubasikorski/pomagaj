@@ -41,6 +41,14 @@
                     @include('crm::backend.kids._certificates')
                 </div>
             </div>
+            <div class="panel panel-mms">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Transakcje')</h3>
+                </div>
+                <div class="panel-body">
+                    @include('crm::backend.kids._transactions')
+                </div>
+            </div>
         </div>
     </div>
 @endsection
