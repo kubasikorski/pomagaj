@@ -23,6 +23,8 @@ class SqlImportController extends Controller
         foreach ($wpisy as $item) {
             if ($item->Id_trans_powiazanej > 0) {
                 $powiazana = \DB::connection('import')->table('transakcje_wyciag')->where('id', $item->Id_trans_powiazanej)->first();
+            } else {
+                unset($powiazana);
             }
             $Transactions = Transactions::firstOrNew(['id' => $item->Id_trans]);
             $Transactions->id = $item->Id_trans;
