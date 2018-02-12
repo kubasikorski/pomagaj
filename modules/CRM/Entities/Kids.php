@@ -35,6 +35,8 @@ class Kids extends Model
         'comment',
         'legal_guardian_name',
         'legal_guardian_phone',
+        'legal_guardian_name2',
+        'legal_guardian_phone2',
         'accountant_number',
         'diagnosis_of_the_disease'
     ];

@@ -25,6 +25,8 @@ class CreateKidsTable extends Migration
             $table->date('join_date')->nullable();
             $table->string('legal_guardian_name')->nullable();
             $table->string('legal_guardian_phone')->nullable();
+            $table->string('legal_guardian_name2')->nullable();
+            $table->string('legal_guardian_phone2')->nullable();
             $table->string('accountant_number')->nullable();
             $table->text('diagnosis_of_the_disease')->nullable();
             $table->date('contract_expiration_date')->nullable();
