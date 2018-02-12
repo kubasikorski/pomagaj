@@ -1,5 +1,5 @@
 @grant('module-crm')
-
+@grant('crm-kids')
 <li class="sidebar-dropdown{!! is_active_url('crm/kids', ' active open') !!}">
     <a class="sidebar-dropdown-toggle waves-effect" href="#">
         <i class="fa fa-fw fa-user"></i>
@@ -11,6 +11,8 @@
         @endgrant
     </ul>
 </li>
+@endgrant
+@grant('crm-transactions')
 <li class="sidebar-dropdown{!! is_active_url('crm/transactions', ' active open') !!}">
     <a class="sidebar-dropdown-toggle waves-effect" href="#">
         <i class="fa fa-fw fa-user"></i>
@@ -22,4 +24,5 @@
         @endgrant
     </ul>
 </li>
+@endgrant
 @endgrant

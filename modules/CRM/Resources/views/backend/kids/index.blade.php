@@ -24,8 +24,9 @@
                             <th>#</th>
                             <th>@gt('Imię')</th>
                             <th>@gt('Nazwisko')</th>
-                            <th>@gt('Data urodzenia')</th>
-                            <th>@gt('Login')</th>
+                            <th>@gt('Numer księgowy')</th>
+                            <th>@gt('Opiekun')</th>
+                            <th>@gt('Saldo')</th>
                             <th class="action">@gt('Akcje')</th>
                         </tr>
                         </thead>
@@ -35,8 +36,9 @@
                                 <th scope="row">{{ $v->id }}</th>
                                 <td>{{ $v->name }}</td>
                                 <td>{{ $v->surname }}</td>
-                                <td>{{ $v->birth_date }}</td>
-                                <td>@if(isset($v->user)){{ $v->user->login }}@endif</td>
+                                <td>{{ $v->accountant_number }}</td>
+                                <td>{{ $v->legal_guardian_name }}<br>{{$v->legal_guardian_phone}}</td>
+                                <td> - </td>
                                 <td class="action">
                                     @grant('crm-kids-index')
                                     <a href="{{ route('backend.crm.kids.show', $v->id) }}"
