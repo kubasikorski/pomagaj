@@ -19,6 +19,7 @@ class SqlImportController extends Controller
      */
     public function import()
     {
+        set_time_limit(2000);
         $wpisy = \DB::connection('import')->table('transakcje')->where('dotyczy', '>', '0')->orderBy('Id_trans', 'DESC')->get();
         foreach ($wpisy as $item) {
             if ($item->Id_trans_powiazanej > 0) {
