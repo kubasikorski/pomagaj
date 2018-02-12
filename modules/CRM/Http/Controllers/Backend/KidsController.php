@@ -128,7 +128,7 @@ class KidsController extends Controller
         $model = Kids::findOrFail($id);
         $request->validate([
             'name' => 'required',
-            'email' => 'required|email',
+            //'email' => 'required|email',
             //'username' => 'required|unique:backend_users,username,'.$model->id,
         ]);
 
