@@ -1,0 +1,25 @@
+
+
+{
+  "sEmptyTable":   	"Tabela jest pusta",
+  "sInfo":         	"_START_ do _END_ z _TOTAL_ wpisów",
+  "sInfoEmpty":    	"0 do 0 z 0 wpisów",
+  "sInfoFiltered": 	"(przefiltrowane z _MAX_ wpisów)",
+  "sInfoPostFix":  	"",
+  "sInfoThousands":  	".",
+  "sLengthMenu":   	"_MENU_ pokazuj na stronie",
+  "sLoadingRecords": 	"Trwa ładowanie...",
+  "sProcessing":   	"Proszę czekać...",
+  "sSearch":       	"Szukaj",
+  "sZeroRecords":  	"Brak wpisów.",
+  "oPaginate": {
+    "sFirst":    	"Pierwsza",
+    "sPrevious": 	"Wstecz",
+    "sNext":     	"Następna",
+    "sLast":     	"Ostatnia"
+  },
+  "oAria": {
+    "sSortAscending":  ": aktywne, w kolejności rosnącej",
+    "sSortDescending": ": aktywne, w kolejności malejącej"
+  }
+}
