@@ -19,7 +19,7 @@ class ImportController extends Controller
      */
     public function index()
     {
-        $importList = ImportList::orderBy('import_date','DESC')->get();
+        $importList = ImportList::orderBy('import_date', 'DESC')->get();
         $this->grant('crm-transactions-import');
         return view('crm::backend.transactions.import.index', [
             'importList' => $this->processFiles($importList)
@@ -65,11 +65,22 @@ class ImportController extends Controller
             'import_file' => 'required|file|mimes:xls,xlsx',
         ]);
         $oriname = $request->import_file->getClientOriginalName();
-        $oriname = str_replace('.' . $request->import_file->extension(), '', $oriname);
-        $filename = str_slug($oriname) . '-' . \Carbon\Carbon::now()->toDateString() . '.xls';
-        $storeFile = $request->import_file->storeAs('import', $filename);
+        //        $oriname = str_replace('.' . $request->import_file->extension(), '', $oriname);
+        //        $filename = str_slug($oriname) . '-' . \Carbon\Carbon::now()->toDateString() . '.xls';
+        $import_hash = uniqid();
+        $storeFile = $request->import_file->storeAs('import', $import_hash . '.xls');
+        //
+        $ImportList = new ImportList();
+        $ImportList->orig_file_name = $oriname;
+        $ImportList->storage_file_name = $import_hash . '.xls';
+        $ImportList->import_hash = $import_hash;
+        $ImportList->import_date = \Carbon\Carbon::now();
+        $ImportList->user_id = \Auth::user()->id;
+        $ImportList->is_processed = false;
+        $ImportList->save();
+        //
         alert('Plik został poprawnie wczytany', 'success');
-        return redirect(route('backend.crm.transactions.import.confirm', $filename));
+        return redirect(route('backend.crm.transactions.import.confirm', $ImportList->storage_file_name));
     }
 
     /**
@@ -82,4 +93,11 @@ class ImportController extends Controller
         $results = $reader->noHeading()->get()->toArray();
         return $results;
     }
+
+    public function make($file)
+    {
+
+
+    }
+    //
 }
