@@ -4,8 +4,8 @@
 @include('backend.components.formgroup',['fieldtitle'=>'Data urodzenia','fieldname'=>'birth_date','fieldtype'=>'text','required'=>false,'datepicker'=>true])
 @include('backend.components.formgroup',['fieldtitle'=>'Numer księgowy','fieldname'=>'accountant_number','fieldtype'=>'text','required'=>true])
 <h3>Dane teleadresowe</h3>
-@include('backend.components.formgroup',['fieldtitle'=>'E-mail','fieldname'=>'email','fieldtype'=>'email','required'=>true])
-@include('backend.components.formgroup',['fieldtitle'=>'Telefon','fieldname'=>'phone','fieldtype'=>'text','required'=>true])
+@include('backend.components.formgroup',['fieldtitle'=>'E-mail','fieldname'=>'email','fieldtype'=>'email','required'=>false])
+@include('backend.components.formgroup',['fieldtitle'=>'Telefon','fieldname'=>'phone','fieldtype'=>'text','required'=>false])
 @include('backend.components.formgroup',['fieldtitle'=>'Adres','fieldname'=>'address','fieldtype'=>'textarea','required'=>false])
 @include('backend.components.formgroup',['fieldtitle'=>'Adres korespondencyjny','fieldname'=>'correspondence_address','fieldtype'=>'textarea','required'=>false])
 <h3>Opiekun prawny</h3>
