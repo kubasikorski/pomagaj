@@ -12,7 +12,7 @@ return [
         'models' => [
             /*
             |--------------------------------------------------------------------------
-            | Tree
+            | Dzieci
             |--------------------------------------------------------------------------
             */
             [
@@ -34,6 +34,20 @@ return [
                     [
                         'name' => 'Dodawanie dziecka',
                         'slug' => 'crm-kids-create',
+                    ],
+                ],
+            ],
+            [
+                'name' => 'Transakcje',
+                'slug' => 'crm-transactions',
+                'grants' => [
+                    [
+                        'name' => 'Lista transakcji',
+                        'slug' => 'crm-transactions-list',
+                    ],
+                    [
+                        'name' => 'Import transakcji z pliku',
+                        'slug' => 'crm-transactions-import',
                     ],
                 ],
             ],

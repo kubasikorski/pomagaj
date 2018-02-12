@@ -20,4 +20,7 @@ Route::group([
     Route::get('transactions/import/confirm/{file}', 'Transactions\ImportController@confirm')->name('transactions.import.confirm');
     Route::post('transactions/import/upload', 'Transactions\ImportController@upload')->name('transactions.import.upload');
     Route::post('transactions/import/make/{file}', 'Transactions\ImportController@make')->name('transactions.import.make');
+    //
+    Route::get('transactions/list/index', 'Transactions\ListController@index')->name('transactions.list.index');
+
 });
