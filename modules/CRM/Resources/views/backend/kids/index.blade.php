@@ -73,6 +73,14 @@
 
 @section('js')
     <script>
+
+        $.fn.dataTable.ext.type.order['polish'] = function ( d ) {
+            switch ( d ) {
+
+            }
+            return 0;
+        };
+
         $(document).ready(function () {
             $('.datatable').DataTable({
                 responsive: true,
@@ -81,10 +89,14 @@
                 stateSave: true,
                 "order": [[ 1, "asc" ]],
                 "columnDefs": [
-                    {"orderable": false, "targets": [6]}
+                    {"orderable": false, "targets": [6]},
+                    {
+                        "type": "polish",
+                        "targets": [1,2]
+                    }
                 ],
                 "language": {
-                    "url": "/assets/plugins/datatables/js/pl.json"
+                    "url": "/backend/datatables/pl.json"
                 }
             });
         });
