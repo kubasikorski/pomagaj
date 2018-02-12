@@ -45,7 +45,7 @@ class Kids extends Model
      * @var array
      */
     protected $casts = [
-        'is_active'  => 'boolean',
+        'is_active' => 'boolean',
         'is_visible' => 'boolean',
     ];
 
@@ -76,6 +76,21 @@ class Kids extends Model
     public function certificates()
     {
         return $this->hasMany('Modules\CRM\Entities\KidsCertificates', 'kid_id', 'id');
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id');
+    }
+
+    public function getBalanceAttribute()
+    {
+        $balance = 0;
+        foreach ($this->transactions as $item) {
+            $balance += $item->wplata;
+            $balance -= $item->wyplata;
+        }
+        return $balance;
     }
 
 }

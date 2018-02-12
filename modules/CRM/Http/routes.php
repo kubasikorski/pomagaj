@@ -7,6 +7,7 @@ Route::group([
     'namespace'  => 'Modules\CRM\Http\Controllers\Backend',
     'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
 ], function() {
+    Route::get('kids/import', 'KidsImportController@import')->name('kids.import');
     Route::resource('kids', 'KidsController')->except([]);
     Route::put('kids/{id}/password', 'KidsController@resetPassword')->name('kids.password');
     //

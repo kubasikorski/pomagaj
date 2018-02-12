@@ -6,6 +6,9 @@
     @grant('crm-kids-create')
     <a href="{{ route('backend.crm.kids.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj
         wpis')</a>
+    <a href="{{ route('backend.crm.kids.import') }}" class="btn btn-primary"><i class="fa fa-download"></i>
+        @gt('Importuj
+        wpisy ze starej bazy')</a>
     @endgrant
 @endsection
 
@@ -38,7 +41,7 @@
                                 <td>{{ $v->name }}</td>
                                 <td>{{ $v->accountant_number }}</td>
                                 <td>{{ $v->legal_guardian_name }}<br>{{$v->legal_guardian_phone}}</td>
-                                <td> - </td>
+                                <td> {{$v->balance}}</td>
                                 <td class="action">
                                     @grant('crm-kids-index')
                                     <a href="{{ route('backend.crm.kids.show', $v->id) }}"
@@ -74,8 +77,8 @@
 @section('js')
     <script>
 
-        $.fn.dataTable.ext.type.order['polish'] = function ( d ) {
-            switch ( d ) {
+        $.fn.dataTable.ext.type.order['polish'] = function (d) {
+            switch (d) {
 
             }
             return 0;
@@ -87,12 +90,12 @@
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [],
                 stateSave: true,
-                "order": [[ 1, "asc" ]],
+                "order": [[1, "asc"]],
                 "columnDefs": [
                     {"orderable": false, "targets": [6]},
                     {
                         "type": "polish",
-                        "targets": [1,2]
+                        "targets": [1, 2]
                     }
                 ],
                 "language": {

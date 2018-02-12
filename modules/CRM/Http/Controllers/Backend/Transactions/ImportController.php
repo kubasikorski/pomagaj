@@ -5,6 +5,8 @@ namespace Modules\CRM\Http\Controllers\Backend\Transactions;
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\CRM\Entities\ImportList;
+use Modules\CRM\Entities\Transactions;
+use Modules\CRM\Entities\Kids;
 
 /**
  * Class ImportController.
@@ -96,8 +98,28 @@ class ImportController extends Controller
 
     public function make($file)
     {
-
-
+        $import = ImportList::where('storage_file_name', $file)->firstOrFail();
+        $feed = $this->readXLS($file);
+        foreach ($feed as $key => $item) {
+            if ($key > 0 && $item[13] != '') {
+                $Transactions = Transactions::firstOrNew(['dowod_ksiegowy' => $item['8']]);
+                $kid_id = Kids::where('accountant_number', $item[13])->first();
+                $Transactions->kid_id = (isset($kid_id) ? $kid_id->id : null);
+                $Transactions->import_id = $import->id;
+                $Transactions->data_operacji = $item[4];
+                $Transactions->wplata = $item[9];
+                $Transactions->wyplata = $item[10];
+                $Transactions->tytulem = $item[6];
+                $Transactions->podopieczny = $item[13];
+                $Transactions->kontrahent = $item[14];
+                $Transactions->kategoria = $item[11];
+                $Transactions->save();
+            }
+        }
+        $import->is_processed = true;
+        $import->save();
+        alert('Import został wykonany!', 'success');
+        return redirect(route('backend.crm.transactions.import.index'));
     }
     //
 }
