@@ -3,8 +3,9 @@
 @section('title', gt('Import pliku transakcji'))
 
 @section('buttons')
-
-
+    <a href="{{ route('backend.crm.transactions.import.sql') }}" class="btn btn-primary"><i class="fa fa-download"></i>
+        @gt('Importuj
+        wpisy ze starej bazy')</a>
 @endsection
 
 @section('content')

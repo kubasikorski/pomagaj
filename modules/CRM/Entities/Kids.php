@@ -87,10 +87,15 @@ class Kids extends Model
     {
         $balance = 0;
         foreach ($this->transactions as $item) {
-            $balance += $item->wplata;
-            $balance -= $item->wyplata;
+            if ($item->wplata > 0) {
+                $balance += $item->wplata;
+            }
+            if ($item->wyplata > 0) {
+                $balance -= $item->wyplata;
+            }
+            $balance = round($balance, 2);
         }
-        return $balance;
+        return number_format($balance, 2, '.', '');
     }
 
 }

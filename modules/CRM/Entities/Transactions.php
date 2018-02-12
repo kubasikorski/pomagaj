@@ -22,6 +22,7 @@ class Transactions extends Model
      * @var array
      */
     protected $fillable = [
+        'id',
         'dowod_ksiegowy'
     ];
 
