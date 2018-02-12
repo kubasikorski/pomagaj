@@ -155,8 +155,6 @@ class KidsController extends Controller
         alert('Wpis został zaktualizowany', 'success');
         return redirect(route('backend.crm.kids.edit', $model->id));
     }
-
-
     /**
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
