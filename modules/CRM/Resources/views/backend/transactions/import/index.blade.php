@@ -62,8 +62,9 @@
                             </td>
                             <td>{{$item->import_date}}</td>
                             <td>{{$item->is_processed}}</td>
-                            <td><a class="btn btn-primary"
-                                   href="{{route('backend.crm.transactions.import.confirm',[$item->storage_file_name])}}">Zobacz zawartość</a>
+                            <td>@if($item->import_hash !=null)<a class="btn btn-primary"
+                                                                 href="{{route('backend.crm.transactions.import.confirm',[$item->storage_file_name])}}">Zobacz
+                                    zawartość</a>@endif
                             </td>
                         </tr>
                     @endforeach
