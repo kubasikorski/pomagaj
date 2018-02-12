@@ -1,7 +1,7 @@
 <h3>Dane podstawowe</h3>
 @include('backend.components.formgroup',['fieldtitle'=>'Imię','fieldname'=>'name','fieldtype'=>'text','required'=>true])
 @include('backend.components.formgroup',['fieldtitle'=>'Nazwisko','fieldname'=>'surname','fieldtype'=>'text','required'=>true])
-@include('backend.components.formgroup',['fieldtitle'=>'Data urodzenia','fieldname'=>'birth_date','fieldtype'=>'text','required'=>true,'datepicker'=>true])
+@include('backend.components.formgroup',['fieldtitle'=>'Data urodzenia','fieldname'=>'birth_date','fieldtype'=>'text','required'=>true,'datepicker'=>false])
 @include('backend.components.formgroup',['fieldtitle'=>'Numer księgowy','fieldname'=>'accountant_number','fieldtype'=>'text','required'=>true])
 <h3>Dane teleadresowe</h3>
 @include('backend.components.formgroup',['fieldtitle'=>'E-mail','fieldname'=>'email','fieldtype'=>'email','required'=>true])
