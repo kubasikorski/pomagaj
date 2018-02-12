@@ -22,8 +22,8 @@
                         <thead>
                         <tr>
                             <th>#</th>
-                            <th>@gt('Imię')</th>
                             <th>@gt('Nazwisko')</th>
+                            <th>@gt('Imię')</th>
                             <th>@gt('Numer księgowy')</th>
                             <th>@gt('Opiekun')</th>
                             <th>@gt('Saldo')</th>
@@ -34,8 +34,8 @@
                         @foreach($list as $v)
                             <tr>
                                 <th scope="row">{{ $v->id }}</th>
-                                <td>{{ $v->name }}</td>
                                 <td>{{ $v->surname }}</td>
+                                <td>{{ $v->name }}</td>
                                 <td>{{ $v->accountant_number }}</td>
                                 <td>{{ $v->legal_guardian_name }}<br>{{$v->legal_guardian_phone}}</td>
                                 <td> - </td>
@@ -72,9 +72,21 @@
 @endsection
 
 @section('js')
-    <script type="text/javascript">
+    <script>
         $(document).ready(function () {
-            $('.datatable').DataTable();
+            $('.datatable').DataTable({
+                responsive: true,
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [],
+                "order": [[ 1, "asc" ]],
+                "columnDefs": [
+                    {"orderable": false, "targets": [6]}
+                ],
+                "language": {
+                    "url": "/assets/plugins/datatables/js/pl.json"
+                }
+            });
         });
+
     </script>
 @endsection
