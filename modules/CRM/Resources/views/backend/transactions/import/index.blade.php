@@ -32,16 +32,43 @@
             </div>
         </form>
     </div>
-    @if(isset($files) && count($files)>0)
+    @if(isset($importList) && count($importList)>0)
         <div class="panel panel-mms">
 
             <div class="panel-heading">
                 <h3 class="panel-title">@gt('Lista przesłanych plików')</h3>
             </div>
             <div class="panel-body">
-                @foreach($files as $file)
-                    <p><a href="{{route('backend.crm.transactions.import.confirm',[$file])}}">{{$file}}</a></p>
-                @endforeach
+                <table class="table table-responsive table-bordered">
+                    <thead>
+                    <tr>
+                        <th>
+                            Nazwa pliku
+                        </th>
+                        <th>
+                            Data przesłania
+                        </th>
+                        <th>Status</th>
+                        <th>
+                            Akcje
+                        </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($importList as $item)
+                        <tr>
+                            <td>
+                                {{$item->orig_file_name}}
+                            </td>
+                            <td>{{$item->import_date}}</td>
+                            <td>{{$item->is_processed}}</td>
+                            <td><a class="btn btn-primary"
+                                   href="{{route('backend.crm.transactions.import.confirm',[$item->storage_file_name])}}">Zobacz zawartość</a>
+                            </td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     @endif

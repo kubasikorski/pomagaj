@@ -4,6 +4,7 @@ namespace Modules\CRM\Http\Controllers\Backend\Transactions;
 
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
+use Modules\CRM\Entities\ImportList;
 
 /**
  * Class ImportController.
@@ -18,10 +19,10 @@ class ImportController extends Controller
      */
     public function index()
     {
-        $files = \Storage::allFiles('import');
+        $importList = ImportList::orderBy('import_date','DESC')->get();
         $this->grant('crm-transactions-import');
         return view('crm::backend.transactions.import.index', [
-            'files' => $this->processFiles($files)
+            'importList' => $this->processFiles($importList)
         ]);
     }
 

@@ -17,6 +17,8 @@ class CreateContentTreeTable extends Migration
         Schema::create('content_tree', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('domain_id')->nullable();
+            $table->index('domain_id');
+            $table->foreign('domain_id')->references('id')->on('domains')->onDelete('set null');
             $table->unsignedInteger('locale_id')->nullable();
             $table->string('title');
             $table->string('slug')->nullable();
@@ -29,8 +31,7 @@ class CreateContentTreeTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index('domain_id');
-            $table->foreign('domain_id')->references('id')->on('domains')->onDelete('set null');
+
 
             $table->index('locale_id');
             $table->foreign('locale_id')->references('id')->on('locales')->onDelete('set null');
