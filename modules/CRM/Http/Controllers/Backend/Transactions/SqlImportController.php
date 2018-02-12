@@ -35,10 +35,10 @@ class SqlImportController extends Controller
             $Transactions->kontrahent = strip_tags($item->Kto);
             // jesli data ma kropki
             $dataExplode = explode('.', $item->Data);
-            if ($dataExplode[0] != '' && $dataExplode[1] != '' && $dataExplode[2] != '') {
+            if (isset($dataExplode[0]) && isset($dataExplode[1]) && isset($dataExplode[2])) {
                 $Transactions->data_operacji = $dataExplode[2] . '-' . $dataExplode[1] . '-' . $dataExplode[0];
             } else {
-                $Transactions->data_operacji = \Carbon\Carbon::parseString($item->Data);
+                $Transactions->data_operacji = \Carbon\Carbon::parse($item->Data);
             }
 
             $Transactions->save();
