@@ -78,6 +78,7 @@
                 responsive: true,
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [],
+                stateSave: true,
                 "order": [[ 1, "asc" ]],
                 "columnDefs": [
                     {"orderable": false, "targets": [6]}
