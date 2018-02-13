@@ -18,8 +18,8 @@
             @if(isset($list) && !is_null($list))
                 <h3>Saldo: {{$balance}} PLN</h3>
                 <hr>
-                <div class="table-responsive">
-                    <table class="table table-striped">
+                <div class="table-responsive ">
+                    <table class="table table-striped datatable">
                         <thead>
                         <tr>
                             <th>@gt('Podopieczny')</th>
@@ -49,7 +49,7 @@
                     </table>
                 </div>
 
-                {!! $list->links() !!}
+                {{--                {!! $list->links() !!}--}}
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif
@@ -63,6 +63,26 @@
             $('.datepicker').datetimepicker({
                 locale: 'pl',
                 format: 'YYYY-MM-DD'
+            });
+
+            $('.datatable').DataTable({
+                buttons: [
+                    'copyHtml5',
+                    'excelHtml5',
+                    'csvHtml5',
+                    'pdfHtml5'
+                ],
+                responsive: true,
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [],
+                stateSave: true,
+                "order": [[1, "asc"]],
+                "columnDefs": [
+
+                ],
+                "language": {
+                    "url": "/backend/datatables/pl.json"
+                }
             });
         });
     </script>

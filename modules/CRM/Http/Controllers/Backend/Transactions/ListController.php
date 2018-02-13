@@ -32,7 +32,7 @@ class ListController extends Controller
 
             $balance = $this->getBalance($feed);
 
-            $list = $feed->paginate();
+            $list = $feed->get();
         } else {
             $list = null;
         }
