@@ -16,7 +16,7 @@
     </tbody>
 <tfoot>
 <tr>
-    <td colspan="3">
+    <td colspan="4">
         <strong>Saldo: {{$model->balance}} PLN</strong>
     </td>
 </tr>
