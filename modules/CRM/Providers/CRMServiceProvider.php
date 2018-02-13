@@ -5,6 +5,7 @@ namespace Modules\CRM\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 use Modules\CRM\Entities as Entities;
+use Modules\CRM\Console as Console;
 use Modules\CRM\Listeners as Listeners;
 
 class CRMServiceProvider extends ServiceProvider
@@ -15,6 +16,10 @@ class CRMServiceProvider extends ServiceProvider
      * @var bool
      */
     protected $defer = false;
+    protected $commands = [
+        Console\ImportKids::class,
+        Console\ImportTransactions::class,
+    ];
 
     /**
      * Boot the application events.
@@ -41,6 +46,7 @@ class CRMServiceProvider extends ServiceProvider
     public function register()
     {
         //
+        $this->commands($this->commands);
     }
 
     /**
@@ -51,10 +57,10 @@ class CRMServiceProvider extends ServiceProvider
     protected function registerConfig()
     {
         $this->publishes([
-            __DIR__.'/../Config/config.php' => config_path('crm.php'),
+            __DIR__ . '/../Config/config.php' => config_path('crm.php'),
         ], 'config');
         $this->mergeConfigFrom(
-            __DIR__.'/../Config/config.php', 'crm'
+            __DIR__ . '/../Config/config.php', 'crm'
         );
     }
 
@@ -67,11 +73,11 @@ class CRMServiceProvider extends ServiceProvider
     {
         $viewPath = resource_path('views/modules/crm');
 
-        $sourcePath = __DIR__.'/../Resources/views';
+        $sourcePath = __DIR__ . '/../Resources/views';
 
         $this->publishes([
             $sourcePath => $viewPath
-        ],'views');
+        ], 'views');
 
         $this->loadViewsFrom(array_merge(array_map(function ($path) {
             return $path . '/modules/crm';
@@ -90,7 +96,7 @@ class CRMServiceProvider extends ServiceProvider
         if (is_dir($langPath)) {
             $this->loadTranslationsFrom($langPath, 'crm');
         } else {
-            $this->loadTranslationsFrom(__DIR__ .'/../Resources/lang', 'crm');
+            $this->loadTranslationsFrom(__DIR__ . '/../Resources/lang', 'crm');
         }
     }
 
@@ -100,8 +106,8 @@ class CRMServiceProvider extends ServiceProvider
      */
     public function registerFactories()
     {
-        if (! app()->environment('production')) {
-           // app(Factory::class)->load(__DIR__ . '/../');
+        if (!app()->environment('production')) {
+            // app(Factory::class)->load(__DIR__ . '/../');
         }
     }
 
