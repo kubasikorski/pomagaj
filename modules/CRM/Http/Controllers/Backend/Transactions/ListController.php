@@ -4,6 +4,8 @@ namespace Modules\CRM\Http\Controllers\Backend\Transactions;
 
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
+use Modules\CRM\Entities\Kids;
+use Modules\CRM\Entities\Transactions;
 
 /**
  * Class ListController.
@@ -16,12 +18,78 @@ class ListController extends Controller
     /**
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
-    public function index()
+    public function index(Request $request)
     {
         $this->grant('crm-transactions-list');
-        return view('crm::backend.transactions.list.index', [
+        $filter = session('crm.transactions.filter', []);
+        $balance = 0;
+        if (isset($filter['kid_id'])) {
+            $feed = Transactions::where(
+                function ($query) use ($filter) {
+                    $this->filterQuery($query, $filter);
+                }
+            )->orderBy('data_operacji', 'desc');
 
+            $balance = $this->getBalance($feed);
+
+            $list = $feed->paginate();
+        } else {
+            $list = null;
+        }
+
+        $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
+        return view('crm::backend.transactions.list.index', [
+            'list' => $list,
+            'kids' => $kids,
+            'filter' => $filter,
+            'balance' => $balance
         ]);
+    }
+
+    public function getBalance($feed)
+    {
+        $balance = 0;
+        foreach ($feed->get() as $item) {
+            if ($item->wplata > 0) {
+                $balance += $item->wplata;
+            }
+            if ($item->wyplata > 0) {
+                $balance -= $item->wyplata;
+            }
+            $balance = round($balance, 2);
+        }
+        return number_format($balance, 2, '.', '');
+    }
+
+    public function filterQuery(&$query, $filter)
+    {
+        if (isset($filter['data_operacji_od'])) {
+            $query->whereDate('data_operacji', '>=', $filter['data_operacji_od']);
+        }
+        if (isset($filter['data_operacji_do'])) {
+            $query->whereDate('data_operacji', '<=', $filter['data_operacji_do']);
+        }
+        if (isset($filter['kid_id'])) {
+            $query->where('kid_id', $filter['kid_id']);
+        }
+    }
+
+    public function filterSet(Request $request)
+    {
+        $filter = [];
+        foreach ($request->get('filter', []) as $k => $v) {
+            if ($v) {
+                $filter[$k] = $v;
+            }
+        }
+        session()->put('crm.transactions.filter', $filter);
+        return redirect(route('backend.crm.transactions.list.index'));
+    }
+
+    public function filterReset()
+    {
+        session()->forget('crm.transactions.filter');
+        return redirect(route('backend.crm.transactions.list.index'));
     }
 
 }
