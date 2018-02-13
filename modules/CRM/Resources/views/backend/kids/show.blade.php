@@ -19,14 +19,14 @@
 
 @section('content')
     <div class="row">
-        <div class="col-xs-12 col-md-7">
+        <div class="col-xs-12 col-md-6">
             <div class="panel panel-mms">
                 <div class="panel-body">
                     @include('crm::backend.kids._form')
                 </div>
             </div>
         </div>
-        <div class="col-xs-12 col-md-5">
+        <div class="col-xs-12 col-md-6">
             <div class="panel panel-mms">
                 <div class="panel-body">
                     <h3>{{$model->name}} {{$model->surname}}</h3>

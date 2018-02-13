@@ -1,12 +1,13 @@
 <table class="table table-responsive table-bordered">
     <thead>
     <tr>
-        <th>Tytułem</th><th>Wpłata</th><th>Wypłata</th>
+        <th>Data</th><th>Tytułem</th><th>Wpłata</th><th>Wypłata</th>
     </tr>
     </thead>
     <tbody>
     @foreach($model->transactions as $item)
     <tr>
+        <td>{{$item->data_operacji}}</td>
         <td>{{$item->tytulem}}</td>
         <td>{{$item->wplata}}</td>
         <td>{{$item->wyplata}}</td>
