@@ -80,7 +80,7 @@ class Kids extends Model
 
     public function transactions()
     {
-        return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id');
+        return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id')->orderBy('data_operacji','DESC');
     }
 
     public function getBalanceAttribute()
