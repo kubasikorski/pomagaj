@@ -23,7 +23,7 @@ class ListController extends Controller
         $this->grant('crm-transactions-list');
         $filter = session('crm.transactions.filter', []);
         $balance = 0;
-        if (isset($filter['kid_id'])) {
+        if (isset($filter['kid_id']) || isset($filter['data_operacji_od'])) {
             $feed = Transactions::where(
                 function ($query) use ($filter) {
                     $this->filterQuery($query, $filter);
