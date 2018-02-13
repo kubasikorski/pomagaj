@@ -1,24 +1,32 @@
 <table class="table table-responsive table-bordered">
     <thead>
     <tr>
-        <th>Data</th><th>Tytułem</th><th>Wpłata</th><th>Wypłata</th>
+        <th colspan="4">
+            <strong>Saldo: {{$model->balance}} PLN</strong>
+        </th>
+    </tr>
+    <tr>
+        <th>Data</th>
+        <th>Tytułem</th>
+        <th>Wpłata</th>
+        <th>Wypłata</th>
     </tr>
     </thead>
     <tbody>
     @foreach($model->transactions as $item)
-    <tr>
-        <td>{{$item->data_operacji}}</td>
-        <td>{{$item->tytulem}}</td>
-        <td>{{$item->wplata}}</td>
-        <td>{{$item->wyplata}}</td>
-    </tr>
-        @endforeach
+        <tr>
+            <td>{{$item->data_operacji}}</td>
+            <td>{{$item->tytulem}}</td>
+            <td>{{$item->wplata}}</td>
+            <td>{{$item->wyplata}}</td>
+        </tr>
+    @endforeach
     </tbody>
-<tfoot>
-<tr>
-    <td colspan="4">
-        <strong>Saldo: {{$model->balance}} PLN</strong>
-    </td>
-</tr>
-</tfoot>
+    <tfoot>
+    <tr>
+        <td colspan="4">
+            <strong>Saldo: {{$model->balance}} PLN</strong>
+        </td>
+    </tr>
+    </tfoot>
 </table>
