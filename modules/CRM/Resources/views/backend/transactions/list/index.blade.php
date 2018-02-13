@@ -15,7 +15,7 @@
             <h3 class="panel-title">@gt('Lista')</h3>
         </div>
         <div class="panel-body">
-            @if(isset($list) !is_null($list))
+            @if(isset($list) && !is_null($list))
                 <h3>Saldo: {{$balance}} PLN</h3>
                 <hr>
                 <div class="table-responsive">
