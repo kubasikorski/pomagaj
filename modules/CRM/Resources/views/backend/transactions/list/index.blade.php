@@ -17,6 +17,7 @@
         <div class="panel-body">
             @if(count($list) > 0)
                 <h3>Saldo: {{$balance}} PLN</h3>
+                <hr>
                 <div class="table-responsive">
                     <table class="table table-striped">
                         <thead>
