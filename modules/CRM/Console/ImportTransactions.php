@@ -40,7 +40,7 @@ class ImportTransactions extends Command
      */
     public function handle()
     {
-        $wpisy = \DB::connection('import')->table('transakcje')->where('dotyczy', '>', '0')->orderBy('Id_trans', 'DESC')->get();
+        $wpisy = \DB::connection('import')->table('transakcje')->where('dotyczy', '>', '0')->orderBy('Id_trans', 'ASC')->get();
         foreach ($wpisy as $item) {
             if ($item->Id_trans_powiazanej > 0) {
                 $powiazana = \DB::connection('import')->table('transakcje_wyciag')->where('id', $item->Id_trans_powiazanej)->first();
