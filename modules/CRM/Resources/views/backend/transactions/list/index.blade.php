@@ -28,7 +28,6 @@
                         <th>@gt('Wypłata')</th>
                         <th>@gt('Tytułem')</th>
                         <th>@gt('Kontrahent')</th>
-                        <th>@gt('Kategoria')</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -41,14 +40,12 @@
                             <td>{{ $v->wyplata }}</td>
                             <td>{{ $v->tytulem }}</td>
                             <td>{{ $v->kontrahent }}</td>
-                            <td>{{ $v->kategoria }}</td>
                         </tr>
                     @endforeach
                     </tbody>
                 </table>
-
-
-                {{--                {!! $list->links() !!}--}}
+                <hr>
+                <a href="{{ route('backend.crm.transactions.list.xls') }}" class="btn btn-primary"><i class="fa fa-file-excel-o"></i> Eksport do XLS</a>
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif

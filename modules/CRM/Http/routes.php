@@ -24,6 +24,7 @@ Route::group([
     Route::post('transactions/import/make/{file}', 'Transactions\ImportController@make')->name('transactions.import.make');
     //
     Route::get('transactions/list/index', 'Transactions\ListController@index')->name('transactions.list.index');
+    Route::get('transactions/list/xls', 'Transactions\ListController@xlsExport')->name('transactions.list.xls');
     Route::get('transactions/list/filter', 'Transactions\ListController@filterReset')->name('transactions.list.filter');
     Route::post('transactions/list/filter', 'Transactions\ListController@filterSet')->name('transactions.list.filter');
 

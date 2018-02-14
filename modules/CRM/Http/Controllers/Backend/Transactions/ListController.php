@@ -24,18 +24,11 @@ class ListController extends Controller
         $filter = session('crm.transactions.filter', []);
         $balance = 0;
         if (count($filter) > 0) {
-            $list = Transactions::where(
-                function ($query) use ($filter) {
-                    $this->filterQuery($query, $filter);
-                }
-            )->orderBy('data_operacji', 'desc')->get();
-
+            $list = $this->getList($filter);
             $balance = $this->getBalance($list);
-
         } else {
             $list = null;
         }
-
         $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
         return view('crm::backend.transactions.list.index', [
             'list' => $list,
@@ -43,6 +36,14 @@ class ListController extends Controller
             'filter' => $filter,
             'balance' => $balance
         ]);
+    }
+
+    private function getList($filter){
+        return Transactions::where(
+            function ($query) use ($filter) {
+                $this->filterQuery($query, $filter);
+            }
+        )->orderBy('data_operacji', 'desc')->get();
     }
 
     public function getBalance($list)
@@ -108,6 +109,32 @@ class ListController extends Controller
     {
         session()->forget('crm.transactions.filter');
         return redirect(route('backend.crm.transactions.list.index'));
+    }
+
+    public function xlsExport(Request $request){
+        $filter = session('crm.transactions.filter', []);
+        $list = $this->getList($filter);
+        $array = $this->processToArray($list);
+        \Excel::create('lista-transakcji', function($excel) use($array) {
+            $excel->sheet('Arkusz1', function($sheet) use($array) {
+                $sheet->fromArray($array);
+            });
+        })->export('xls');
+    }
+
+    private function processToArray($list){
+        $array = [];
+        foreach($list as $key=>$item){
+            $array[$key] = [];
+            $array[$key]['data_operacji'] = $item->data_operacji;
+            $array[$key]['podopieczny'] = $item->kid->surname.' '.$item->kid->name;
+            $array[$key]['dowod_ksiegowy'] = $item->dowod_ksiegowy;
+            $array[$key]['wplata'] = $item->wplata;
+            $array[$key]['wyplata'] = $item->wyplata;
+            $array[$key]['tytulem'] = $item->tytulem;
+            $array[$key]['kontrahent'] = $item->kontrahent;
+        }
+        return $array;
     }
 
 }

@@ -17,7 +17,6 @@ class Transactions extends Model
      * @var string
      */
     protected $table = 'transactions';
-
     /**
      * @var array
      */
