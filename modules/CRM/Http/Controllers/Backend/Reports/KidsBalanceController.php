@@ -18,7 +18,7 @@ class KidsBalanceController extends Controller
     {
         $this->grant('crm-reports-kidsbalance');
         $filter = session('crm.kidsbalance.filter', []);
-        $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname','accountant_number']);
+        $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
         if (count($filter) > 0) {
             $list = $this->getList($filter);
         } else {
@@ -38,7 +38,7 @@ class KidsBalanceController extends Controller
             if (isset($filter['kid_id'])) {
                 $query->where('id', $filter['kid_id']);
             }
-        })->get(['id', 'name', 'surname']);
+        })->get(['id', 'name', 'surname','accountant_number']);
         foreach ($list as $kid) {
             $calcBalance = $this->calcBalance($kid->id, (isset($filter['data_operacji_od']) ? $filter['data_operacji_od'] : null), (isset($filter['data_operacji_do']) ? $filter['data_operacji_do'] : null));
             $kid->nbalance = number_format($calcBalance->sum, 2, '.', '');
