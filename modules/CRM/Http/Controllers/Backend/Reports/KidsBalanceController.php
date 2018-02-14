@@ -23,9 +23,9 @@ class KidsBalanceController extends Controller
             $Kids = Kids::get();
             foreach ($Kids as $kid) {
                 $calcBalance = $this->calcBalance($kid->id, (isset($filter['data_operacji_od']) ? $filter['data_operacji_od'] : null), (isset($filter['data_operacji_do']) ? $filter['data_operacji_do'] : null));
-                $kid->nbalance = $calcBalance->sum;
-                $kid->in = $calcBalance->in;
-                $kid->out = $calcBalance->out;
+                $kid->nbalance = number_format($calcBalance->sum, 2, '.', '');
+                $kid->in = number_format($calcBalance->in, 2, '.', '');
+                $kid->out = number_format($calcBalance->out, 2, '.', '');
             }
         } else {
             $Kids = null;
@@ -61,6 +61,9 @@ class KidsBalanceController extends Controller
                 $result->out += $item->wyplata;
                 $result->sum -= $item->wyplata;
             }
+            $result->in = round($result->in, 2);
+            $result->out = round($result->out, 2);
+            $result->sum = round($result->sum, 2);
         }
         return $result;
     }
