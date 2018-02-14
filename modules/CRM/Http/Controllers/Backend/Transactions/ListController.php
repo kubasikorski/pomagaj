@@ -75,6 +75,10 @@ class ListController extends Controller
         if (isset($filter['kontrahent'])) {
             $query->where('kontrahent','LIKE', '%'.$filter['kontrahent'].'%');
         }
+        if (isset($filter['tytulem'])) {
+            $query->where('tytulem','LIKE', '%'.$filter['tytulem'].'%');
+        }
+
         if (isset($filter['wplata_od'])) {
             $query->where('wplata', '>=', $filter['wplata_od']);
         }

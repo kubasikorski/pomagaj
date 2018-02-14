@@ -42,6 +42,13 @@
                                class="form-control">
                     </div>
                 </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_tytulem">@gt('Tytuł')</label>
+                        <input type="text" name="filter[tytulem]" value="{{ $filter['tytulem'] or '' }}" id="filter_tytulem"
+                               class="form-control">
+                    </div>
+                </div>
             </div>
             <div class="row">
                 <div class="col-md-2">
