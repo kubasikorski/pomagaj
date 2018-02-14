@@ -9,9 +9,12 @@
         <tbody>
         @foreach($model->documents as $item)
             <tr>
-                <td><a href="{{ route('backend.crm.kids.documents.download',[$model->id ,$item->id]) }}">{{$item->document_name}}</a></td>
+                <td>
+                    <a href="{{ route('backend.crm.kids.documents.download',[$item->id]) }}">{{$item->document_name}}</a>
+                </td>
                 <td class="action">
-                    <a href="{{ route('backend.crm.kids.documents.download',[$model->id ,$item->id]) }}" class="btn btn-xs btn-primary"><i
+                    <a href="{{ route('backend.crm.kids.documents.download',[$item->id]) }}"
+                       class="btn btn-xs btn-primary"><i
                                 class="fa fa-fw fa-download"></i></a>
                     <form method="post"
                           action="{{ route('backend.crm.kids.documents.destroy',[$model->id ,$item->id]) }}"

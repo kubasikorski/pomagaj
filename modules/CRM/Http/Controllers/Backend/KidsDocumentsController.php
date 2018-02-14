@@ -30,7 +30,10 @@ class KidsDocumentsController extends Controller
         $model->fill(array_merge($request->all(), [
             'kid_id' => $kidId
         ]))->save();
-        $filename = uniqid() . '_' . $model->id . '.' . $request->document_file->extension();
+        $path = $request->document_file->path();
+        $oriname = $request->document_file->getClientOriginalName();
+        $oriname = str_replace('.' . $request->document_file->extension(), '', $oriname);
+        $filename = str_slug($oriname) . '.' . $request->document_file->extension();
         $path = $request->document_file->storeAs('kids-documents/' . $kidId, $filename);
         $model->document_file = $filename;
         $model->save();
@@ -38,10 +41,10 @@ class KidsDocumentsController extends Controller
         return redirect(route('backend.crm.kids.edit', $kidId));
     }
 
-    public function download($kidId, $id)
+    public function download($id)
     {
         $kd = KidsDocuments::findOrFail($id);
-        return response()->download(storage_path() . 'kids-documents/' . $kd->kid_id . '/' . $kd->document_file);
+        return response()->download(storage_path() . '/app/kids-documents/' . $kd->kid_id . '/' . $kd->document_file);
     }
 
     public function destroy($kidId, $id)

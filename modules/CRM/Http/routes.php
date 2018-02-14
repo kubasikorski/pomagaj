@@ -14,9 +14,9 @@ Route::group([
     Route::post('kids/{id}/certificates/store', 'KidsCertificatesController@store')->name('kids.certificates.store');
     Route::delete('kids/{kidid}/certificates/destroy/{id}', 'KidsCertificatesController@destroy')->name('kids.certificates.destroy');
     //
+    Route::get('kids/documents/download/{id}', 'KidsDocumentsController@download')->name('kids.documents.download');
     Route::post('kids/{id}/documents/store', 'KidsDocumentsController@store')->name('kids.documents.store');
     Route::delete('kids/{kidid}/documents/destroy/{id}', 'KidsDocumentsController@destroy')->name('kids.documents.destroy');
-    Route::delete('kids/{kidid}/documents/download/{id}', 'KidsDocumentsController@download')->name('kids.documents.download');
     //
     Route::post('kids/{id}/photo/store', 'KidsPhotoController@store')->name('kids.photo.store');
     Route::get('kids/{id}/photo/delete', 'KidsPhotoController@delete')->name('kids.photo.delete');
