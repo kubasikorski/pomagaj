@@ -18,6 +18,7 @@
                     <tr>
                         <th>@gt('Nazwisko')</th>
                         <th>@gt('Imię')</th>
+                        <th>@gt('Numer księgowy')</th>
                         <th>@gt('Suma wpłat')</th>
                         <th>@gt('Suma wypłat')</th>
                         <th>@gt('Saldo')</th>
@@ -28,6 +29,7 @@
                         <tr>
                             <td>{{$v->surname}}</td>
                             <td>{{$v->name}}</td>
+                            <td>{{$v->accountant_number}}</td>
                             <td>{{$v->in}}</td>
                             <td>{{$v->out}}</td>
                             <td>{{$v->nbalance}}</td>
@@ -36,7 +38,8 @@
                     </tbody>
                 </table>
                 <hr>
-                <a href="{{ route('backend.crm.reports.kids-balance.xls') }}" class="btn btn-primary"><i class="fa fa-file-excel-o"></i> Eksport do XLS</a>
+                <a href="{{ route('backend.crm.reports.kids-balance.xls') }}" class="btn btn-primary"><i
+                            class="fa fa-file-excel-o"></i> Eksport do XLS</a>
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif

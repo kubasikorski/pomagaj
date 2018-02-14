@@ -18,7 +18,7 @@ class KidsBalanceController extends Controller
     {
         $this->grant('crm-reports-kidsbalance');
         $filter = session('crm.kidsbalance.filter', []);
-        $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
+        $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname','accountant_number']);
         if (count($filter) > 0) {
             $list = $this->getList($filter);
         } else {
