@@ -19,7 +19,7 @@ class KidsBalanceController extends Controller
         $this->grant('crm-reports-kidsbalance');
         $filter = session('crm.kidsbalance.filter', []);
         $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
-        $balance = 0;
+        $total_balance = 0;
         if (count($filter) > 0) {
             $list = Kids::where(function ($query) use ($filter) {
                 if (isset($filter['kid_id'])) {
@@ -31,6 +31,7 @@ class KidsBalanceController extends Controller
                 $kid->nbalance = number_format($calcBalance->sum, 2, '.', '');
                 $kid->in = number_format($calcBalance->in, 2, '.', '');
                 $kid->out = number_format($calcBalance->out, 2, '.', '');
+                $total_balance+=$calcBalance->sum;
             }
         } else {
             $list = null;
@@ -40,6 +41,7 @@ class KidsBalanceController extends Controller
             'list' => $list,
             'kids' => $kids,
             'filter' => $filter,
+            'total_balance'=>number_format($total_balance, 2, '.', '')
         ]);
     }
 

@@ -18,7 +18,6 @@
             @if(isset($list) && !is_null($list))
                 <h3>Saldo: {{$balance}} PLN</h3>
                 <hr>
-
                 <table class="table-responsive table table-striped datatable">
                     <thead>
                     <tr>
