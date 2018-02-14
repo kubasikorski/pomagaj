@@ -17,6 +17,7 @@ class Transactions extends Model
      * @var string
      */
     protected $table = 'transactions';
+    protected $appends = ['kidname'];
     /**
      * @var array
      */
@@ -28,6 +29,11 @@ class Transactions extends Model
     public function kid()
     {
         return $this->hasOne('Modules\CRM\Entities\Kids', 'id', 'kid_id');
+    }
+
+    public function getKidNameAttribute()
+    {
+        return $this->kid->surname.' '.$this->kid->name;
     }
 
 }

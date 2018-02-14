@@ -107,19 +107,4 @@ class KidsBalanceController extends Controller
         })->export('xls');
     }
 
-    private function processToArray($list){
-        $array = [];
-        foreach($list as $key=>$item){
-            $array[$key] = [];
-            $array[$key]['data_operacji'] = $item->data_operacji;
-            $array[$key]['podopieczny'] = $item->kid->surname.' '.$item->kid->name;
-            $array[$key]['dowod_ksiegowy'] = $item->dowod_ksiegowy;
-            $array[$key]['wplata'] = $item->wplata;
-            $array[$key]['wyplata'] = $item->wyplata;
-            $array[$key]['tytulem'] = $item->tytulem;
-            $array[$key]['kontrahent'] = $item->kontrahent;
-        }
-        return $array;
-    }
-
 }

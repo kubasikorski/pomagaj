@@ -42,7 +42,8 @@ class ListController extends Controller
      * @param $filter
      * @return mixed
      */
-    private function getList($filter){
+    private function getList($filter)
+    {
         return Transactions::where(
             function ($query) use ($filter) {
                 $this->filterQuery($query, $filter);
@@ -115,30 +116,15 @@ class ListController extends Controller
         return redirect(route('backend.crm.transactions.list.index'));
     }
 
-    public function xlsExport(Request $request){
+    public function xlsExport(Request $request)
+    {
         $filter = session('crm.transactions.filter', []);
         $list = $this->getList($filter);
-        $array = $this->processToArray($list);
-        \Excel::create('lista-transakcji', function($excel) use($array) {
-            $excel->sheet('Arkusz1', function($sheet) use($array) {
-                $sheet->fromArray($array);
+        \Excel::create('lista-transakcji', function ($excel) use ($list) {
+            $excel->sheet('Lista transakcji', function ($sheet) use ($list) {
+                $sheet->fromModel($list);
             });
         })->export('xls');
-    }
-
-    private function processToArray($list){
-        $array = [];
-        foreach($list as $key=>$item){
-            $array[$key] = [];
-            $array[$key]['data_operacji'] = $item->data_operacji;
-            $array[$key]['podopieczny'] = $item->kid->surname.' '.$item->kid->name;
-            $array[$key]['dowod_ksiegowy'] = $item->dowod_ksiegowy;
-            $array[$key]['wplata'] = $item->wplata;
-            $array[$key]['wyplata'] = $item->wyplata;
-            $array[$key]['tytulem'] = $item->tytulem;
-            $array[$key]['kontrahent'] = $item->kontrahent;
-        }
-        return $array;
     }
 
 }
