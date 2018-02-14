@@ -7,7 +7,7 @@
         </div>
         <div class="panel-body">
             <div class="row">
-                <div class="col-md-2">
+                <div class="col-md-4">
                     <div class="form-group">
                         <label for="filter_kid_id">@gt('Dziecko')</label>
                         <select name="filter[kid_id]" id="filter_order_id"
