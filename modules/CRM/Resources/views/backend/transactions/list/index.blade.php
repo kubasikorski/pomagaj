@@ -18,36 +18,36 @@
             @if(isset($list) && !is_null($list))
                 <h3>Saldo: {{$balance}} PLN</h3>
                 <hr>
-                <div class="table-responsive ">
-                    <table class="table table-striped datatable">
-                        <thead>
+
+                <table class="table-responsive table table-striped datatable">
+                    <thead>
+                    <tr>
+                        <th>@gt('Podopieczny')</th>
+                        <th>@gt('Data operacji')</th>
+                        <th>@gt('Dowód księgowy')</th>
+                        <th>@gt('Wpłata')</th>
+                        <th>@gt('Wypłata')</th>
+                        <th>@gt('Tytułem')</th>
+                        <th>@gt('Kontrahent')</th>
+                        <th>@gt('Kategoria')</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($list as $v)
                         <tr>
-                            <th>@gt('Podopieczny')</th>
-                            <th>@gt('Data operacji')</th>
-                            <th>@gt('Dowód księgowy')</th>
-                            <th>@gt('Wpłata')</th>
-                            <th>@gt('Wypłata')</th>
-                            <th>@gt('Tytułem')</th>
-                            <th>@gt('Kontrahent')</th>
-                            <th>@gt('Kategoria')</th>
+                            <td>{{$v->kid->surname}} {{$v->kid->name}}</td>
+                            <td>{{ $v->data_operacji }}</td>
+                            <td>{{ $v->dowod_ksiegowy }}</td>
+                            <td>{{ $v->wplata }}</td>
+                            <td>{{ $v->wyplata }}</td>
+                            <td>{{ $v->tytulem }}</td>
+                            <td>{{ $v->kontrahent }}</td>
+                            <td>{{ $v->kategoria }}</td>
                         </tr>
-                        </thead>
-                        <tbody>
-                        @foreach($list as $v)
-                            <tr>
-                                <td>{{$v->kid->surname}} {{$v->kid->name}}</td>
-                                <td>{{ $v->data_operacji }}</td>
-                                <td>{{ $v->dowod_ksiegowy }}</td>
-                                <td>{{ $v->wplata }}</td>
-                                <td>{{ $v->wyplata }}</td>
-                                <td>{{ $v->tytulem }}</td>
-                                <td>{{ $v->kontrahent }}</td>
-                                <td>{{ $v->kategoria }}</td>
-                            </tr>
-                        @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                    @endforeach
+                    </tbody>
+                </table>
+
 
                 {{--                {!! $list->links() !!}--}}
             @else
@@ -77,9 +77,7 @@
                 buttons: [],
                 stateSave: true,
                 "order": [[1, "asc"]],
-                "columnDefs": [
-
-                ],
+                "columnDefs": [],
                 "language": {
                     "url": "/backend/datatables/pl.json"
                 }

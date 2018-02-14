@@ -20,31 +20,51 @@ class KidsBalanceController extends Controller
         $filter = session('crm.kidsbalance.filter', []);
         $balance = 0;
         if (count($filter) > 0) {
-            $list = Transactions::where(
-                function ($query) use ($filter) {
-                    $this->filterQuery($query, $filter);
-                }
-            )->orderBy('data_operacji', 'desc')->get();
+            $Kids = Kids::get();
+            foreach ($Kids as $kid) {
+                $calcBalance = $this->calcBalance($kid->id, (isset($filter['data_operacji_od']) ? $filter['data_operacji_od'] : null), (isset($filter['data_operacji_do']) ? $filter['data_operacji_do'] : null));
+                $kid->nbalance = $calcBalance->sum;
+                $kid->in = $calcBalance->in;
+                $kid->out = $calcBalance->out;
+            }
         } else {
-            $list = null;
+            $Kids = null;
         }
 
         return view('crm::backend.reports.kidsbalance.index', [
-            'list' => $list,
+            'Kids' => $Kids,
             'filter' => $filter,
         ]);
     }
 
-    public function filterQuery(&$query, $filter)
+    private function calcBalance($kidId, $dateFrom, $dateTo)
     {
-        if (isset($filter['data_operacji_od'])) {
-            $query->whereDate('data_operacji', '>=', $filter['data_operacji_od']);
+        $result = new \stdClass();
+        $result->sum = 0;
+        $result->in = 0;
+        $result->out = 0;
+        $feed = Transactions::where(function ($query) use ($kidId, $dateFrom, $dateTo) {
+            $query->where('kid_id', $kidId);
+            if (isset($dateFrom) && $dateFrom != '') {
+                $query->whereDate('data_operacji', '>=', $dateFrom);
+            }
+            if (isset($dateTo) && $dateTo != '') {
+                $query->whereDate('data_operacji', '<=', $dateTo);
+            }
+        })->get(['wplata', 'wyplata']);
+        foreach ($feed as $item) {
+            if ($item->wplata > 0) {
+                $result->in += $item->wplata;
+                $result->sum += $item->wplata;
+            }
+            if ($item->wyplata > 0) {
+                $result->out += $item->wyplata;
+                $result->sum -= $item->wyplata;
+            }
         }
-        if (isset($filter['data_operacji_do'])) {
-            $query->whereDate('data_operacji', '<=', $filter['data_operacji_do']);
-        }
-
+        return $result;
     }
+
 
     public function filterSet(Request $request)
     {
@@ -55,13 +75,13 @@ class KidsBalanceController extends Controller
             }
         }
         session()->put('crm.kidsbalance.filter', $filter);
-        return redirect(route('backend.crm.reports.kidsbalance.index'));
+        return redirect(route('backend.crm.reports.kids-balance.index'));
     }
 
     public function filterReset()
     {
         session()->forget('crm.kidsbalance.filter');
-        return redirect(route('backend.crm.reports.kidsbalance.index'));
+        return redirect(route('backend.crm.reports.kids-balance.index'));
     }
 
 }

@@ -12,7 +12,32 @@
             <h3 class="panel-title">@gt('Lista')</h3>
         </div>
         <div class="panel-body">
-
+            @if(isset($Kids) && !is_null($Kids))
+                <table class="table-responsive  table table-striped datatable">
+                    <thead>
+                    <tr>
+                        <th>@gt('Nazwisko')</th>
+                        <th>@gt('Imię')</th>
+                        <th>@gt('Suma wpłat')</th>
+                        <th>@gt('Suma wypłat')</th>
+                        <th>@gt('Saldo')</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($Kids as $v)
+                        <tr>
+                            <td>{{$v->surname}}</td>
+                            <td>{{$v->name}}</td>
+                            <td>{{$v->in}}</td>
+                            <td>{{$v->out}}</td>
+                            <td>{{$v->nbalance}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            @else
+                <p>@gt('Lista jest pusta.')</p>
+            @endif
         </div>
     </div>
 @endsection
@@ -35,10 +60,8 @@
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [],
                 stateSave: true,
-                "order": [[1, "asc"]],
-                "columnDefs": [
-
-                ],
+                "order": [[0, "asc"]],
+                "columnDefs": [],
                 "language": {
                     "url": "/backend/datatables/pl.json"
                 }
