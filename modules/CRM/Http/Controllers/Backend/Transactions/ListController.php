@@ -72,6 +72,21 @@ class ListController extends Controller
         if (isset($filter['kid_id'])) {
             $query->where('kid_id', $filter['kid_id']);
         }
+        if (isset($filter['kontrahent'])) {
+            $query->where('kontrahent','LIKE', '%'.$filter['kontrahent'].'%');
+        }
+        if (isset($filter['wplata_od'])) {
+            $query->where('wplata', '>=', $filter['wplata_od']);
+        }
+        if (isset($filter['wplata_do'])) {
+            $query->where('wplata', '<=', $filter['wplata_do']);
+        }
+        if (isset($filter['wyplata_od'])) {
+            $query->where('wyplata', '>=', $filter['wyplata_od']);
+        }
+        if (isset($filter['wyplata_do'])) {
+            $query->where('wyplata', '<=', $filter['wyplata_do']);
+        }
     }
 
     public function filterSet(Request $request)

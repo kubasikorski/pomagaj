@@ -35,6 +35,43 @@
                                class="form-control datepicker">
                     </div>
                 </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_kontrahent">@gt('Kontrahent')</label>
+                        <input type="text" name="filter[kontrahent]" value="{{ $filter['kontrahent'] or '' }}" id="filter_kontrahent"
+                               class="form-control">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_wplata_od">@gt('Wpłata od')</label>
+                        <input type="number" step="0.01" name="filter[wplata_od]" value="{{ $filter['wplata_od'] or '' }}" id="filter_wplata_od"
+                               class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_wplata_do">@gt('Wpłata do')</label>
+                        <input type="number" step="0.01" name="filter[wplata_do]" value="{{ $filter['wplata_do'] or '' }}" id="filter_wplata_do"
+                               class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_wyplata_od">@gt('Wypłata od')</label>
+                        <input type="number" step="0.01" name="filter[wyplata_od]" value="{{ $filter['wyplata_od'] or '' }}" id="filter_wyplata_od"
+                               class="form-control">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_wyplata_do">@gt('Wypłata do')</label>
+                        <input type="number" step="0.01" name="filter[wyplata_do]" value="{{ $filter['wyplata_do'] or '' }}" id="filter_wyplata_do"
+                               class="form-control">
+                    </div>
+                </div>
             </div>
         </div>
         <div class="panel-footer">
