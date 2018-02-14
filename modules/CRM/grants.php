@@ -51,6 +51,16 @@ return [
                     ],
                 ],
             ],
+            [
+                'name' => 'Raporty',
+                'slug' => 'crm-reports',
+                'grants' => [
+                    [
+                        'name' => 'Salda dzieci',
+                        'slug' => 'crm-reports-kidsbalance',
+                    ],
+                ],
+            ],
 
         ],
     ],
