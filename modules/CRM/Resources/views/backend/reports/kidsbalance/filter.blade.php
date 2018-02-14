@@ -17,7 +17,6 @@
                                 <option @if( isset($filter['kid_id']) && $filter['kid_id'] == $kid->id)selected @endif value="{{$kid->id}}"> {{$kid->surname}} {{$kid->name}}</option>
                             @endforeach
                         </select>
-
                     </div>
                 </div>
                 <div class="col-md-2">
