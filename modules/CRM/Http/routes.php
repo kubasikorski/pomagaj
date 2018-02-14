@@ -29,6 +29,7 @@ Route::group([
     Route::post('transactions/list/filter', 'Transactions\ListController@filterSet')->name('transactions.list.filter');
 
     Route::get('reports/kids-balance/index', 'Reports\KidsBalanceController@index')->name('reports.kids-balance.index');
+    Route::get('reports/kids-balance/xls', 'Reports\KidsBalanceController@xlsExport')->name('reports.kids-balance.xls');
     Route::get('reports/kids-balance/filter', 'Reports\KidsBalanceController@filterReset')->name('reports.kids-balance.filter');
     Route::post('reports/kids-balance/filter', 'Reports\KidsBalanceController@filterSet')->name('reports.kids-balance.filter');
 });

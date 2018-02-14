@@ -13,8 +13,6 @@
         </div>
         <div class="panel-body">
             @if(isset($list) && !is_null($list))
-                <h3>Saldo: {{$total_balance}} PLN</h3>
-                <hr>
                 <table class="table-responsive  table table-striped datatable">
                     <thead>
                     <tr>
@@ -37,6 +35,8 @@
                     @endforeach
                     </tbody>
                 </table>
+                <hr>
+                <a href="{{ route('backend.crm.reports.kids-balance.xls') }}" class="btn btn-primary"><i class="fa fa-file-excel-o"></i> Eksport do XLS</a>
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif

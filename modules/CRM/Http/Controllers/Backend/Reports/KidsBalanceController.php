@@ -19,20 +19,8 @@ class KidsBalanceController extends Controller
         $this->grant('crm-reports-kidsbalance');
         $filter = session('crm.kidsbalance.filter', []);
         $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
-        $total_balance = 0;
         if (count($filter) > 0) {
-            $list = Kids::where(function ($query) use ($filter) {
-                if (isset($filter['kid_id'])) {
-                    $query->where('id', $filter['kid_id']);
-                }
-            })->get();
-            foreach ($list as $kid) {
-                $calcBalance = $this->calcBalance($kid->id, (isset($filter['data_operacji_od']) ? $filter['data_operacji_od'] : null), (isset($filter['data_operacji_do']) ? $filter['data_operacji_do'] : null));
-                $kid->nbalance = number_format($calcBalance->sum, 2, '.', '');
-                $kid->in = number_format($calcBalance->in, 2, '.', '');
-                $kid->out = number_format($calcBalance->out, 2, '.', '');
-                $total_balance+=$calcBalance->sum;
-            }
+            $list = $this->getList($filter);
         } else {
             $list = null;
         }
@@ -41,8 +29,22 @@ class KidsBalanceController extends Controller
             'list' => $list,
             'kids' => $kids,
             'filter' => $filter,
-            'total_balance'=>number_format($total_balance, 2, '.', '')
         ]);
+    }
+
+    private function getList($filter){
+        $list = Kids::where(function ($query) use ($filter) {
+            if (isset($filter['kid_id'])) {
+                $query->where('id', $filter['kid_id']);
+            }
+        })->get(['id','name','surname']);
+        foreach ($list as $kid) {
+            $calcBalance = $this->calcBalance($kid->id, (isset($filter['data_operacji_od']) ? $filter['data_operacji_od'] : null), (isset($filter['data_operacji_do']) ? $filter['data_operacji_do'] : null));
+            $kid->nbalance = number_format($calcBalance->sum, 2, '.', '');
+            $kid->in = number_format($calcBalance->in, 2, '.', '');
+            $kid->out = number_format($calcBalance->out, 2, '.', '');
+        }
+        return $list;
     }
 
     private function calcBalance($kidId, $dateFrom, $dateTo)
@@ -93,6 +95,31 @@ class KidsBalanceController extends Controller
     {
         session()->forget('crm.kidsbalance.filter');
         return redirect(route('backend.crm.reports.kids-balance.index'));
+    }
+
+    public function xlsExport(Request $request){
+        $filter = session('crm.kidsbalance.filter', []);
+        $array = $this->getList($filter);
+        \Excel::create('raport-salda-dzieci', function($excel) use($array) {
+            $excel->sheet('Arkusz1', function($sheet) use($array) {
+                $sheet->fromArray($array);
+            });
+        })->export('xls');
+    }
+
+    private function processToArray($list){
+        $array = [];
+        foreach($list as $key=>$item){
+            $array[$key] = [];
+            $array[$key]['data_operacji'] = $item->data_operacji;
+            $array[$key]['podopieczny'] = $item->kid->surname.' '.$item->kid->name;
+            $array[$key]['dowod_ksiegowy'] = $item->dowod_ksiegowy;
+            $array[$key]['wplata'] = $item->wplata;
+            $array[$key]['wyplata'] = $item->wyplata;
+            $array[$key]['tytulem'] = $item->tytulem;
+            $array[$key]['kontrahent'] = $item->kontrahent;
+        }
+        return $array;
     }
 
 }

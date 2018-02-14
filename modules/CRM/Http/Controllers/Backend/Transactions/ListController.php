@@ -38,6 +38,10 @@ class ListController extends Controller
         ]);
     }
 
+    /**
+     * @param $filter
+     * @return mixed
+     */
     private function getList($filter){
         return Transactions::where(
             function ($query) use ($filter) {
