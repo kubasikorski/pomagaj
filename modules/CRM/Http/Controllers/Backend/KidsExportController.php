@@ -20,13 +20,14 @@ class KidsExportController extends Controller
     {
         $this->grant('crm-kids-export');
         return view('crm::backend.kids.export', [
-
+            'fields' => $this->getFields(),
         ]);
     }
 
-    public function makeExport()
+    public function makeExport(Request $request)
     {
-        $list = $this->getList();
+        $fields = $request->get('field', []);
+        $list = $this->getList($fields);
         \Excel::create('lista-dzieci', function ($excel) use ($list) {
             $excel->sheet('Lista dzieci', function ($sheet) use ($list) {
                 $sheet->fromModel($list);
@@ -34,9 +35,23 @@ class KidsExportController extends Controller
         })->export('xls');
     }
 
-    public function getList()
+    public function getList($fields)
     {
-        return Kids::orderBy('surname', 'ASC')->get();
+        if (count($fields) > 0) {
+            return Kids::orderBy('surname', 'ASC')->get(array_merge(['id', 'surname', 'name'], $fields));
+        } else {
+            return Kids::orderBy('surname', 'ASC')->get();
+        }
+    }
+
+    private function getFields()
+    {
+        $arr = [
+            'accountant_number' => 'Numer księgowy',
+            'birth_date' => 'Data urodzin',
+            'join_date' => 'Data dołączenia',
+        ];
+        return $arr;
     }
 
 }
