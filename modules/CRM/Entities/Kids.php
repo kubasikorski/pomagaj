@@ -49,6 +49,23 @@ class Kids extends Model
         'is_visible' => 'boolean',
     ];
 
+    public static $fields = [
+        'birth_date'=>'Data urodzenia',
+        'join_date'=>'Data dołączenia',
+        'contract_expiration_date'=>'Data zakończenia umowy',
+        'email'=>'E-mail',
+        'phone'=>'Telefon',
+        'address'=>'Adres',
+        'correspondence_address'=>'Adres korespondencyjny',
+        'comment'=>'Uwagi',
+        'legal_guardian_name'=>'Imię i nazwisko opiekuna 1',
+        'legal_guardian_phone'=>'Telefon opiekuna 1',
+        'legal_guardian_name2'=>'Imię i nazwisko opiekuna 2',
+        'legal_guardian_phone2'=>'Telefon opiekuna 2',
+        'accountant_number'=>'Numer księgowy',
+        'diagnosis_of_the_disease'=>'Rozpoznanie choroby'
+    ];
+
     /**
      * @param $query
      * @return mixed

@@ -20,7 +20,7 @@ class KidsExportController extends Controller
     {
         $this->grant('crm-kids-export');
         return view('crm::backend.kids.export', [
-            'fields' => $this->getFields(),
+            'fields' => Kids::$fields,
         ]);
     }
 
@@ -44,14 +44,5 @@ class KidsExportController extends Controller
         }
     }
 
-    private function getFields()
-    {
-        $arr = [
-            'accountant_number' => 'Numer księgowy',
-            'birth_date' => 'Data urodzin',
-            'join_date' => 'Data dołączenia',
-        ];
-        return $arr;
-    }
 
 }
