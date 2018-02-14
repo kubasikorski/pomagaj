@@ -23,16 +23,15 @@ class ListController extends Controller
         $this->grant('crm-transactions-list');
         $filter = session('crm.transactions.filter', []);
         $balance = 0;
-        if (isset($filter['kid_id']) || isset($filter['data_operacji_od'])) {
-            $feed = Transactions::where(
+        if (count($filter) > 0) {
+            $list = Transactions::where(
                 function ($query) use ($filter) {
                     $this->filterQuery($query, $filter);
                 }
-            )->orderBy('data_operacji', 'desc');
+            )->orderBy('data_operacji', 'desc')->get();
 
-            $balance = $this->getBalance($feed);
+            $balance = $this->getBalance($list);
 
-            $list = $feed->get();
         } else {
             $list = null;
         }
@@ -46,10 +45,10 @@ class ListController extends Controller
         ]);
     }
 
-    public function getBalance($feed)
+    public function getBalance($list)
     {
         $balance = 0;
-        foreach ($feed->get() as $item) {
+        foreach ($list as $item) {
             if ($item->wplata > 0) {
                 $balance += $item->wplata;
             }
@@ -73,10 +72,10 @@ class ListController extends Controller
             $query->where('kid_id', $filter['kid_id']);
         }
         if (isset($filter['kontrahent'])) {
-            $query->where('kontrahent','LIKE', '%'.$filter['kontrahent'].'%');
+            $query->where('kontrahent', 'LIKE', '%' . $filter['kontrahent'] . '%');
         }
         if (isset($filter['tytulem'])) {
-            $query->where('tytulem','LIKE', '%'.$filter['tytulem'].'%');
+            $query->where('tytulem', 'LIKE', '%' . $filter['tytulem'] . '%');
         }
 
         if (isset($filter['wplata_od'])) {
