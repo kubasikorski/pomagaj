@@ -35,14 +35,24 @@
             </div>
             <div class="panel panel-mms">
                 <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Dokumenty')</h3>
+                </div>
+                <div class="panel-body">
+                    @include('crm::backend.kids._documents',['view'=>'show'])
+                </div>
+            </div>
+
+            <div class="panel panel-mms">
+                <div class="panel-heading">
                     <h3 class="panel-title">@gt('Orzeczenie o niepełnosprawności')</h3>
                 </div>
                 <div class="panel-body">
-                    @include('crm::backend.kids._certificates')
+                    @include('crm::backend.kids._certificates',['view'=>'show'])
                 </div>
             </div>
         </div>
     </div>
+
 
 @endsection
 @section('js')

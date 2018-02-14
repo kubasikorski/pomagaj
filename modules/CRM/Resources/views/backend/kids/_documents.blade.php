@@ -16,6 +16,7 @@
                     <a href="{{ route('backend.crm.kids.documents.download',[$item->id]) }}"
                        class="btn btn-xs btn-primary"><i
                                 class="fa fa-fw fa-download"></i></a>
+                    @if($view=='edit')
                     <form method="post"
                           action="{{ route('backend.crm.kids.documents.destroy',[$model->id ,$item->id]) }}"
                           class="form-delete">
@@ -24,6 +25,7 @@
                         <button type="button" class="confirm-delete btn btn-xs btn-danger"><i
                                     class="fa fa-fw fa-trash"></i></button>
                     </form>
+                    @endif
                 </td>
             </tr>
         @endforeach

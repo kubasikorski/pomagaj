@@ -70,7 +70,7 @@
                     <h3 class="panel-title">@gt('Dokumenty')</h3>
                 </div>
                 <div class="panel-body">
-                    @include('crm::backend.kids._documents')
+                    @include('crm::backend.kids._documents',['view'=>'edit'])
                 </div>
                 <div class="panel-footer">
                     <a href="#" class="btn btn-default openmodal-documents"><i class="fa fa-plus"></i> @gt('Dodaj
@@ -83,7 +83,7 @@
                     <h3 class="panel-title">@gt('Orzeczenie o niepełnosprawności')</h3>
                 </div>
                 <div class="panel-body">
-                    @include('crm::backend.kids._certificates')
+                    @include('crm::backend.kids._certificates',['view'=>'edit'])
                 </div>
                 <div class="panel-footer">
                     <a href="#" class="btn btn-default openmodal-certificates"><i class="fa fa-plus"></i> @gt('Dodaj

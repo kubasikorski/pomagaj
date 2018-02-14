@@ -15,14 +15,16 @@
                 <td>{{$item->begin_date}}</td>
                 <td>{{$item->end_date}}</td>
                 <td class="action">
-                    <form method="post"
-                          action="{{ route('backend.crm.kids.certificates.destroy',[$model->id ,$item->id]) }}"
-                          class="form-delete">
-                        {{ csrf_field() }}
-                        {{ method_field('DELETE') }}
-                        <button type="button" class="confirm-delete btn btn-xs btn-danger"><i
-                                    class="fa fa-fw fa-trash"></i></button>
-                    </form>
+                    @if($view=='edit')
+                        <form method="post"
+                              action="{{ route('backend.crm.kids.certificates.destroy',[$model->id ,$item->id]) }}"
+                              class="form-delete">
+                            {{ csrf_field() }}
+                            {{ method_field('DELETE') }}
+                            <button type="button" class="confirm-delete btn btn-xs btn-danger"><i
+                                        class="fa fa-fw fa-trash"></i></button>
+                        </form>
+                    @endif
                 </td>
             </tr>
         @endforeach
