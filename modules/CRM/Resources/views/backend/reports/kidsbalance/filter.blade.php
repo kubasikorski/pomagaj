@@ -9,6 +9,19 @@
             <div class="row">
                 <div class="col-md-2">
                     <div class="form-group">
+                        <label for="filter_kid_id">@gt('Dziecko')</label>
+                        <select name="filter[kid_id]" id="filter_order_id"
+                                class="form-control select2">
+                            <option value=""> - wybierz dziecko - </option>
+                            @foreach($kids as $kid)
+                                <option @if( isset($filter['kid_id']) && $filter['kid_id'] == $kid->id)selected @endif value="{{$kid->id}}"> {{$kid->surname}} {{$kid->name}}</option>
+                            @endforeach
+                        </select>
+
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
                         <label for="filter_data_operacji_od">@gt('Data od')</label>
                         <input type="text" name="filter[data_operacji_od]" value="{{ $filter['data_operacji_od'] or '' }}" id="filter_data_operacji_od"
                                class="form-control datepicker">

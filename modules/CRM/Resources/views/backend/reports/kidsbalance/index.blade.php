@@ -12,7 +12,7 @@
             <h3 class="panel-title">@gt('Lista')</h3>
         </div>
         <div class="panel-body">
-            @if(isset($Kids) && !is_null($Kids))
+            @if(isset($list) && !is_null($list))
                 <table class="table-responsive  table table-striped datatable">
                     <thead>
                     <tr>
@@ -24,7 +24,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    @foreach($Kids as $v)
+                    @foreach($list as $v)
                         <tr>
                             <td>{{$v->surname}}</td>
                             <td>{{$v->name}}</td>
