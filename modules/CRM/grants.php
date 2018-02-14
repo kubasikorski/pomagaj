@@ -35,6 +35,10 @@ return [
                         'name' => 'Dodawanie dziecka',
                         'slug' => 'crm-kids-create',
                     ],
+                    [
+                        'name' => 'Eksport danych dzieci',
+                        'slug' => 'crm-kids-export',
+                    ],
                 ],
             ],
             [

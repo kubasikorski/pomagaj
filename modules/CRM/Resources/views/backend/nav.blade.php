@@ -8,6 +8,9 @@
         <ul class="sidebar-dropdown-menu">
             @grant('crm-kids-index')
             <li{!! is_active_url('crm/kids') !!}><a href="{{ route('backend.crm.kids.index') }}">@gt('Zarządzanie dziećmi')</a></li>
+            @grant('crm-kids-export')
+            <li{!! is_active_url('crm/kids/export') !!}><a href="{{ route('backend.crm.kids.export.index') }}">@gt('Eksport danych dzieci')</a></li>
+            @endgrant
             @endgrant
         </ul>
     </li>

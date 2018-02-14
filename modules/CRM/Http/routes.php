@@ -8,6 +8,9 @@ Route::group([
     'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
 ], function() {
     Route::get('kids/import', 'KidsImportController@import')->name('kids.import');
+    Route::get('kids/export', 'KidsExportController@index')->name('kids.export.index');
+    Route::get('kids/export/make', 'KidsExportController@makeExport')->name('kids.export.make');
+    //
     Route::resource('kids', 'KidsController')->except([]);
     Route::put('kids/{id}/password', 'KidsController@resetPassword')->name('kids.password');
     //
