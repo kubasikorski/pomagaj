@@ -28,10 +28,9 @@ class KidListener
     {
 
         if ($kid->isDirty('photo_file') && $kid->photo_file == null) {
-            \Storage::delete('kids/' . $kid->getOriginal('photo_file'));
+            \Storage::delete('kids-photos/' . $kid->id . '/' . $kid->getOriginal('photo_file'));
         }
     }
-
 
 
 }

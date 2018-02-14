@@ -25,7 +25,7 @@ class KidsPhotoController extends Controller
             'photo_file' => 'required|image',
         ]);
         $filename = uniqid() . '_' . $model->id . '.' . $request->photo_file->extension();
-        $path = $request->photo_file->storeAs('kids', $filename);
+        $path = $request->photo_file->storeAs('kids-photos/' . $kidId, $filename);
         //
         $model->photo_file = $filename;
         $model->save();
@@ -37,7 +37,6 @@ class KidsPhotoController extends Controller
     public function delete($kidId)
     {
         $model = Kids::findOrFail($kidId);
-        \Storage::delete('file.jpg');
         //
         $model->photo_file = null;
         $model->save();

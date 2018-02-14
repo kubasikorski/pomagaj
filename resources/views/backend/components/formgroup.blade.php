@@ -1,5 +1,9 @@
 <div class="form-group{{ $errors->has($fieldname) ? ' has-error' : '' }}">
-    <label for="f_{{$fieldname}}">@gt($fieldtitle)@if($required == true)<sup>*</sup> @endif</label>
+    <label for="f_{{$fieldname}}">@gt($fieldtitle)@if($required == true)<sup>*</sup> @endif
+    @if(isset($additional) && $additional!='')
+        <br><small>{{$additional}}</small>
+    @endif
+    </label>
 
     @if($fieldtype == 'textarea')
         <textarea class="mmsfield form-control" cols="40" rows="4" id="f_{{$fieldname}}" name="{{$fieldname}}" @if($required == true) required @endif>{{ old($fieldname, $model->$fieldname) }}</textarea>

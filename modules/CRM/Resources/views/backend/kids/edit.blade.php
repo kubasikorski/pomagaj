@@ -46,7 +46,7 @@
                                 <a href="#" class="openmodal-photos btn btn-xs btn-default"><i
                                             class="fa fa-edit"></i></a>
                             @else
-                                <img src="/imagecache/kid_template/kids/{{$model->photo_file}}" class="img-responsive"
+                                <img src="/imagecache/kid_template/kids-photos/{{$model->id}}/{{$model->photo_file}}" class="img-responsive"
                                      style="border-radius: 50%;">
                                 <br>
                                 <a href="#" class="openmodal-photos btn btn-xs btn-default"><i
@@ -65,6 +65,18 @@
                 </div>
             </div>
 
+            <div class="panel panel-mms">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Dokumenty')</h3>
+                </div>
+                <div class="panel-body">
+                    @include('crm::backend.kids._documents')
+                </div>
+                <div class="panel-footer">
+                    <a href="#" class="btn btn-default openmodal-documents"><i class="fa fa-plus"></i> @gt('Dodaj
+                        wpis')</a>
+                </div>
+            </div>
 
             <div class="panel panel-mms">
                 <div class="panel-heading">
@@ -99,12 +111,17 @@
     </div>
     @include('crm::backend.kids.modals._certmodal')
     @include('crm::backend.kids.modals._photomodal')
+    @include('crm::backend.kids.modals._documentsmodal')
 @endsection
 
 @section('js')
     <script type="text/javascript">
         $('.openmodal-certificates').click(function (event) {
             $('#kid-certificates-modal').modal('show');
+            event.preventDefault()
+        });
+        $('.openmodal-documents').click(function (event) {
+            $('#kid-documents-modal').modal('show');
             event.preventDefault()
         });
         $('.openmodal-photos').click(function (event) {

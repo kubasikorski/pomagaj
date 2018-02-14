@@ -78,6 +78,11 @@ class Kids extends Model
         return $this->hasMany('Modules\CRM\Entities\KidsCertificates', 'kid_id', 'id');
     }
 
+    public function documents()
+    {
+        return $this->hasMany('Modules\CRM\Entities\KidsDocuments', 'kid_id', 'id');
+    }
+
     public function transactions()
     {
         return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id')->orderBy('data_operacji','DESC');
