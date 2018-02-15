@@ -268,56 +268,56 @@ label.required:after {
 .checkbox-inline label, .radio-inline label {
   font-weight: normal;
 }
-
-input[type="checkbox"], input[type="radio"] {
-  visibility: hidden;
-  position: relative;
-
-  &:before {
-    color: lighten($text-color, 15%);
-    font: normal normal normal 17px/1 FontAwesome;
-    visibility: visible;
-    position: absolute;
-    top: -3px;
-    left: 0;
-  }
-
-  &:checked {
-    &:before {
-      color: $brand-primary;
-    }
-  }
-
-  &:disabled {
-    &:before {
-      color: lighten($text-color, 40%);
-    }
-  }
-}
-
-input[type="checkbox"] {
-  &:before {
-    content: "\f096";
-  }
-
-  &:checked {
-    &:before {
-      content: "\f14a";
-    }
-  }
-}
-
-input[type="radio"] {
-  &:before {
-    content: "\f1db";
-  }
-
-  &:checked {
-    &:before {
-      content: "\f058";
-    }
-  }
-}
+//
+//input[type="checkbox"], input[type="radio"] {
+//  visibility: hidden;
+//  position: relative;
+//
+//  &:before {
+//    color: lighten($text-color, 15%);
+//    font: normal normal normal 17px/1 FontAwesome;
+//    visibility: visible;
+//    position: absolute;
+//    top: -3px;
+//    left: 0;
+//  }
+//
+//  &:checked {
+//    &:before {
+//      color: $brand-primary;
+//    }
+//  }
+//
+//  &:disabled {
+//    &:before {
+//      color: lighten($text-color, 40%);
+//    }
+//  }
+//}
+//
+//input[type="checkbox"] {
+//  &:before {
+//    content: "\f096";
+//  }
+//
+//  &:checked {
+//    &:before {
+//      content: "\f14a";
+//    }
+//  }
+//}
+//
+//input[type="radio"] {
+//  &:before {
+//    content: "\f1db";
+//  }
+//
+//  &:checked {
+//    &:before {
+//      content: "\f058";
+//    }
+//  }
+//}
 
 .input-group {
   width: 100%;
