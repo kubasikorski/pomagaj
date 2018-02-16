@@ -55,9 +55,14 @@
             <ul class="nav navbar-nav navbar-right">
                 @guest
                     <li{!! is_active_route('frontend.login') !!}><a href="{{ route('frontend.login', $lang) }}">@lang('auth.login_title')</a></li>
-                    <li{!! is_active_route('frontend.register') !!}><a href="{{ route('frontend.register', $lang) }}">@lang('auth.register_title')</a></li>
                 @else
-                    <li><a href="{{ route('frontend.logout', $lang) }}">@lang('auth.logout')</a></li>
+                    <li class="dropdown">
+                        <a href="#">{{\Auth::user()->name}} <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{{ route('frontend.parent-area.index', $lang) }}">Panel rodzica</a></li>
+                            <li><a href="{{ route('frontend.logout', $lang) }}">@lang('auth.logout')</a></li>
+                        </ul>
+                    </li>
                 @endguest
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{ strtoupper($lang) }} <span class="caret"></span></a>

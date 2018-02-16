@@ -1,4 +1,13 @@
 <?php
+Route::group([
+    'middleware' => ['web', 'frontend.domain'],
+    'prefix'     => '{lang}/parent-area',
+    'as'         => 'frontend.parent-area.',
+], function() {
+    Route::middleware(['auth:frontend'])->group(function () {
+        Route::get('index', 'Modules\CRM\Http\Controllers\Frontend\KidController@index')->name('index');
+    });
+});
 
 Route::group([
     'middleware' => ['web', 'auth:backend'],
