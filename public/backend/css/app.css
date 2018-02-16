@@ -17853,48 +17853,6 @@ label.required:after {
   font-weight: normal;
 }
 
-input[type="checkbox"],
-input[type="radio"] {
-  visibility: hidden;
-  position: relative;
-}
-
-input[type="checkbox"]:before,
-input[type="radio"]:before {
-  color: #595959;
-  font: normal normal normal 17px/1 FontAwesome;
-  visibility: visible;
-  position: absolute;
-  top: -3px;
-  left: 0;
-}
-
-input[type="checkbox"]:checked:before,
-input[type="radio"]:checked:before {
-  color: #2890d2;
-}
-
-input[type="checkbox"]:disabled:before,
-input[type="radio"]:disabled:before {
-  color: #999999;
-}
-
-input[type="checkbox"]:before {
-  content: "\F096";
-}
-
-input[type="checkbox"]:checked:before {
-  content: "\F14A";
-}
-
-input[type="radio"]:before {
-  content: "\F1DB";
-}
-
-input[type="radio"]:checked:before {
-  content: "\F058";
-}
-
 .input-group {
   width: 100%;
 }
@@ -18376,13 +18334,5 @@ footer img {
 .tabs-right > li > a {
   border-radius: 0 4px 4px 0;
   margin-right: 0;
-}
-
-#mce-modal-block {
-  z-index: 950 !important;
-}
-
-.mce-window {
-  z-index: 1000 !important;
 }
 

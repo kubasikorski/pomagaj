@@ -97,7 +97,6 @@ class ListController extends Controller
             $query->where('wyplata', '<=', $filter['wyplata_do']);
         }
     }
-
     public function filterSet(Request $request)
     {
         $filter = [];
