@@ -20,12 +20,78 @@ class KidController extends Controller
     public function index()
     {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
-        $transactions = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji')->get();
+        $filter = session('parent-area.transactions.filter', []);
+        $list = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji', 'DESC')->where(function ($query)use ($filter) {
+            $this->filterQuery($query, $filter);
+        });
+
         return self::display('crm::frontend.parent-area.index',
             [
                 'kid' => $kid,
-                'transactions' => $transactions
+                'balance' => $this->getBalance($list->get()),
+                'transactions' => $list->paginate('10'),
+                'filter' => $filter
             ]);
     }
 
+    /**
+     * @param $list
+     * @return string
+     */
+    public function getBalance($list)
+    {
+        $balance = 0;
+        foreach ($list as $item) {
+            if ($item->wplata > 0) {
+                $balance += $item->wplata;
+            }
+            if ($item->wyplata > 0) {
+                $balance -= $item->wyplata;
+            }
+            $balance = round($balance, 2);
+        }
+        return number_format($balance, 2, '.', '');
+    }
+
+    /**
+     * @param $query
+     * @param $filter
+     */
+    public function filterQuery(&$query, $filter)
+    {
+        if (isset($filter['data_operacji_od'])) {
+            $query->whereDate('data_operacji', '>=', $filter['data_operacji_od']);
+        }
+        if (isset($filter['data_operacji_do'])) {
+            $query->whereDate('data_operacji', '<=', $filter['data_operacji_do']);
+        }
+
+    }
+
+    /**
+     * @param Request $request
+     * @param $lang
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
+    public function filterSet(Request $request, $lang)
+    {
+        $filter = [];
+        foreach ($request->get('filter', []) as $k => $v) {
+            if ($v) {
+                $filter[$k] = $v;
+            }
+        }
+        session()->put('parent-area.transactions.filter', $filter);
+        return redirect(route('frontend.parent-area.index', [$lang]));
+    }
+
+    /**
+     * @param $lang
+     * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
+     */
+    public function filterReset($lang)
+    {
+        session()->forget('parent-area.transactions.filter');
+        return redirect(route('frontend.parent-area.index', [$lang]));
+    }
 }

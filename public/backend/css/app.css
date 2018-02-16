@@ -18336,3 +18336,11 @@ footer img {
   margin-right: 0;
 }
 
+#mce-modal-block {
+  z-index: 950 !important;
+}
+
+.mce-window {
+  z-index: 1000 !important;
+}
+

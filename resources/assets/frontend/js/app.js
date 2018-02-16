@@ -11,7 +11,7 @@ window.$ = window.jQuery = require('jquery');
  * libraries & components
  */
 require('bootstrap-sass');
-
+require('eonasdan-bootstrap-datetimepicker');
 
 /**
  * setup

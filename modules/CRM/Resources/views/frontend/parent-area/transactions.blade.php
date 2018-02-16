@@ -1,3 +1,4 @@
+<h4>Saldo: {{$balance}} PLN</h4>
 <table class="table table-responsive table-bordered">
     <thead>
     <tr>
@@ -22,3 +23,4 @@
     @endforeach
     </tbody>
 </table>
+{{$transactions->links()}}

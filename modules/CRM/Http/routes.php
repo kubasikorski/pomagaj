@@ -6,6 +6,8 @@ Route::group([
 ], function() {
     Route::middleware(['auth:frontend'])->group(function () {
         Route::get('index', 'Modules\CRM\Http\Controllers\Frontend\KidController@index')->name('index');
+        Route::get('filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterReset')->name('filter');
+        Route::post('filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterSet')->name('filter');
     });
 });
 
