@@ -28,7 +28,7 @@ class KidController extends Controller
         return self::display('crm::frontend.parent-area.index',
             [
                 'kid' => $kid,
-                'balance' => $this->getBalance($list->get()),
+                'balance' => $this->getBalance(Transactions::where('kid_id', $kid->id)->get()),
                 'transactions' => $list->paginate('10'),
                 'filter' => $filter
             ]);

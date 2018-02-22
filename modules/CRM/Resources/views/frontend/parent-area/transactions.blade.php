@@ -1,4 +1,4 @@
-<h4>Saldo: {{$balance}} PLN</h4>
+<h4>Stan środków na subkoncie na dzień {{\Carbon\Carbon::now()->toDateString()}}: <strong>{{number_format($balance,2,'.','')}} PLN</strong> </h4>
 <table class="table table-responsive table-bordered">
     <thead>
     <tr>

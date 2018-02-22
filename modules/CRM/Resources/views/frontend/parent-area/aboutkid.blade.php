@@ -15,3 +15,16 @@
     <dt>Adres</dt>
     <dd>{{$kid->address}}</dd>
 </dl>
+<hr>
+@if($kid->legal_guardian_name!='')
+    <dl class="dl-horizontal">
+        <dt>Opiekun prawny</dt>
+        <dd>{{$kid->legal_guardian_name}} ({{$kid->legal_guardian_phone}})</dd>
+    </dl>
+@endif
+@if($kid->legal_guardian_name2!='')
+    <dl class="dl-horizontal">
+        <dt>Opiekun prawny 2</dt>
+        <dd>{{$kid->legal_guardian_name2}} ({{$kid->legal_guardian_phone2}})</dd>
+    </dl>
+@endif
