@@ -74,7 +74,7 @@
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [],
                 stateSave: true,
-                "order": [[1, "asc"]],
+                "order": [[0, "asc"]],
                 "columnDefs": [],
                 "language": {
                     "url": "/backend/datatables/pl.json"
