@@ -247,7 +247,7 @@ class FileManagerController extends Controller
         $dir = Dir::find($dir_id);
 
         $content['dir'] = $dir;
-        $content['dirs'] = $dir ? $dir->descendants()->get(['id', 'name']) : Dir::whereNull('parent_id')->get(['id', 'name']);
+        $content['dirs'] = $dir ? $dir->children()->get(['id', 'name']) : Dir::whereNull('parent_id')->get(['id', 'name']);
         $content['breadcrumbs'] = $dir ? $dir->ancestors()->get() : [];
 
         $content['files'] = File::where(function ($query) use ($dir) {
