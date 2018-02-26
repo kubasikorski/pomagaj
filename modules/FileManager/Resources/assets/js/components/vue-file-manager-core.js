@@ -75,7 +75,7 @@ Vue.component('file-manager', {
             let files = this.files;
 
             if (this.search.length > 0) {
-                return files.filter((file) => {
+                return files.filter(file => {
                     return file.file_name.indexOf(this.search) > -1 || file.title.indexOf(this.search) > -1;
                 })
             }
@@ -123,10 +123,10 @@ Vue.component('file-manager', {
         $(document).on('change', '.toggle-selected-file', function () {
             $('.selected-file').prop('checked', !$(this).prop('checked')).trigger('click');
         });
-        
+
 
         fmEvent
-            .$on('setUse', (use) => {
+            .$on('setUse', use => {
                 if (this.state.loaded == false) {
                     this.loadData(dir);
                 }
@@ -154,7 +154,7 @@ Vue.component('file-manager', {
             this.state.processing = true;
 
             axios.get('/file-manager/load' + (dir ? '?dir=' + dir : ''))
-                .then((response) => {
+                .then(response => {
                     let data = response.data;
 
                     this.dir = data.dir;
@@ -172,7 +172,7 @@ Vue.component('file-manager', {
         fileMoveSelected() {
             if (this.selected.list.length > 0) {
                 axios.get('/file-manager/dir/tree')
-                    .then((response) => {
+                    .then(response => {
                         this.tree = response.data;
                         $('#fm-modal-file-move').modal('show');
                     });
@@ -184,7 +184,7 @@ Vue.component('file-manager', {
 
             axios.post('/file-manager/file/move/' + id, {
                 list: this.selected.list
-            }).then((response) => {
+            }).then(response => {
                 let data = response.data;
 
                 if (data.length > 0) {
@@ -226,7 +226,7 @@ Vue.component('file-manager', {
 
             axios.post('/file-manager/file/delete', {
                 list: list
-            }).then((response) => {
+            }).then(response => {
                 let data = response.data;
 
                 if (data.length > 0) {
@@ -277,13 +277,15 @@ Vue.component('file-manager', {
             this.state.processing = true;
 
             this.dirCreateForm.post('/file-manager/dir')
-                .then((dir) => {
+                .then(dir => {
                     this.dirs.push(dir);
-
                     $('#fm-modal-dir-create').modal('hide');
-
+                    this.state.processing = false;
+                })
+                .catch(() => {
                     this.state.processing = false;
                 });
+
         },
 
         dirEdit(index, dir) {
@@ -298,13 +300,14 @@ Vue.component('file-manager', {
             this.state.processing = true;
 
             this.dirEditForm.post('/file-manager/dir/' + this.dirEditForm.id)
-                .then((dir) => {
+                .then(dir => {
                     this.dirs.splice(this.dirEditForm.index, 1, dir);
 
                     $('#fm-modal-dir-edit').modal('hide');
 
                     this.state.processing = false;
-                }, () => {
+                })
+                .catch(() => {
                     this.state.processing = false;
                 });
         },
@@ -319,8 +322,8 @@ Vue.component('file-manager', {
             this.state.processing = true;
 
             axios.delete('file-manager/dir/' + id)
-                .then((response) => {
-                    this.dirs = this.dirs.filter((item) => {
+                .then(response => {
+                    this.dirs = this.dirs.filter(item => {
                         return item.id != response.data;
                     });
 
@@ -362,7 +365,7 @@ Vue.component('file-manager', {
             form.append('file', file);
             form.append('dir', this.dir ? this.dir.id : '');
             axios.post('/file-manager/file/upload', form)
-                .then((response) => {
+                .then(response => {
                     this.uploadSingleFileCompleted(file, response.data, true);
                 })
                 .catch(() => {
@@ -371,7 +374,7 @@ Vue.component('file-manager', {
         },
 
         uploadSingleFileCompleted(file, response, success) {
-            this.upload.files = this.upload.files.filter((item) => {
+            this.upload.files = this.upload.files.filter(item => {
                 return item != file;
             });
 
@@ -461,7 +464,7 @@ Vue.component('file-manager', {
             this.crop.ow = this.$refs.cropper.cropper.containerData.width;
 
             axios.post('/file-manager/file/crop', this.crop)
-                .then((response) => {
+                .then(response => {
                     this.files.unshift(response.data);
                     this.cropHide();
                     this.state.processing = false;
@@ -488,5 +491,3 @@ Vue.component('file-manager', {
     }
 
 });
-
-

@@ -37,11 +37,11 @@
                         <i class="fa fa-list"></i>
                     </button>
                 </div>
-                <button type="button" class="btn btn-sm btn-primary btn-fm-upload" title="@gt('fm_upload_files')" :disabled="state.processing == true">
+                <label class="btn btn-sm btn-primary btn-fm-upload" title="@gt('fm_upload_files')" :disabled="state.processing == true">
                     <input id="fm_upload_files" type="file" name="file" multiple v-on:change="uploadFiles" ref="productFilesInput">
                     <i class="fa fa-btn fa-upload"></i>
                     <span class="visible-lg-inline">@gt('fm_upload_files')</span>
-                </button>
+                </label>
                 <button type="button" class="btn btn-sm btn-primary" title="@gt('fm_create_dir')" :disabled="state.processing == true" v-on:click="dirCreate">
                     <i class="fa fa-btn fa-folder-o"></i>
                     <span class="visible-lg-inline">@gt('fm_create_dir')</span>
@@ -294,7 +294,7 @@
                                     <div class="col-xs-10">
                                         <input class="form-control" type="text" v-model="dirCreateForm.name" v-on:keyup.enter="dirStore" ref="dirCreateInput">
                                         <div class="help-block" v-show="dirCreateForm.errors.has('name')">
-                                            @{{ dirCreateForm.errors.get('name') }}
+                                            @{{ dirCreateForm.errors.first('name') }}
                                         </div>
                                     </div>
                                 </div>
@@ -322,7 +322,7 @@
                                     <div class="col-xs-10">
                                         <input class="form-control" type="text" v-model="dirEditForm.name" v-on:keyup.enter="dirUpdate" ref="dirUpdateInput">
                                         <div class="help-block" v-show="dirEditForm.errors.has('name')">
-                                            @{{ dirEditForm.errors.get('name') }}
+                                            @{{ dirEditForm.errors.first('name') }}
                                         </div>
                                     </div>
                                 </div>
