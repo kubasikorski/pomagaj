@@ -22,6 +22,7 @@
                     <thead>
                     <tr>
                         <th>@gt('Podopieczny')</th>
+                        <th>@gt('Numer księgowy')</th>
                         <th>@gt('Data operacji')</th>
                         <th>@gt('Dowód księgowy')</th>
                         <th>@gt('Wpłata')</th>
@@ -34,6 +35,7 @@
                     @foreach($list as $v)
                         <tr>
                             <td>{{$v->kid->surname}} {{$v->kid->name}}</td>
+                            <td>{{$v->kid->accountant_number}}</td>
                             <td>{{ $v->data_operacji }}</td>
                             <td>{{ $v->dowod_ksiegowy }}</td>
                             <td>{{ $v->wplata }}</td>
