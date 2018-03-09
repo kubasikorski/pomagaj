@@ -116,7 +116,11 @@
                                 </div>
                                 <div :class="{ 'col-xs-2': view == 'list', 'col-xs-12': view == 'grid' }">
                                     <div class="thumbnail" :data-file-id="file.id">
-                                        <div class="fm-img" :class="{ 'no-icon': file.is_image == true }" v-on:click="useFile(file)" :style="{ 'background-image': 'url(/modules/filemanager/images/' + file.extension + '-icon-48x48.png)' }">
+                                        <div class="fm-img"
+                                             :style="{ 'background-image': 'url(/modules/filemanager/images/' + file.extension + '-icon-48x48.png)' }"
+                                             :class="{ 'no-icon': file.is_image == true, 'use-tiny': use && use.type=='tiny' }"
+                                             :data-tiny="file.web_dir + file.file_name"
+                                             v-on:click="useFile(file)">
                                             <img :src="file.web_dir + 'thumb_' + file.file_name" :alt="file.title" v-if="file.is_image">
                                             <div class="fm-name" v-if="view == 'grid' && file.is_image == false">
                                                 @{{ file.file_name }}

@@ -58,3 +58,10 @@
   border-radius: 0 4px 4px 0;
   margin-right: 0;
 }
+
+#mce-modal-block {
+  z-index: 950 !important;
+}
+.mce-window {
+  z-index: 1000 !important;
+}

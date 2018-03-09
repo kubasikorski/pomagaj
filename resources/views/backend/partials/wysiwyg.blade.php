@@ -16,7 +16,28 @@
             ],
             paste_as_text: true,
             file_browser_callback: function(field_name, url, type, win) {
-                fileManagerTinyMCE(field_name, url, type, win);
+                $('#file-manager-modal').one('shown.bs.modal', function () {
+                    fmEvent.$emit('setUse', {
+                        type: 'tiny',
+                        id: 'fb-tinymce-' + type
+                    });
+
+                    $(document).on('click', '#file-manager-modal .use-tiny', function (e) {
+                        if ($(e.target).is('button') || $(e.target).parent().is('button')) {
+                            return;
+                        }
+
+                        var data = $(this).data();
+                        $('#' + field_name).val($(this).data('tiny'));
+
+                        $('#file-manager-modal').modal('hide');
+                    });
+
+                    $('#file-manager-modal').modal('show');
+                }).one('hidden.bs.modal', function () {
+                    $(document).off('click', '#file-manager-modal .use-tiny');
+                    fmEvent.$emit('resetUse');
+                }).modal('show');
             },
             link_list: '/helper/links',
             image_dimensions: false,

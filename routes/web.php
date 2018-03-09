@@ -21,7 +21,7 @@ Route::domain(config('app.frontend') ? 'admin.'.config('app.domain') : null)->na
     //Route::post('register', 'Backend\Auth\RegisterController@register')->name('register');
 
     Route::middleware(['auth:backend'])->group(function () {
-
+        Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
         Route::get('/', 'Backend\DashboardController@show')->name('dashboard.show');
 
         Route::get('/domain/{id}', 'Backend\DashboardController@domain')->name('domain');
@@ -67,6 +67,9 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
     // root
     Route::get('/', 'Frontend\UrlController@root')->name('root');
 
+    // redirect
+    Route::get('redir-{type}-{id}', 'Frontend\RedirectController@handle')->name('redirect');
+
     Route::middleware(['frontend.locale'])->group(function () {
         Route::prefix('{lang}')->group(function () {
             Route::get('login', 'Frontend\Auth\LoginController@showLoginForm')->name('login');
@@ -86,4 +89,3 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
         Route::get('{any}', 'Frontend\UrlController@show')->name('any');
     });
 });
-
