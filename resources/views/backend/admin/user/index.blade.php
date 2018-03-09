@@ -25,6 +25,7 @@
                             <th>@gt('Nazwa użytkownika')</th>
                             <th>@gt('E-mail')</th>
                             <th>@gt('Nazwa')</th>
+                            <th>@gt('Aktywne')</th>
                             <th class="action">@gt('Akcje')</th>
                         </tr>
                         </thead>
@@ -35,6 +36,7 @@
                                 <td>{{ $v->username }}</td>
                                 <td>{{ $v->email }}</td>
                                 <td>{{ $v->name }}</td>
+                                <td>{{ $v->is_active }}</td>
                                 <td class="action">
                                     @grant('backend-user-update')
                                     <a href="{{ route('backend.admin.user.edit', $v->id) }}"

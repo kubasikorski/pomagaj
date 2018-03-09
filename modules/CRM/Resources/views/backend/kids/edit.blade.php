@@ -97,7 +97,7 @@
 
                 <div class="panel panel-mms">
                     <div class="panel-heading">
-                        <h3 class="panel-title">@gt('Zmiana hasła')</h3>
+                        <h3 class="panel-title">@gt('Dostęp dla rodziców')</h3>
                     </div>
                     <div class="panel-body">
                         @include('crm::backend.kids._password')

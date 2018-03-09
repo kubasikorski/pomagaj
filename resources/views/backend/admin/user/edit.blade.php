@@ -4,10 +4,12 @@
 
 @section('buttons')
     @grant('backend-user-index')
-    <a href="{{ route('backend.admin.user.index') }}" class="btn btn-default"><i class="fa fa-chevron-left"></i> @gt('Powrót do listy')</a>
+    <a href="{{ route('backend.admin.user.index') }}" class="btn btn-default"><i class="fa fa-chevron-left"></i>
+        @gt('Powrót do listy')</a>
     @endgrant
     @grant('backend-user-create')
-    <a href="{{ route('backend.admin.user.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj wpis')</a>
+    <a href="{{ route('backend.admin.user.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj
+        wpis')</a>
     @endgrant
 @endsection
 
@@ -180,4 +182,14 @@
             </form>
         </div>
     </div>
+@endsection
+@section('js')
+    <script type="text/javascript">
+        $(function () {
+            $('.datepicker').datetimepicker({
+                locale: 'pl',
+                format: 'YYYY-MM-DD'
+            });
+        });
+    </script>
 @endsection

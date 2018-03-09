@@ -29,3 +29,17 @@
         <span class="help-block"><strong>{{ $errors->first('username') }}</strong></span>
     @endif
 </div>
+<hr>
+<div class="form-group{{ $errors->has('password_expiration_date') ? ' has-error' : '' }}">
+    <label for="password_expiration_date" class="required">@gt('Data ważności hasła')</label>
+    <input type="text" name="password_expiration_date" value="{{ old('password_expiration_date', $model->password_expiration_date) }}" id="password_expiration_date" class="form-control datepicker"/>
+    @if ($errors->has('password_expiration_date'))
+        <span class="help-block"><strong>{{ $errors->first('password_expiration_date') }}</strong></span>
+    @endif
+</div>
+<br>
+<div class="checkbox">
+    <label for="is_active">
+        <input type="checkbox" name="is_active" @if($model->is_active) checked @endif value="1" id="is_active"/> @gt('Konto aktywne')
+    </label>
+</div>

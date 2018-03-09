@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend\Auth;
 
 use App\Http\Controllers\Frontend\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 /**
  * Class LoginController
@@ -44,12 +45,32 @@ class LoginController extends Controller
         return 'login';
     }
 
+    protected function credentials(Request $request)
+    {
+        return [
+            'login' => $request->{$this->username()},
+            'password' => $request->password,
+            'is_active' => '1',
+        ];
+    }
+
     /**
      * @return \Illuminate\Contracts\Auth\Guard|\Illuminate\Contracts\Auth\StatefulGuard
      */
     protected function guard()
     {
         return \Auth::guard('frontend');
+    }
+
+    protected function authenticated(Request $request, $user)
+    {
+        $now = \Carbon\Carbon::now();
+        $diffInDays = $now->diffInHours(\Carbon\Carbon::parse($user->password_expiration_date . ' 23:59:59'), false);
+        if ($diffInDays < 0) {
+            auth()->logout();
+            return redirect(route('frontend.password.request', ['pl']))->with('status', 'Twoje hasło utraciło ważność, użyj opcji resetowania hasła');
+        }
+        return redirect()->intended($this->redirectPath());
     }
 
     /**

@@ -79,6 +79,7 @@ class KidsController extends Controller
         $user->email = $model->email;
         $user->kid_id = $model->id;
         $user->password = bcrypt($password);
+        $user->password_expiration_date = \Carbon\Carbon::now()->addMonth();
         $user->save();
         return ['login' => $user->login, 'password' => $password, 'id' => $user->id];
     }
@@ -146,15 +147,29 @@ class KidsController extends Controller
     {
         $this->grant('crm-kids-update');
 
-        $request->validate([
-            'password' => 'required|min:6|confirmed',
-        ]);
         /** @var Kids $model */
         $model = Kids::findOrFail($id);
-        $model->user->update(['password' => bcrypt($request->get('password'))]);
-        alert('Wpis został zaktualizowany', 'success');
+        if ($request->get('change_password_protection') == '1') {
+            $request->validate([
+                'password' => 'required|min:6|confirmed',
+            ]);
+            $model->user->update([
+                'password' => bcrypt($request->get('password')),
+                'password_expiration_date' => \Carbon\Carbon::now()->addMonth(),
+                'is_active' => ($request->get('is_active') == '1' ?? 0)
+            ]);
+            alert('Hasło zostało zmienione', 'success');
+        }else {
+            $model->user->update([
+                'is_active' => ($request->get('is_active') == '1' ?? 0),
+                'password_expiration_date' => $request->get('password_expiration_date')
+            ]);
+            alert('Wpis został zaktualizowany', 'success');
+        }
+
         return redirect(route('backend.crm.kids.edit', $model->id));
     }
+
     /**
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector

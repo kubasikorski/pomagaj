@@ -25,6 +25,8 @@ class BackendUser extends Authenticatable
      */
     protected $fillable = [
         'username',
+        'is_active',
+        'password_expiration_date',
         'email',
         'password',
     ];

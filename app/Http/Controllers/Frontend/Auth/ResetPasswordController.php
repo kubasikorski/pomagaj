@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Frontend\Auth;
 use App\Http\Controllers\Frontend\Controller;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Illuminate\Auth\Events\PasswordReset;
 /**
  * Class ResetPasswordController
  * @package App\Http\Controllers\Frontend\Auth
@@ -54,6 +56,16 @@ class ResetPasswordController extends Controller
     public function broker()
     {
         return \Password::broker('frontend');
+    }
+
+    protected function resetPassword($user, $password)
+    {
+        $user->password = Hash::make($password);
+        $user->password_expiration_date = \Carbon\Carbon::now()->addMonth();
+        $user->setRememberToken(Str::random(60));
+        $user->save();
+        event(new PasswordReset($user));
+        $this->guard()->login($user);
     }
 
     /**

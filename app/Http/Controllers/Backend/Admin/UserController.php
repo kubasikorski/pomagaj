@@ -49,7 +49,7 @@ class UserController extends Controller
 
         /** @var \Illuminate\Validation\Validator $validator */
         $request->validate([
-            'email'    => 'required|email',
+            'email' => 'required|email',
             'username' => 'required|unique:backend_users,username',
             'password' => 'required|min:6|confirmed',
         ]);
@@ -58,6 +58,7 @@ class UserController extends Controller
         $model = new BackendUser();
         $model->fill(array_merge($request->all(), [
             'password' => bcrypt($request->get('password')),
+            'is_active' => ($request->get('is_active') == 1 ?? 0),
         ]))->save();
 
         alert('alert-created', 'success');
@@ -80,8 +81,8 @@ class UserController extends Controller
         //$grant_ids = array_keys(session()->get('grants'));
 
         return view('backend.admin.user.edit', [
-            'model'         => $model,
-            'grants'        => BackendGrant::module()
+            'model' => $model,
+            'grants' => BackendGrant::module()
                 ->granted()
                 ->with([
                     'models' => function ($query) {
@@ -93,8 +94,8 @@ class UserController extends Controller
                 ])
                 ->orderBy('name')
                 ->get(['id', 'name']),
-            'model_grants'  => $model->grants_array,
-            'domains'       => Domain::with('locales')->get(['id', 'name']),
+            'model_grants' => $model->grants_array,
+            'domains' => Domain::with('locales')->get(['id', 'name']),
             'model_locales' => $domainLocale->getLocalesArray($model),
         ]);
     }
@@ -112,11 +113,14 @@ class UserController extends Controller
         $model = BackendUser::findOrFail($id);
 
         $request->validate([
-            'email'    => 'required|email',
-            'username' => 'required|unique:backend_users,username,'.$model->id,
+            'email' => 'required|email',
+            'username' => 'required|unique:backend_users,username,' . $model->id,
         ]);
 
-        $model->update($request->all());
+
+        $model->update(array_merge($request->all(), [
+            'is_active' => ($request->get('is_active') == 1 ?? 0),
+        ]));
 
         alert('alert-updated', 'success');
 
@@ -186,7 +190,7 @@ class UserController extends Controller
                 foreach ($locales as $locale_id) {
                     \DB::table('backend_user_locales')->insert(
                         [
-                            'user_id'   => $model->id,
+                            'user_id' => $model->id,
                             'domain_id' => $domain_id,
                             'locale_id' => $locale_id,
                         ]

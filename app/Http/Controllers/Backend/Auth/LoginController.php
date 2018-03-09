@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Backend\Auth;
 
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 /**
  * Class LoginController
@@ -53,6 +54,26 @@ class LoginController extends Controller
     public function username()
     {
         return 'username';
+    }
+
+    protected function credentials(Request $request)
+    {
+        return [
+            'username' => $request->{$this->username()},
+            'password' => $request->password,
+            'is_active' => '1',
+        ];
+    }
+
+    protected function authenticated(Request $request, $user)
+    {
+        $now = \Carbon\Carbon::now();
+        $diffInDays = $now->diffInHours(\Carbon\Carbon::parse($user->password_expiration_date.' 23:59:59'), false);
+        if ($diffInDays<0) {
+            auth()->logout();
+            return redirect(route('backend.password.request'))->with('status', 'Twoje hasło utraciło ważność, użyj opcji resetowania hasła');
+        }
+        return redirect()->intended($this->redirectPath());
     }
 
     /**

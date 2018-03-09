@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class AddRodoToUsersTables extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->boolean('is_active')->default(true)->nullable();
+            $table->date('password_expiration_date')->nullable();
+        });
+        Schema::table('backend_users', function (Blueprint $table) {
+            $table->boolean('is_active')->default(true)->nullable();
+            $table->date('password_expiration_date')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('is_active');
+            $table->dropColumn('password_expiration_date');
+        });
+        Schema::table('backend_users', function (Blueprint $table) {
+            $table->dropColumn('is_active');
+            $table->dropColumn('password_expiration_date');
+        });
+    }
+}
