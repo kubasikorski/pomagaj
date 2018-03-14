@@ -32,3 +32,13 @@
         </div>
     </form>
 @endsection
+@section('js')
+    <script type="text/javascript">
+        $(function () {
+            $('.datepicker').datetimepicker({
+                locale: 'pl',
+                format: 'YYYY-MM-DD'
+            });
+        });
+    </script>
+@endsection
