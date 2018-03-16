@@ -41,9 +41,9 @@ class KidsBalanceController extends Controller
         })->get(['id', 'name', 'surname','accountant_number']);
         foreach ($list as $kid) {
             $calcBalance = $this->calcBalance($kid->id, (isset($filter['data_operacji_od']) ? $filter['data_operacji_od'] : null), (isset($filter['data_operacji_do']) ? $filter['data_operacji_do'] : null));
-            $kid->nbalance = number_format($calcBalance->sum, 2, '.', '');
-            $kid->in = number_format($calcBalance->in, 2, '.', '');
-            $kid->out = number_format($calcBalance->out, 2, '.', '');
+            $kid->nbalance = number_format($calcBalance->sum, 2, ',', '');
+            $kid->in = number_format($calcBalance->in, 2, ',', '');
+            $kid->out = number_format($calcBalance->out, 2, ',', '');
         }
         return $list;
     }
