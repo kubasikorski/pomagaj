@@ -26,7 +26,7 @@
                     <tbody>
                     @foreach($list as $v)
                         <tr>
-                            <td>{{$v->surname}}</td>
+                            <td><a href="{{ route('backend.crm.kids.show', $v->kid->id) }}">{{$v->surname}}</a></td>
                             <td>{{$v->name}}</td>
                             <td>{{$v->certificate_date}}</td>
                             <td>{{$v->begin_date}}</td>
