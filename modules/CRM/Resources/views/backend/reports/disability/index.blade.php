@@ -26,8 +26,8 @@
                     <tbody>
                     @foreach($list as $v)
                         <tr>
-                            <td>{{$v->kid->surname}}</td>
-                            <td>{{$v->kid->name}}</td>
+                            <td>{{$v->surname}}</td>
+                            <td>{{$v->name}}</td>
                             <td>{{$v->certificate_date}}</td>
                             <td>{{$v->begin_date}}</td>
                             <td>{{$v->end_date}}</td>
@@ -35,6 +35,9 @@
                     @endforeach
                     </tbody>
                 </table>
+                <hr>
+                <a href="{{ route('backend.crm.reports.disability.xls') }}" class="btn btn-primary"><i
+                            class="fa fa-file-excel-o"></i> Eksport do XLS</a>
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif

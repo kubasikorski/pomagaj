@@ -52,6 +52,7 @@ Route::group([
     Route::post('reports/kids-balance/filter', 'Reports\KidsBalanceController@filterSet')->name('reports.kids-balance.filter');
 
     Route::get('reports/disability/index', 'Reports\DisabilityController@index')->name('reports.disability.index');
+    Route::get('reports/disability/xls', 'Reports\DisabilityController@xlsExport')->name('reports.disability.xls');
     Route::get('reports/disability/filter', 'Reports\DisabilityController@filterReset')->name('reports.disability.filter');
     Route::post('reports/disability/filter', 'Reports\DisabilityController@filterSet')->name('reports.disability.filter');
 });

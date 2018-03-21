@@ -45,6 +45,10 @@ class DisabilityController extends Controller
                 $query->whereDate('end_date','<=', $filter['data_konca_do']);
             }
         })->get();
+        foreach($list as $item){
+            $item->name = $item->kid->name;
+            $item->surname = $item->kid->surname;
+        }
         return $list;
     }
 
@@ -65,6 +69,17 @@ class DisabilityController extends Controller
     {
         session()->forget('crm.disability.filter');
         return redirect(route('backend.crm.reports.disability.index'));
+    }
+
+    public function xlsExport(Request $request)
+    {
+        $filter = session('crm.disability.filter', []);
+        $array = $this->getList($filter);
+        \Excel::create('raport-orzeczen', function ($excel) use ($array) {
+            $excel->sheet('Arkusz1', function ($sheet) use ($array) {
+                $sheet->fromArray($array);
+            });
+        })->export('xls');
     }
 
 
