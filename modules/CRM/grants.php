@@ -63,6 +63,10 @@ return [
                         'name' => 'Salda dzieci',
                         'slug' => 'crm-reports-kidsbalance',
                     ],
+                    [
+                        'name' => 'Orzeczenia o niepełnosprawności',
+                        'slug' => 'crm-reports-disability',
+                    ],
                 ],
             ],
 
