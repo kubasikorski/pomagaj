@@ -19,8 +19,8 @@
                     <thead>
                     <tr>
                         <th>Data operacji</th>
-                        <th>Dowód księgowy</th>
                         <th>Podopieczny</th>
+                        <th>Dowód księgowy</th>
                         <th>Wpłata</th>
                         <th>Wypłata</th>
                         <th>Tytułem</th>
@@ -32,7 +32,7 @@
                     @foreach($transactions as $key=>$item)
                         <tr>
                             <td>{{$item->data_operacji}}</td>
-                            <td>@if(isset($item->kid)){{$item->kid->name}} {{$item->kid->surname}} @else ? @endif</td>
+                            <td>@if(isset($item->kid))<a href="{{ route('backend.crm.kids.show', $item->kid->id) }}">{{$item->kid->name}} {{$item->kid->surname}}</a> @else ? @endif</td>
                             <td>{{$item->dowod_ksiegowy}}</td>
                             <td>{{$item->wplata}}</td>
                             <td>{{$item->wyplata}}</td>
