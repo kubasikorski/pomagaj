@@ -55,6 +55,13 @@ class ImportController extends Controller
         ]);
     }
 
+    public function remove($file)
+    {
+        $this->grant('crm-transactions-import');
+        alert('Plik został poprawnie usunięty', 'success');
+        return redirect(route('backend.crm.transactions.import.index'));
+    }
+
 
     /**
      * @param Request $request

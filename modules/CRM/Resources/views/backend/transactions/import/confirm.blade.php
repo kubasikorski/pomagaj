@@ -3,17 +3,19 @@
 @section('title', gt('Potwierdź import danych'))
 
 @section('buttons')
-
-
+    <form action="{{ route('backend.crm.transactions.import.make',[$file]) }}" method="post"
+          enctype="multipart/form-data">
+        {{ csrf_field() }}
+        {{ method_field('post') }}
+        <button type="submit" class="btn btn-primary">@gt('Potwierdź import')</button>
+        <a href="{{route('backend.crm.transactions.import.remove',[$file])}}" class="confirm btn btn-danger">@gt('Usuń plik importu')</a>
+    </form>
 @endsection
 
 @section('content')
 
     <div class="panel panel-mms">
-        <form action="{{ route('backend.crm.transactions.import.make',[$file]) }}" method="post"
-              enctype="multipart/form-data">
-            {{ csrf_field() }}
-            {{ method_field('post') }}
+
             <div class="panel-heading">
                 <h3 class="panel-title">@gt('Potwierdź import danych')</h3>
             </div>
@@ -42,10 +44,6 @@
                     @endforeach
                 </table>
             </div>
-            <div class="panel-footer">
-                <button type="submit" class="btn btn-primary">@gt('Potwierdź import')</button>
-            </div>
-        </form>
     </div>
 @endsection
 
