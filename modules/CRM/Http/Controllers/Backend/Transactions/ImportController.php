@@ -76,6 +76,8 @@ class ImportController extends Controller
         $this->grant('crm-transactions-import');
         $model = ImportList::where('storage_file_name', $file)->first();
         if ($model) {
+            $model->is_processed = false;
+            $model->save();
             Transactions::where('import_id', $model->id)->delete();
             alert('Operacje zostały wycofane', 'success');
             return redirect(route('backend.crm.transactions.import.confirm', $model->storage_file_name));
