@@ -39,6 +39,7 @@ Route::group([
     Route::get('transactions/import/sql', 'Transactions\SqlImportController@import')->name('transactions.import.sql');
     Route::get('transactions/import/confirm/{file}', 'Transactions\ImportController@confirm')->name('transactions.import.confirm');
     Route::get('transactions/import/remove/{file}', 'Transactions\ImportController@remove')->name('transactions.import.remove');
+    Route::get('transactions/import/revert/{file}', 'Transactions\ImportController@revert')->name('transactions.import.revert');
     Route::post('transactions/import/upload', 'Transactions\ImportController@upload')->name('transactions.import.upload');
     Route::post('transactions/import/make/{file}', 'Transactions\ImportController@make')->name('transactions.import.make');
     //

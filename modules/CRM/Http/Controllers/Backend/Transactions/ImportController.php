@@ -53,16 +53,38 @@ class ImportController extends Controller
         return view('crm::backend.transactions.import.confirm', [
             'file' => $file,
             'data' => $this->readXLS($file),
-            'model'=> $model,
-            'transactions'=> Transactions::where('import_id', $model->id)->get()
+            'model' => $model,
+            'transactions' => Transactions::where('import_id', $model->id)->get()
         ]);
     }
 
     public function remove($file)
     {
         $this->grant('crm-transactions-import');
-        alert('Plik został poprawnie usunięty', 'success');
+        $model = ImportList::where('storage_file_name', $file)->first();
+        if ($model) {
+            $model->delete();
+            alert('Plik został poprawnie usunięty', 'success');
+        }else{
+            alert('Plik nie został odnaleziony.', 'danger');
+        }
         return redirect(route('backend.crm.transactions.import.index'));
+    }
+
+    public function revert($file)
+    {
+        $this->grant('crm-transactions-import');
+        $model = ImportList::where('storage_file_name', $file)->first();
+        if ($model) {
+            Transactions::where('import_id', $model->id)->delete();
+            alert('Operacje zostały wycofane', 'success');
+            return redirect(route('backend.crm.transactions.import.confirm', $model->storage_file_name));
+        }else{
+            alert('Plik nie został odnaleziony.', 'danger');
+            return redirect(route('backend.crm.transactions.import.index'));
+        }
+
+
     }
 
 
