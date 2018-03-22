@@ -9,6 +9,44 @@
 
 @section('content')
 
+    @if(isset($transactions) && count($transactions)>0)
+        <div class="panel panel-mms">
+            <div class="panel-heading">
+                <h3 class="panel-title">@gt('Zaimportowane dane')</h3>
+            </div>
+            <div class="panel-body">
+                <table class="table table-bordered table-responsive">
+                    <thead>
+                    <tr>
+                        <th>Data operacji</th>
+                        <th>Dowód księgowy</th>
+                        <th>Podopieczny</th>
+                        <th>Wpłata</th>
+                        <th>Wypłata</th>
+                        <th>Tytułem</th>
+                        <th>Kontrahent</th>
+                        <th>Kategoria</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($transactions as $key=>$item)
+                        <tr>
+                            <td>{{$item->data_operacji}}</td>
+                            <td>@if(isset($item->kid)){{$item->kid->name}} {{$item->kid->surname}} @else ? @endif</td>
+                            <td>{{$item->dowod_ksiegowy}}</td>
+                            <td>{{$item->wplata}}</td>
+                            <td>{{$item->wyplata}}</td>
+                            <td>{{$item->tytulem}}</td>
+                            <td>{{$item->kontrahent}}</td>
+                            <td>{{$item->kategoria}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
+
     <div class="panel panel-mms">
         <form action="{{ route('backend.crm.transactions.import.make',[$file]) }}" method="post"
               enctype="multipart/form-data">
@@ -43,7 +81,11 @@
                 </table>
             </div>
             <div class="panel-footer">
-                <button type="submit" class="btn btn-primary">@gt('Potwierdź import')</button>
+                @if($model->is_processed == '0')
+                    <button type="submit" class="btn btn-primary">@gt('Potwierdź import')</button>
+                @else
+                    <button type="submit" class="btn btn-primary">@gt('Wykonaj ponowny import')</button>
+                @endif
             </div>
         </form>
     </div>
