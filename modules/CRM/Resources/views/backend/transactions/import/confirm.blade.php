@@ -14,6 +14,44 @@
 
 @section('content')
 
+    @if(isset($transactions) && count($transactions)>0)
+        <div class="panel panel-mms">
+            <div class="panel-heading">
+                <h3 class="panel-title">@gt('Zaimportowane dane')</h3>
+            </div>
+            <div class="panel-body">
+                <table class="table table-bordered table-responsive">
+                    <thead>
+                    <tr>
+                        <th>Data operacji</th>
+                        <th>Podopieczny</th>
+                        <th>Dowód księgowy</th>
+                        <th>Wpłata</th>
+                        <th>Wypłata</th>
+                        <th>Tytułem</th>
+                        <th>Kontrahent</th>
+                        <th>Kategoria</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach($transactions as $key=>$item)
+                        <tr>
+                            <td>{{$item->data_operacji}}</td>
+                            <td>@if(isset($item->kid))<a href="{{ route('backend.crm.kids.show', $item->kid->id) }}">{{$item->kid->name}} {{$item->kid->surname}}</a> @else ? @endif</td>
+                            <td>{{$item->dowod_ksiegowy}}</td>
+                            <td>{{$item->wplata}}</td>
+                            <td>{{$item->wyplata}}</td>
+                            <td>{{$item->tytulem}}</td>
+                            <td>{{$item->kontrahent}}</td>
+                            <td>{{$item->kategoria}}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    @endif
+
     <div class="panel panel-mms">
 
             <div class="panel-heading">
@@ -44,6 +82,17 @@
                     @endforeach
                 </table>
             </div>
+<<<<<<< HEAD
+=======
+            <div class="panel-footer">
+                @if($model->is_processed == '0')
+                    <button type="submit" class="btn btn-primary">@gt('Potwierdź import')</button>
+                @else
+                    <button type="submit" class="btn btn-primary">@gt('Wykonaj ponowny import')</button>
+                @endif
+            </div>
+        </form>
+>>>>>>> 51194663a08babe2c7a047baac8a46bfa2555c1f
     </div>
 @endsection
 

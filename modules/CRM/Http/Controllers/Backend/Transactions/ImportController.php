@@ -49,9 +49,12 @@ class ImportController extends Controller
     public function confirm($file)
     {
         $this->grant('crm-transactions-import');
+        $model = ImportList::where('storage_file_name', $file)->first();
         return view('crm::backend.transactions.import.confirm', [
             'file' => $file,
-            'data' => $this->readXLS($file)
+            'data' => $this->readXLS($file),
+            'model'=> $model,
+            'transactions'=> Transactions::where('import_id', $model->id)->get()
         ]);
     }
 
