@@ -34,7 +34,7 @@ class UrlController extends Controller
                     ->where('domain_id', session('domain.id'))
                     ->orWhereNull('domain_id');
             })
-            ->first(['model_id', 'model']);
+            ->first(['model_id', 'model','is_home']);
 
         if ($model) {
             $url_map = config('mms-url.map.'.$model->model);

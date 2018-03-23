@@ -25,19 +25,16 @@ class TreeController extends Controller
         $data = [];
         /** @var Tree $node */
         $node = self::getNode($id);
-
-
         if ($node->redirect) {
             return redirect(murl(\App::getLocale(), $node->redirect));
         }
-
         /** @var Collection $breadcrumbs */
         $breadcrumbs = self::getBreadcrumbs($node);
-
         return self::display('content::frontend.templates.' . $node->template, [
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => self::getContent($node, $request),
+            'homecontent'=>($node->is_home == 1 ? self::getHomeContent() : null),
         ]);
     }
 
@@ -50,6 +47,7 @@ class TreeController extends Controller
         return Tree::active()
             ->select([
                 'id',
+                'is_home',
                 'title',
                 '_lft',
                 '_rgt',
@@ -78,6 +76,10 @@ class TreeController extends Controller
         $breadcrumbs->push($node);
 
         return $breadcrumbs;
+    }
+
+    public static function getHomeContent(){
+        return 1;
     }
 
     /**
