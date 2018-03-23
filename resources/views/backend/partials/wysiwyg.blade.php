@@ -53,5 +53,11 @@
                 { title: 'Header 6', block: 'h6' }
             ],
         });
+        $(function () {
+            $('.datepicker').datetimepicker({
+                locale: 'pl',
+                format: 'YYYY-MM-DD'
+            });
+        });
     </script>
 @append

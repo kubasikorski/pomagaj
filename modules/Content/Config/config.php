@@ -31,6 +31,10 @@ return [
         'component_contact_form' => [
             'name'   => 'Formularz kontaktowy',
             'render' => false
+        ],
+        'news_list' => [
+            'name'   => 'Aktualności',
+            'render' => true
         ]
     ],
 
@@ -73,6 +77,7 @@ return [
                         'downloads',
                         'video',
                         'component_contact_form',
+                        'news_list'
                     ]
                 ]
             ]
@@ -102,6 +107,7 @@ return [
                         'gallery',
                         'downloads',
                         'video',
+                        'news_list'
                     ]
                 ]
             ]

@@ -10,6 +10,8 @@ Route::group([
     Route::resource('tree', 'TreeController')->except(['show']);
     Route::post('tree/position', 'TreeController@position')->name('tree.position');
 
+    Route::resource('news', 'NewsController');
+
     Route::group([
         'prefix' => 'content',
         'as' => 'content.',

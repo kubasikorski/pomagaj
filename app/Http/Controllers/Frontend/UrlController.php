@@ -11,6 +11,11 @@ use Rdev\MmsUrl\Models\Url;
  */
 class UrlController extends Controller 
 {
+    public function __construct(Request $request)
+    {
+        $this->request = $request;
+    }
+
     /**
      * @param string $uri
      */
@@ -36,8 +41,7 @@ class UrlController extends Controller
 
             if ($url_map && \Module::active($url_map['module'])) {
                 $controller = new $url_map['controller']();
-
-                return $controller->render($model->model_id);
+                return $controller->render($model->model_id,$this->request);
             }
         }
 

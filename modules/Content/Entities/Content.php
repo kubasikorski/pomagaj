@@ -29,6 +29,8 @@ class Content extends Model
         'is_active',
     ];
 
+    protected $appends = ['config'];
+
     /**
      * @var array
      */
@@ -83,7 +85,7 @@ class Content extends Model
      */
     public function getControllerAttribute()
     {
-        return 'Modules\\Content\\Http\\Controllers\\Types\\'.ucfirst(camel_case($this->type)).'Controller';
+        return 'Modules\\Content\\Http\\Controllers\\Types\\' . ucfirst(camel_case($this->type)) . 'Controller';
     }
 
     /**
@@ -98,6 +100,11 @@ class Content extends Model
         return array_merge($controller::$params, is_array($params) ? $params : []);
     }
 
+    public function getConfigAttribute()
+    {
+        return config('content.types.' . $this->type);
+    }
+
     /**
      * @param $value
      * @return string
@@ -106,6 +113,6 @@ class Content extends Model
     {
         $controller = $this->controller;
 
-        return $this->attributes['params'] = serialize(array_merge($controller::$params, is_array($value) ? $value :  []));
+        return $this->attributes['params'] = serialize(array_merge($controller::$params, is_array($value) ? $value : []));
     }
 }

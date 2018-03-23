@@ -3,6 +3,7 @@
 namespace Modules\Content\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Frontend\Controller;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Content\Entities\Content;
 use Modules\Content\Entities\Tree;
@@ -17,10 +18,11 @@ class TreeController extends Controller
      * @param int $id
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector|\Illuminate\View\View|void
      */
-    public function render($id)
+
+
+    public function render($id, $request)
     {
         $data = [];
-
         /** @var Tree $node */
         $node = self::getNode($id);
 
@@ -32,10 +34,10 @@ class TreeController extends Controller
         /** @var Collection $breadcrumbs */
         $breadcrumbs = self::getBreadcrumbs($node);
 
-        return self::display('content::frontend.templates.'.$node->template, [
-            'node'        => $node,
+        return self::display('content::frontend.templates.' . $node->template, [
+            'node' => $node,
             'breadcrumbs' => $breadcrumbs,
-            'content'     => self::getContent($node),
+            'content' => self::getContent($node, $request),
         ]);
     }
 
@@ -82,7 +84,7 @@ class TreeController extends Controller
      * @param Tree $node
      * @return \stdClass
      */
-    public static function getContent(Tree $node)
+    public static function getContent(Tree $node, $request)
     {
         $content = new \stdClass();
         $types = config('content.types');
@@ -97,7 +99,7 @@ class TreeController extends Controller
                     ->where('space', $space['slug'])
                     ->whereIn('type', $space['types'])
                     ->with([
-                        'file'  => function ($query) {
+                        'file' => function ($query) {
                             $query->select('id', 'hash', 'file_name', 'title');
                         },
                         'files' => function ($query) {
@@ -105,7 +107,13 @@ class TreeController extends Controller
                         }
                     ])
                     ->orderBy('position')
-                    ->get();
+                    ->get()
+                    ->each(function (Content $item) use ($request) {
+                        if ($item->config['render'] == true) {
+                            $ns = 'Modules\\Content\\Http\\Controllers\\Types\\' . ucfirst(camel_case($item->type)) . 'Controller';
+                            $item->render = $ns::frontendRender($item, $request);
+                        }
+                    });
             }
         }
 

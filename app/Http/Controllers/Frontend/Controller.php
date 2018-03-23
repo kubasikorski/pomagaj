@@ -19,7 +19,7 @@ class Controller extends BaseController
     /**
      * @param int $id
      */
-    protected function render($id)
+    protected function render($id,$request)
     {
         return abort(404);
     }

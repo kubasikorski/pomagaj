@@ -11,6 +11,7 @@
         @endgrant
         @grant('content-content-index')
         <li{!! is_active_url('content/content') !!}><a href="{{ route('backend.content.content.index') }}">@gt('Treści')</a></li>
+        <li{!! is_active_url('content/news') !!}><a href="{{ route('backend.content.news.index') }}">@gt('Aktualności')</a></li>
         @endgrant
     </ul>
 </li>
