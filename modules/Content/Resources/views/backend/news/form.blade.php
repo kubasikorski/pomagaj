@@ -3,7 +3,8 @@
     <select required name="group_id" id="group_id" class="form-control">
         <option value="">- wybierz -</option>
         @foreach($groups as $group)
-            <option @if(old('group_id', $model->group_id) == $group->id)selected @endif value="{{$group->id}}">{{$group->title}}</option>
+            <option @if(old('group_id', $model->group_id) == $group->id)selected
+                    @endif value="{{$group->id}}">{{$group->title}}</option>
         @endforeach
     </select>
     @if ($errors->has('group_id'))
@@ -21,6 +22,12 @@
         <div class="help-block"><strong>{{ $errors->first('content') }}</strong></div>
     @endif
 </div>
+
+<div class="form-group">
+    <label>@gt('Zdjęcie')</label>
+    <file-manager-file name="file_id" :file='@json($model->file)' :images_only="true"></file-manager-file>
+</div>
+
 @include('backend.components.formgroup',['fieldtitle'=>'Czytaj więcej','fieldname'=>'read_more_url','fieldtype'=>'text','required'=>false])
 <div class="checkbox labeled">
     <label>

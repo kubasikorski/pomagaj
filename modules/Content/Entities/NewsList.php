@@ -28,8 +28,17 @@ class NewsList extends Model
         'read_more_url',
         'content',
         'params',
+        'file_id',
         'is_active',
     ];
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function file()
+    {
+        return $this->hasOne('Modules\FileManager\Entities\File', 'id', 'file_id');
+    }
 
     /**
      * @param $query

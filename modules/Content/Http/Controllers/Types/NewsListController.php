@@ -16,6 +16,7 @@ class NewsListController extends DefaultController
     public static $params = [
         'group' => '',
         'showlimit' => '5',
+        'template' => 'full',
     ];
 
     /**
