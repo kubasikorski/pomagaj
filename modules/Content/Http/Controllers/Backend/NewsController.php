@@ -107,6 +107,7 @@ class NewsController extends Controller
 
     public function publishFB($id)
     {
+        //https://developers.facebook.com/tools/explorer/2358877117463216?method=POST&path=1592068731085262%2Ffeed&version=v2.12
         $model = NewsList::findOrFail($id);
         $fb = new \Facebook\Facebook([
             'app_id' => '2358877117463216',
