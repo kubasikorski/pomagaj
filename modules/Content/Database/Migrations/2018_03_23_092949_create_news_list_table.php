@@ -23,6 +23,7 @@ class CreateNewsListTable extends Migration
             $table->text('params')->nullable();
             $table->unsignedInteger('file_id')->nullable();
             $table->boolean('is_active')->default(false)->nullable();
+            $table->integer('fbid')->nullable();
             $table->timestamps();
             $table->softDeletes();
 

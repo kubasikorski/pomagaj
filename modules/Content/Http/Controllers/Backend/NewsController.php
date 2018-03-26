@@ -110,16 +110,15 @@ class NewsController extends Controller
         //https://developers.facebook.com/tools/explorer/2358877117463216?method=POST&path=1592068731085262%2Ffeed&version=v2.12
         $model = NewsList::findOrFail($id);
         $fb = new \Facebook\Facebook([
-            'app_id' => '2358877117463216',
-            'app_secret' => '710846121e1cc9d6e597fa2eae4d4ba1',
+            'app_id' => \Config::get('fb.app_id'),
+            'app_secret' => \Config::get('fb.app_secret'),
             'default_graph_version' => 'v2.10',
-            'default_access_token' => 'EAAhhYuCnurABAAXlt9Y3ZB27FifZAvAmm9aIrKEnnwT1wq6gioyg4rw6dc8AybEBenc8nbB7x325ZB252xkbVCt2g4YKsCTwaFh7pBGscqRu1ZBhcYOBB9keZAOqaztGtRKqtSHfHd8ZCOEgL9i6QGAt8TsQeEjVACZAfWPQhruvHFzZCgcbjNAXEOXfONeB2ADZCO3fAoBg9weuftdk1NIO6', // optional
+            'default_access_token' => \Config::get('fb.token'),
         ]);
         $linkData = [
             'link' => $model->read_more_url,
             'message' => $model->content,
         ];
-
         try {
             $response = $fb->post('/1592068731085262/feed', $linkData, 'EAAhhYuCnurABAAXlt9Y3ZB27FifZAvAmm9aIrKEnnwT1wq6gioyg4rw6dc8AybEBenc8nbB7x325ZB252xkbVCt2g4YKsCTwaFh7pBGscqRu1ZBhcYOBB9keZAOqaztGtRKqtSHfHd8ZCOEgL9i6QGAt8TsQeEjVACZAfWPQhruvHFzZCgcbjNAXEOXfONeB2ADZCO3fAoBg9weuftdk1NIO6');
         } catch (\Facebook\Exceptions\FacebookResponseException $e) {
@@ -129,9 +128,14 @@ class NewsController extends Controller
             alert('Facebook SDK returned an error: ' . $e->getMessage(), 'danger');
             return redirect(route('backend.content.news.edit', [$model->id]));
         }
-
         $graphNode = $response->getGraphNode();
-        alert('Wpis został opublikowany na Facebook, id: ' . $graphNode['id'], 'success');
+        if (isset($graphNode['id'])) {
+            $model->fbid = $graphNode['id'];
+            $model->save();
+            alert('Wpis został opublikowany na Facebook, id: ' . $graphNode['id'], 'success');
+        } else {
+            alert('Publikacja wpisu nie powiodła się!', 'danger');
+        }
         return redirect(route('backend.content.news.edit', [$model->id]));
     }
 

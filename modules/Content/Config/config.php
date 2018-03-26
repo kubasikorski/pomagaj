@@ -23,6 +23,10 @@ return [
             'name'   => 'Pliki do pobrania',
             'render' => false
         ],
+        'ads_list'     => [
+            'name'   => 'Lista reklam',
+            'render' => false
+        ],
         'video'         => [
             'name'   => 'Film video',
             'render' => false
@@ -50,11 +54,19 @@ return [
             'is_default' => false,
             'spaces'     => [
                 [
-                    'name'  => 'Środek',
-                    'slug'  => 'center',
-                    'class' => 'col-xs-12',
+                    'name'  => 'Lewa',
+                    'slug'  => 'left',
+                    'class' => 'col-md-8',
                     'types' => [
-                        'html',
+                        'ads_list',
+                    ]
+                ],
+                [
+                    'name'  => 'Prawa',
+                    'slug'  => 'right',
+                    'class' => 'col-md-4',
+                    'types' => [
+                        'ads_list',
                     ]
                 ]
             ]
