@@ -8,6 +8,7 @@
     <a href="{{ route('backend.content.news.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj
         nowy
         wpis')</a>
+    {{--<a href="{{ route('backend.content.news.publish-fb',[$model->id]) }}" class="btn btn-success"><i class="fa fa-facebook"></i> @gt('Opublikuj na Facebook')</a>--}}
 @endsection
 
 @section('content')

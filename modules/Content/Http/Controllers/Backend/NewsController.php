@@ -35,7 +35,7 @@ class NewsController extends Controller
         $model = new NewsList();
         return view('content::backend.news.create', [
             'model' => $model,
-            'groups'=>NewsGroups::get()
+            'groups' => NewsGroups::get()
         ]);
     }
 
@@ -50,7 +50,7 @@ class NewsController extends Controller
         $model = NewsList::findOrFail($id);
         return view('content::backend.news.edit', [
             'model' => $model,
-            'groups'=>NewsGroups::get()
+            'groups' => NewsGroups::get()
         ]);
     }
 
@@ -68,7 +68,7 @@ class NewsController extends Controller
         $request->validate([
             'title' => 'required',
             'date' => 'required',
-            'group_id'=>'required'
+            'group_id' => 'required'
         ]);
         $model->update($request->all());
         alert('Wpis został zaktualizowany', 'success');
@@ -83,7 +83,7 @@ class NewsController extends Controller
         $request->validate([
             'title' => 'required',
             'date' => 'required',
-            'group_id'=>'required'
+            'group_id' => 'required'
         ]);
         $model->fill(array_merge($request->all(), [
         ]))->save();
@@ -103,6 +103,35 @@ class NewsController extends Controller
         NewsList::findOrFail($id)->delete();
         alert('Wpis został usunięty', 'success');
         return redirect(route('backend.content.news.index'));
+    }
+
+    public function publishFB($id)
+    {
+        $model = NewsList::findOrFail($id);
+        $fb = new \Facebook\Facebook([
+            'app_id' => '2358877117463216',
+            'app_secret' => '710846121e1cc9d6e597fa2eae4d4ba1',
+            'default_graph_version' => 'v2.10',
+            'default_access_token' => 'EAAhhYuCnurABAAXlt9Y3ZB27FifZAvAmm9aIrKEnnwT1wq6gioyg4rw6dc8AybEBenc8nbB7x325ZB252xkbVCt2g4YKsCTwaFh7pBGscqRu1ZBhcYOBB9keZAOqaztGtRKqtSHfHd8ZCOEgL9i6QGAt8TsQeEjVACZAfWPQhruvHFzZCgcbjNAXEOXfONeB2ADZCO3fAoBg9weuftdk1NIO6', // optional
+        ]);
+        $linkData = [
+            'link' => $model->read_more_url,
+            'message' => $model->content,
+        ];
+
+        try {
+            $response = $fb->post('/1592068731085262/feed', $linkData, 'EAAhhYuCnurABAAXlt9Y3ZB27FifZAvAmm9aIrKEnnwT1wq6gioyg4rw6dc8AybEBenc8nbB7x325ZB252xkbVCt2g4YKsCTwaFh7pBGscqRu1ZBhcYOBB9keZAOqaztGtRKqtSHfHd8ZCOEgL9i6QGAt8TsQeEjVACZAfWPQhruvHFzZCgcbjNAXEOXfONeB2ADZCO3fAoBg9weuftdk1NIO6');
+        } catch (\Facebook\Exceptions\FacebookResponseException $e) {
+            alert('Graph returned an error: ' . $e->getMessage(), 'danger');
+            return redirect(route('backend.content.news.edit', [$model->id]));
+        } catch (\Facebook\Exceptions\FacebookSDKException $e) {
+            alert('Facebook SDK returned an error: ' . $e->getMessage(), 'danger');
+            return redirect(route('backend.content.news.edit', [$model->id]));
+        }
+
+        $graphNode = $response->getGraphNode();
+        alert('Wpis został opublikowany na Facebook, id: ' . $graphNode['id'], 'success');
+        return redirect(route('backend.content.news.edit', [$model->id]));
     }
 
 }

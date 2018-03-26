@@ -17,6 +17,7 @@
         "barryvdh/laravel-ide-helper": "^2.4",
         "cartalyst/alerts": "^2.0",
         "doctrine/dbal": "^2.6",
+        "facebook/graph-sdk": "^5.6",
         "fideloper/proxy": "~3.3",
         "kalnoy/nestedset": "^4.3",
         "laravel/framework": "5.5.*",

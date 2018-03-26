@@ -10,7 +10,9 @@ Route::group([
     Route::resource('tree', 'TreeController')->except(['show']);
     Route::post('tree/position', 'TreeController@position')->name('tree.position');
 
+    Route::get('news/publish-fb/{id}', 'NewsController@publishFB')->name('news.publish-fb');
     Route::resource('news', 'NewsController');
+
 
     Route::group([
         'prefix' => 'content',
