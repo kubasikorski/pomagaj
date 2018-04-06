@@ -27,6 +27,10 @@ return [
             'name'   => 'Lista reklam',
             'render' => false
         ],
+        'subcategories'     => [
+            'name'   => 'Lista podstron',
+            'render' => true
+        ],
         'video'         => [
             'name'   => 'Film video',
             'render' => false
@@ -89,7 +93,8 @@ return [
                         'downloads',
                         'video',
                         'component_contact_form',
-                        'news_list'
+                        'news_list',
+                        'subcategories'
                     ]
                 ]
             ]
@@ -107,6 +112,7 @@ return [
                     'class' => 'col-md-4',
                     'types' => [
                         'html',
+                        'subcategories'
                     ]
                 ],
                 [
@@ -119,7 +125,8 @@ return [
                         'gallery',
                         'downloads',
                         'video',
-                        'news_list'
+                        'news_list',
+                        'subcategories'
                     ]
                 ]
             ]

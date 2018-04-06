@@ -22,7 +22,6 @@
         <div class="help-block"><strong>{{ $errors->first('content') }}</strong></div>
     @endif
 </div>
-
 <div class="form-group">
     <label>@gt('Zdjęcie')</label>
     <file-manager-file name="file_id" :file='@json($model->file)' :images_only="true"></file-manager-file>
