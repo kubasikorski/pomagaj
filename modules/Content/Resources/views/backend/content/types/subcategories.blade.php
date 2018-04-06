@@ -19,4 +19,3 @@
     </div>
     <hr>
 @endforeach
-{{-- {{$model->params['file_id'][$item->id]}}--}}
