@@ -18,6 +18,8 @@ class ContentServiceProvider extends ServiceProvider
     protected $defer = false;
     protected $commands = [
         Console\ImportNews::class,
+        Console\ImportGallery::class,
+        Console\ImportPhotos::class,
     ];
 
     /**

@@ -17,7 +17,7 @@ class Dir extends Model
     /**
      * @var array
      */
-    protected $fillable = [];
+    protected $fillable = ['id'];
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany

@@ -22,7 +22,7 @@ class File extends Model
     /**
      * @var array
      */
-    protected $fillable = [];
+    protected $fillable = ['id'];
 
     /**
      * @var array
