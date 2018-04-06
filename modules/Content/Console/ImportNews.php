@@ -46,7 +46,9 @@ class ImportNews extends Command
             $NewsList = NewsList::firstOrNew(['id' => $item->id]);
             $NewsList->id = $item->id;
             $NewsList->date = $item->created;
-            $NewsList->content = ($item->fulltext!='' ? $item->fulltext : $item->introtext);
+            $item->fulltext = str_replace("images/", "/oldimages/", $item->fulltext);
+            $item->introtext = str_replace("images/", "/oldimages/", $item->introtext);
+            $NewsList->content = ($item->fulltext != '' ? $item->fulltext : $item->introtext);
             $NewsList->is_active = 1;
             $NewsList->created_at = $item->created;
             $NewsList->title = $item->title;
