@@ -43,6 +43,7 @@ class ImportPhotos extends Command
     public function handle()
     {
         $photos = \DB::connection('joomla')->table('jos_igallery_img')->where('gallery_id', '>', 0)->where('published', 1)->orderBy('id', 'ASC')->get();
+        $bar = $this->output->createProgressBar(count($photos));
         $newSubs = substr(str_shuffle(md5(time())), 0, 3);
         foreach ($photos as $photo) {
             // kopia zdjecia
@@ -56,16 +57,18 @@ class ImportPhotos extends Command
             $file->hash = substr(str_shuffle(md5(time())), 0, 10);
             $file->file_name = $newSubs . '_' . strtolower($photo->filename);
             $file->original_name = $photo->filename;
-            $file->title = $photo->description;
+            $file->title = null;
             $file->mime_type = mime_content_type(public_path() . '/oldimages/igallery/original/' . $dirname . '/' . $photo->filename);
             $path = pathinfo($file->original_name);
-            $file->extension = $path['extension'];
+            $file->extension = strtolower($path['extension']);
             $file->size = filesize(public_path() . '/oldimages/igallery/original/' . $dirname . '/' . $photo->filename);
             $file->is_image = 1;
             $file->image_width = null;
             $file->image_height = null;
             $file->save();
+            $bar->advance();
         }
+        $bar->finish();
     }
 
 
