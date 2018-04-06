@@ -384,7 +384,11 @@ Vue.component('file-manager', {
                 this.files.unshift(response);
             }
         },
-
+        addAllToGallery(){
+            for (var file in this.file_list) {
+                this.useFile(this.file_list[file]);
+            }
+        },
         useFile(file) {
             if (this.use.element) {
 

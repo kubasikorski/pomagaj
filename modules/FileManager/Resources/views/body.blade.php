@@ -1,7 +1,6 @@
 <file-manager inline-template>
     <div class="fm-body" v-cloak>
         <input type="hidden" class="autoload" value="{{ $autoload or '' }}">
-
         <div class="fm-tree">
             <div class="content">
                 <ul class="fa-ul">
@@ -72,6 +71,10 @@
                 <div class="content">
                     <div class="list-tools" v-show="view == 'list'">
                         <div class="pull-right">
+                            <button class="btn btn-xs btn-success" type="button" v-on:click="addAllToGallery()">
+                                <i class="fa fa-plus"></i>
+                                <span class="hidden-xs">Dodaj wszystkie</span>
+                            </button>
                             <button class="btn btn-xs btn-success" type="button" v-on:click="fileMoveSelected()">
                                 <i class="fa fa-reply"></i>
                                 <span class="hidden-xs">@gt('fm_move_files')</span>
