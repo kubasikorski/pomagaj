@@ -50,6 +50,7 @@
                         </tbody>
                     </table>
                 </div>
+                {{$list->links()}}
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif
@@ -71,10 +72,11 @@
         $(document).ready(function () {
             $('.datatable').DataTable({
                 responsive: true,
+                paginate: false,
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [],
                 stateSave: true,
-                "order": [[1, "asc"]],
+                "order": [[1, "desc"]],
                 "columnDefs": [
                     {"orderable": false, "targets": [4]},
                     {

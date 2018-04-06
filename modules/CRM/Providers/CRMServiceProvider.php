@@ -5,8 +5,8 @@ namespace Modules\CRM\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 use Modules\CRM\Entities as Entities;
-use Modules\CRM\Console as Console;
 use Modules\CRM\Listeners as Listeners;
+use Modules\CRM\Console as Console;
 
 class CRMServiceProvider extends ServiceProvider
 {

@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 use Modules\Content\Entities as Entities;
 use Modules\Content\Listeners as Listeners;
+use Modules\Content\Console as Console;
 
 class ContentServiceProvider extends ServiceProvider
 {
@@ -15,6 +16,9 @@ class ContentServiceProvider extends ServiceProvider
      * @var bool
      */
     protected $defer = false;
+    protected $commands = [
+        Console\ImportNews::class,
+    ];
 
     /**
      * Boot the application events.
@@ -44,7 +48,7 @@ class ContentServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        //
+        $this->commands($this->commands);
     }
 
     /**

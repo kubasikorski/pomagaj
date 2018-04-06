@@ -19,7 +19,7 @@ class NewsController extends Controller
     public function index()
     {
         $this->grant('content-content-index');
-        $list = NewsList::orderBy('date', 'DESC')->get();
+        $list = NewsList::orderBy('date', 'DESC')->paginate(10);
         return view('content::backend.news.index', ['list' => $list]);
     }
 

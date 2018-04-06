@@ -67,6 +67,20 @@ return [
             'strict' => true,
             'engine' => null,
         ],
+        'joomla' => [
+            'driver' => 'mysql',
+            'host' => 'sql.pomagaj.home.pl',
+            'port' => '3306',
+            'database' => 'pomagaj6',
+            'username' => 'pomagaj6',
+            'password' => '8407pomagaj',
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => null,
+        ],
 
         'pgsql' => [
             'driver' => 'pgsql',
