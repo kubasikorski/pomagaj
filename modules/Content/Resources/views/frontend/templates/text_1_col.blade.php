@@ -78,6 +78,7 @@
             </div>
             <div class="col-lg-3 col-md-12">
                 <div class="row">
+                    @if($node->parent)
                     <div class="col-lg-12 col-md-4 col-sm-12">
                         <ul class="bg-col-2" id="asidemenu">
                             <li class="title">{{$node->title}}</li>
@@ -86,6 +87,7 @@
                             @endforeach
                         </ul>
                     </div>
+                    @endif
                     <div class="col-lg-12 col-md-4 col-sm-6 d-none d-sm-flex">
                         <div id="newslist">
                             <div class="heading">

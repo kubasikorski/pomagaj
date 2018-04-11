@@ -19,14 +19,13 @@ class SubcategoriesController extends DefaultController
         $content->form_data = [
             'categories' => $categories
         ];
-
         return $content;
     }
 
     private static function processTree($tree, Content $content)
     {
         foreach ($tree as $item) {
-            $item->list_title = ($content->params['title'][$item->id] ?? null);
+            $item->list_title = ($content->params['title'][$item->id] ? $content->params['title'][$item->id] : $item->title);
             $item->file = (isset($content->params['file'][$item->id]) ? File::where('id', $content->params['file'][$item->id])->first() : null);
         }
         return $tree;
@@ -47,7 +46,8 @@ class SubcategoriesController extends DefaultController
      */
     public static function frontendRender(Content $content, $request)
     {
-        return null;
+        $tree = Tree::where('parent_id', $content->tree_id)->defaultOrder()->get();
+        return self::processTree($tree, $content);
     }
 
 
