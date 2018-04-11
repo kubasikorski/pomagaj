@@ -1,15 +1,29 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <div class="row">
-        <div class="col-xs-12 col-md-8">
-            <h3>Lista transakcji</h3>
-            @include('crm::frontend.parent-area.transactions-filter')
-            <hr>
-            @include('crm::frontend.parent-area.transactions')
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <ul id="breadcrumbtitle">
+                    <li class="bread"><a href="/">@gt('Strona główna')</a></li>
+                    <li class="bread"><a href="{{ route('frontend.parent-area.index', $lang) }}">Strefa rodziców</a>
+                    </li>
+                    <li class="bread"><a href="{{ route('frontend.parent-area.index', $lang) }}">{{$kid->name}} {{$kid->surname}}</a>
+                    </li>
+                </ul>
+
+            </div>
         </div>
-        <div class="col-xs-12 col-md-4">
-            @include('crm::frontend.parent-area.aboutkid')
+        <div class="row">
+            <div class="col-lg-9" id="content">
+                <h3>Lista transakcji</h3>
+                @include('crm::frontend.parent-area.transactions-filter')
+                <hr>
+                @include('crm::frontend.parent-area.transactions')
+            </div>
+            <div class="col-xs-12 col-lg-3">
+                @include('crm::frontend.parent-area.aboutkid')
+            </div>
         </div>
     </div>
 @endsection
