@@ -2,16 +2,21 @@
  * window
  */
 window._ = require('lodash');
-window.axios = require('axios');
-window.Vue = require('vue');
 window.$ = window.jQuery = require('jquery');
-
+window.axios = require('axios');
+window.moment = require('moment');
+window.Vue = require('vue');
+window.Select2 = require('select2');
+window.DataTable = require('datatables.net');
+window.toastr = require('toastr');
 
 /**
  * libraries & components
  */
 require('bootstrap-sass');
 require('eonasdan-bootstrap-datetimepicker');
+require('bootstrap-tagsinput');
+require('datatables.net-bs');
 
 /**
  * setup

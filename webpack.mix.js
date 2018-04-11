@@ -12,7 +12,7 @@ if (mix.inProduction()) {
 
 mix
     .js('resources/assets/frontend/js/app.js', 'public/frontend/js')
-    .sass('resources/assets/frontend/sass/app.scss', 'public/frontend/css');
+    .sass('resources/assets/frontend/sass/styles.scss', 'public/frontend/css');
 
 
 /*
