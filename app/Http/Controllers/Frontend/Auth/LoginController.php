@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Frontend\Auth;
 use App\Http\Controllers\Frontend\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
-
+use Modules\Content\Http\Controllers\Frontend\TreeController;
 /**
  * Class LoginController
  * @package App\Http\Controllers\Backend\Auth
@@ -78,6 +78,14 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        return self::display('frontend.auth.login');
+        $TreeController = new TreeController();
+        $node = $TreeController::getNode(22);
+        $breadcrumbs = $TreeController::getBreadcrumbs($node);
+        return self::display('frontend.auth.login',[
+            'node' => $node,
+            'breadcrumbs' => $breadcrumbs,
+            'content' => $TreeController::getContent($node, null),
+        ]);
+
     }
 }

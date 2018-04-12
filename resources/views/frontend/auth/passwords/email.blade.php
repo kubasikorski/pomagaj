@@ -1,21 +1,16 @@
 @extends('frontend.layouts.app')
 
 @section('content')
+    {{--@include('frontend.partials.breadcrumbs')--}}
+    {{--@include('content::frontend.content', ['list' => $content->center])--}}
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                <ul id="breadcrumbtitle">
-                    <li class="bread"><a href="/">@gt('Strona główna')</a></li>
-                    <li class="bread"><a href="{{ route('frontend.parent-area.index', $lang) }}">Strefa rodziców</a></li>
-                    <li class="bread"><a href="{{ route('frontend.password.request', $lang) }}">Resetowanie hasła</a></li>
-                </ul>
+                @include('frontend.partials.breadcrumbs')
             </div>
         </div>
         <div class="row">
-            <div id="content"
-                 class="col-xs-10 col-xs-offset-1 col-sm-6 col-sm-offset-3 col-md-4 col-md-offset-4 col-lg-4">
-                <h3>@lang('auth.reset_password_title')</h3>
-
+            <div class="col-lg-9" id="content">
                 @if (session('status'))
                     <div class="alert alert-success">
                         {{ session('status') }}
@@ -25,18 +20,31 @@
                 <form method="POST" action="{{ route('frontend.password.email', $lang) }}">
                     {{ csrf_field() }}
 
-                    <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
+                    <div class="form-group{{ $errors->has('email') ? ' is-invalid' : '' }}">
                         <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}"
                                required placeholder="@lang('auth.email')">
                         @if ($errors->has('email'))
-                            <div class="help-block">{{ $errors->first('email') }}</div>
+                            <div class="invalid-feedback">{{ $errors->first('email') }}</div>
                         @endif
                     </div>
 
                     <button type="submit" class="btn btn-primary">@lang('auth.reset_password_send')</button>
                 </form>
-                <br><br>
+            </div>
+            <div class="col-lg-3 col-md-12">
+                <div class="row">
+                    <div class="col-lg-12 col-md-4 col-sm-12">
+                        @include('content::frontend.templates.elements.sidemenu')
+                    </div>
+                    <div class="col-lg-12 col-md-4 col-sm-6 d-none d-sm-flex">
+                        @include('content::frontend.templates.elements.sidenews')
+                    </div>
+                    <div class="col-lg-12 col-md-4 col-sm-6 d-none d-sm-flex">
+                        @include('content::frontend.templates.elements.sidegallery')
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+
 @endsection

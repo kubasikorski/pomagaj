@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend\Auth;
 use App\Http\Controllers\Frontend\Controller;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
 use Illuminate\Http\Request;
+use Modules\Content\Http\Controllers\Frontend\TreeController;
 
 /**
  * Class ForgotPasswordController
@@ -46,6 +47,13 @@ class ForgotPasswordController extends Controller
      */
     public function showLinkRequestForm()
     {
-        return self::display('frontend.auth.passwords.email');
+        $TreeController = new TreeController();
+        $node = $TreeController::getNode(22);
+        $breadcrumbs = $TreeController::getBreadcrumbs($node);
+        return self::display('frontend.auth.passwords.email',[
+            'node' => $node,
+            'breadcrumbs' => $breadcrumbs,
+            'content' => $TreeController::getContent($node, null),
+        ]);
     }
 }
