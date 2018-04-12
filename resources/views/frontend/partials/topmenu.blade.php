@@ -17,6 +17,6 @@
             @endif
         @endforeach
         {{--<li class="nav-item login"><a class="nav-link" href="{{ route('frontend.login', $lang) }}">Logowanie</a></li>--}}
-        <li class="nav-item login"><a class="nav-link" href="/kontakt">Kontakt</a></li>
+        <li class="nav-item login"><a class="nav-link" href="/pl/kontakt">Kontakt</a></li>
     </ul>
 </div>
