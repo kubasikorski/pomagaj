@@ -26,7 +26,7 @@ class TreeController extends Controller
         /** @var Tree $node */
         $node = self::getNode($id);
         if ($node->redirect) {
-            return redirect(murl(\App::getLocale(), $node->redirect));
+            return redirect($node->redirect);
         }
         /** @var Collection $breadcrumbs */
         $breadcrumbs = self::getBreadcrumbs($node);
