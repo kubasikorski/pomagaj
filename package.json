@@ -13,6 +13,7 @@
     "animate.css": "^3.5.2",
     "axios": "^0.16.2",
     "bootstrap-sass": "^3.3.7",
+    "bootstrap-v4": "git://github.com/twbs/bootstrap.git",
     "bootstrap-tagsinput": "^0.7.1",
     "cross-env": "^5.0.1",
     "datatables.net": "^1.10.16",
@@ -34,5 +35,8 @@
     "vue-bootstrap-datetimepicker": "^4.1.0",
     "vue-cropperjs": "^2.1.1",
     "vue-slider-component": "^2.4.3"
+  },
+  "dependencies": {
+    "popper.js": "^1.14.3"
   }
 }

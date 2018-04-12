@@ -13,7 +13,6 @@ window.toastr = require('toastr');
 /**
  * libraries & components
  */
-require('bootstrap-sass');
 require('eonasdan-bootstrap-datetimepicker');
 require('bootstrap-tagsinput');
 require('datatables.net-bs');
