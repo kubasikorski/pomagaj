@@ -79,22 +79,7 @@
             <div class="col-lg-3 col-md-12">
                 <div class="row">
                     <div class="col-lg-12 col-md-4 col-sm-12">
-                        <ul class="bg-col-2 asidemenu">
-                            <li class="title">{{$node->parent->title}}</li>
-                            @foreach($node->parent->children as $child)
-                                <li class="link @if($child->id == $node->id) active @endif">
-                                    <a href="{{ url($child->url->url) }}">{{ $child->title }}</a>
-                                @if ($child->children->isNotEmpty())
-                                    <ul class="asidemenu2">
-                                        @foreach($child->children as $child2)
-                                            <li class="link2">
-                                                <a href="{{ url($child2->url->url) }}">{{ $child2->title }}</a></li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                                </li>
-                            @endforeach
-                        </ul>
+                        @include('content::frontend.templates.sidemenu')
                     </div>
                     <div class="col-lg-12 col-md-4 col-sm-6 d-none d-sm-flex">
                         <div id="newslist">
