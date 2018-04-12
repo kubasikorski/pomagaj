@@ -49,6 +49,13 @@ class NewsList extends Model
         return $query->where('is_active', 1);
     }
 
+    public function getHumanDateAttribute(){
+        setlocale(LC_TIME, 'sudo dpkg-reconfigure locales');
+        \Carbon\Carbon::setLocale('pl');
+        $dt = \Carbon\Carbon::parse($this->date);
+        return $dt->formatLocalized('%A %d %B %Y');
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
