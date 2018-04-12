@@ -80,10 +80,20 @@
                 <div class="row">
                     @if($node->parent)
                     <div class="col-lg-12 col-md-4 col-sm-12">
-                        <ul class="bg-col-2" id="asidemenu">
-                            <li class="title">{{$node->title}}</li>
+                        <ul class="bg-col-2 asidemenu">
+                            <li class="title">{{$node->parent->title}}</li>
                             @foreach($node->parent->children as $child)
-                            <li class="link @if($child->id == $node->id) active @endif"><a href="{{ url($child->url->url) }}">{{ $child->title }}</a></li>
+                                <li class="link @if($child->id == $node->id) active @endif">
+                                    <a href="{{ url($child->url->url) }}">{{ $child->title }}</a>
+                                {{--@if ($child->children->isNotEmpty())--}}
+                                    {{--<ul class="asidemenu">--}}
+                                        {{--@foreach($child->children as $child2)--}}
+                                            {{--<li class="link">--}}
+                                                {{--<a href="{{ url($child2->url->url) }}">{{ $child2->title }}</a></li>--}}
+                                        {{--@endforeach--}}
+                                    {{--</ul>--}}
+                                {{--@endif--}}
+                                </li>
                             @endforeach
                         </ul>
                     </div>
