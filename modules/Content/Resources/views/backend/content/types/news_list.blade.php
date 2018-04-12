@@ -14,7 +14,7 @@
 </div>
 <div class="form-group{{ $errors->has('params.showlimit') ? ' has-error' : '' }}">
     <label for="params_showlimit" class="required">@gt('Wyświetlaj')</label><br>
-    <select class="form-control" name="params[group]">
+    <select class="form-control" name="params[showlimit]">
         <option value="">@gt('Wszystkie')</option>
         <option value="5"
                 {{ old('params.showlimit', $model->params['showlimit']) == 5 ? ' selected' : '' }} value="">@gt('5
@@ -32,7 +32,7 @@
 </div>
 <div class="form-group{{ $errors->has('params.template') ? ' has-error' : '' }}">
     <label for="params_template" class="required">@gt('Wyświetlaj')</label><br>
-    <select class="form-control" name="params[group]">
+    <select class="form-control" name="params[template]">
         <option value="full"
                 {{ old('params.template', $model->params['template']) == 'full' ? ' selected' : '' }} value="">@gt('Pełen szablon')</option>
         <option value="short"
