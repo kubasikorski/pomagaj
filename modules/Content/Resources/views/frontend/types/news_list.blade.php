@@ -3,4 +3,4 @@
     <br>
 @endforeach
 <hr>
-{{$cnt->render->links()}}
+{{$cnt->render->links('vendor.pagination.bootstrap-4')}}
