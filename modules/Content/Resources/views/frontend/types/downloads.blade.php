@@ -1,9 +1,7 @@
 @if($cnt->files->isNotEmpty())
-    <ul>
-        @foreach($cnt->files as $file)
-            <li>
-                <a href="{{ $file->download }}">{{ $file->pivot_title ?: $file->file_name }} {{ size($file->size) }}</a>
-            </li>
-        @endforeach
-    </ul>
+    @foreach($cnt->files as $file)
+        <div>
+            <a href="{{ $file->download }}"><i class="fa fa-download"></i> {{ $file->pivot->title!='' ? $file->pivot->title : $file->file_name }}</a>
+        </div>
+    @endforeach
 @endif

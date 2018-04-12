@@ -49,6 +49,11 @@ class File extends Model
         return size($this->attributes['size']);
     }
 
+//    public function getExtensionAttribute()
+//    {
+//        return $this->attributes['dir_id'];
+//    }
+
     /**
      * @param UploadedFile $upload
      * @return $this|bool
