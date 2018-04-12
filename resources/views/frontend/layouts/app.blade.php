@@ -57,9 +57,15 @@
             <div class="row justify-content-between">
                 <div class="col-md-auto mr-auto">
                     <div class="row">
-                        <div class="col">Fundacja Dzieciom Pomagaj<br>Wolica, ul. Radosna 1<br>62-872 Godziesze</div>
-                        <div class="col">Tel.: 62 597 60 27<br>Tel. kom. : 508 902 787<br>Fax.:62 597 60 28</div>
-                        <div class="col">KRS: 0000285433<br>REGON: 300622152<br>NIP: 6182065303</div>
+                        <div class="col">Fundacja Dzieciom “POMAGAJ<br>
+                            REGON 300622152<br>
+                            KRS 0000285433<br>
+                            NIP 6182065303</div>
+                        <div class="col">Centrum Rehabilitacji Dziecięcej sp. z o.o.<br>
+                            REGON 302079574<br>
+                            KRS 0000421694<br>
+                            NIP 9680972177</div>
+
                     </div>
                 </div>
                 <div class="col-md-auto">
