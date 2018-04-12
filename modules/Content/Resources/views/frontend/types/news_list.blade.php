@@ -2,3 +2,5 @@
     {{$list->human_date}} {{$list->title}}
     <br>
 @endforeach
+<hr>
+{{$cnt->render->links()}}
