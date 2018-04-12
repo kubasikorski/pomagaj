@@ -3,7 +3,7 @@
     <li class="title">{{$node->parent->title}}</li>
     @foreach($tree->children as $child)
         <li class="link">
-            <a class="@if($child->id == $node->id) active @endif" href="{{ url($child->url->url) }}">{{ $child->title }}</a>
+            <a class="@if($child->id == $node->id || $child->id == $node->parent->id) active @endif" href="{{ url($child->url->url) }}">{{ $child->title }}</a>
             @if ($child->children->isNotEmpty())
                 <ul class="asidemenu2">
                     @foreach($child->children as $child2)
