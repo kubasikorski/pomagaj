@@ -26,7 +26,8 @@
     </div>
     <div id="newslist">
         <div class="heading container">
-            <h2>Aktualności<a href="/pl/aktualnosci"><span>Więcej? Przejdź do archiwum &nbsp; </span><i class="fa fa-list"></i></a>
+            <h2>Aktualności<a href="/pl/aktualnosci"><span>Więcej? Przejdź do archiwum &nbsp; </span><i
+                            class="fa fa-list"></i></a>
             </h2>
         </div>
         <div class="container">
@@ -34,11 +35,20 @@
                 @foreach($homecontent['newsList'] as $item)
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="listitem">
-                            <div class="picture"><a href="#"><img class="img-fluid"
-                                                                  src="http://via.placeholder.com/640x360" alt=""/></a>
+
+                            <div class="picture">
+                                @if(isset($item->file))
+                                    <a href="#"><img class="img-fluid"
+                                                     src="{{ route('imagecache', ['side_thumb', $item->file->file_name]) }}"
+                                                     alt=""/></a>
+                                @else
+                                    <a href="#"><img class="img-fluid"
+                                                     src="http://via.placeholder.com/640x360" alt=""/></a>
+                                @endif
                             </div>
                             <div class="title"><a href="#">{{$item->title}}</a></div>
-                            <div class="details"><span class="date">{{$item->humanDate}}</span>{!! $item->badge !!}</div>
+                            <div class="details"><span class="date">{{$item->humanDate}}</span>{!! $item->badge !!}
+                            </div>
                             <div class="lead">{{$item->short_content}} <a href="#">Więcej &raquo;</a></div>
                         </div>
                     </div>

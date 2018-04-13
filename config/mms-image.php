@@ -58,6 +58,12 @@ return [
             'method' => 'crop',
             'bg'     => '#FFFFFF',
         ],
+            'side_thumb' => [
+            'width'  => 640,
+            'height' => 360,
+            'method' => 'crop',
+            'bg'     => '#FFFFFF',
+        ],
         'kid_template' => [
             'width'  => 400,
             'height' => 400,
