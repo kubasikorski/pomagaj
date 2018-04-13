@@ -4,6 +4,7 @@ namespace Modules\Content\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Frontend\Controller;
 use Modules\Content\Http\Controllers\Frontend\HomeController;
+use Modules\Content\Http\Controllers\Frontend\SidebarController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Content\Entities\Content;
@@ -31,11 +32,13 @@ class TreeController extends Controller
         }
         /** @var Collection $breadcrumbs */
         $breadcrumbs = self::getBreadcrumbs($node);
+        $SidebarController = new SidebarController();
         return self::display('content::frontend.templates.' . $node->template, [
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => self::getContent($node, $request),
             'homecontent' => ($node->is_home == 1 ? self::getHomeContent() : null),
+            'sidebar' => $SidebarController->getSidebar()
         ]);
     }
 
