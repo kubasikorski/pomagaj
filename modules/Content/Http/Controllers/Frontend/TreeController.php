@@ -3,6 +3,7 @@
 namespace Modules\Content\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Frontend\Controller;
+use Modules\Content\Http\Controllers\Frontend\HomeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Content\Entities\Content;
@@ -34,7 +35,7 @@ class TreeController extends Controller
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => self::getContent($node, $request),
-            'homecontent'=>($node->is_home == 1 ? self::getHomeContent() : null),
+            'homecontent' => ($node->is_home == 1 ? self::getHomeContent() : null),
         ]);
     }
 
@@ -78,8 +79,10 @@ class TreeController extends Controller
         return $breadcrumbs;
     }
 
-    public static function getHomeContent(){
-        return 1;
+    public static function getHomeContent()
+    {
+        $HomeController = new HomeController();
+        return $HomeController->getHomeContent();
     }
 
     /**

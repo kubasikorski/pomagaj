@@ -47,7 +47,7 @@ class NewsListController extends DefaultController
             $feed->take($content->params['showlimit']);
             return $feed->orderBy('date', 'DESC')->get();
         }else{
-            return $feed->orderBy('date', 'DESC')->paginate(20);
+            return $feed->orderBy('date', 'DESC')->paginate(10);
         }
 
     }

@@ -12,7 +12,6 @@
         <div class="lead">{{$list->short_content}} @if($list->read_more_url!='')<a href="{{$list->read_more_url}}">Więcej
                 »</a>@endif</div>
     </div>
-
+    <hr>
 @endforeach
-<hr>
 {{$cnt->render->links('vendor.pagination.bootstrap-4')}}
