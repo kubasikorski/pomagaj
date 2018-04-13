@@ -3,6 +3,8 @@
         <div class="title">
             @if($list->read_more_url!='')
                 <a href="{{$list->read_more_url}}">{{$list->title}}</a>
+            @elseif($list->content!='')
+                <a class="news_read_more" data-newsid="{{$list->id}}" href="#">{{$list->title}}</a>
             @else
                 {{$list->title}}
             @endif
