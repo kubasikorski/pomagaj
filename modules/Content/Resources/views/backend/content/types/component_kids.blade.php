@@ -1,0 +1,1 @@
+<blockquote>@gt('Zawartość nie posiada konfiguracji')</blockquote>

@@ -33,6 +33,8 @@ class Kids extends Model
         'address',
         'correspondence_address',
         'comment',
+        'cms_content',
+        'is_visible',
         'legal_guardian_name',
         'legal_guardian_phone',
         'legal_guardian_name2',

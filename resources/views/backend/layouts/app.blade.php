@@ -83,6 +83,6 @@
 
 <script src="{{ mix('backend/js/app.js') }}"></script>
 @yield('js')
-
+@yield('js2')
 </body>
 </html>

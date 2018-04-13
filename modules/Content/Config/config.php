@@ -40,6 +40,10 @@ return [
             'name'   => 'Formularz kontaktowy',
             'render' => false
         ],
+        'component_kids' => [
+            'name'   => 'Podopieczni',
+            'render' => true
+        ],
         'news_list' => [
             'name'   => 'Aktualności',
             'render' => true
@@ -94,7 +98,8 @@ return [
                         'video',
                         'component_contact_form',
                         'news_list',
-                        'subcategories'
+                        'subcategories',
+                        'component_kids'
                     ]
                 ]
             ]
@@ -126,7 +131,8 @@ return [
                         'downloads',
                         'video',
                         'news_list',
-                        'subcategories'
+                        'subcategories',
+                        'component_kids'
                     ]
                 ]
             ]

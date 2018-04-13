@@ -49,6 +49,5 @@ class NewsListController extends DefaultController
         }else{
             return $feed->orderBy('date', 'DESC')->paginate(10);
         }
-
     }
 }
