@@ -37,6 +37,13 @@ if (token) {
 //     key: 'your-pusher-key'
 // });
 
+$(document).ready(function () {
+    $(".news_read_more").click(function (e) {
+        $('.news_content').slideUp('fast');
+        $('#news_content_' + $(this).data('newsid')).slideDown('fast');
+        return false;
+    });
+});
 
 /**
  *  Vue & components

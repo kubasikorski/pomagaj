@@ -9,8 +9,9 @@
         </div>
         <div class="details"><span class="date">{{$list->human_date}}</span>{!! $list->badge !!}
         </div>
-        <div class="lead">{{$list->short_content}} @if($list->read_more_url!='')<a href="{{$list->read_more_url}}">Więcej
-                »</a>@endif</div>
+        <div class="lead">{!! nl2br($list->short_content) !!} @if($list->read_more_url!='')<a href="{{$list->read_more_url}}">Więcej
+                »</a>@else <a class="news_read_more" data-newsid="{{$list->id}}" href="#">Więcej »</a> @endif</div>
+        <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
     </div>
     <hr>
 @endforeach
