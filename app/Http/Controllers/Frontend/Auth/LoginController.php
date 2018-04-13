@@ -6,6 +6,7 @@ use App\Http\Controllers\Frontend\Controller;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Modules\Content\Http\Controllers\Frontend\TreeController;
+use Modules\Content\Http\Controllers\Frontend\SidebarController;
 /**
  * Class LoginController
  * @package App\Http\Controllers\Backend\Auth
