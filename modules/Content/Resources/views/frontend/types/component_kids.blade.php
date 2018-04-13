@@ -1,7 +1,14 @@
-@foreach($cnt->render as $item)
-    <h3>{{$item->name}} {{$item->surname}}</h3>
-    <img src="{{ route('imagecache', ['kid_template_xs', 'kids-photos/'.$item->id.'/'.$item->photo_file]) }}" alt="" class="img-fluid
-        float-left float-sm-right float-md-left float-lg-
-       right float-xl-left p-5">
-    {!! $item->cms_content !!}
-@endforeach
+<div class="row">
+    @foreach($cnt->render as $item)
+        <div class="col-xs-12 col-md-4">
+            <div class="listitem">
+                <div class="picture"><a href="">
+                        <img src="{{ route('imagecache', ['side_thumb', 'kids-photos/'.$item->id.'/'.$item->photo_file]) }}"
+                             alt="" class="img-fluid"></a>
+                </div>
+                <div class="title"><a href="">{{$item->name}} {{$item->surname}}</a></div>
+                <div class="lead"><a href="">Więcej »</a></div>
+            </div>
+        </div>
+    @endforeach
+</div>
