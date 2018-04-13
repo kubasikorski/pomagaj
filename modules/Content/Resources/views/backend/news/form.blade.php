@@ -15,6 +15,16 @@
 @include('backend.components.formgroup',['fieldtitle'=>'Tytuł','fieldname'=>'title','fieldtype'=>'text','required'=>true])
 @include('backend.components.formgroup',['fieldtitle'=>'Data','fieldname'=>'date','fieldtype'=>'text','required'=>false,'datepicker'=>true])
 <h3>Treść</h3>
+
+<div class="form-group{{ $errors->has('short_content') ? ' has-error' : '' }}">
+    <label for="short_content">Skrót treści</label>
+    <textarea rows="5" type="text" name="short_content" id="short_content"
+              class="form-control">{{ old('short_content', $model->short_content) }}</textarea>
+    @if ($errors->has('short_content'))
+        <div class="help-block"><strong>{{ $errors->first('short_content') }}</strong></div>
+    @endif
+</div>
+
 <div class="form-group{{ $errors->has('content') ? ' has-error' : '' }}">
     <textarea type="text" name="content" id="content"
               class="form-control wysiwyg">{{ old('content', $model->content) }}</textarea>
@@ -22,6 +32,7 @@
         <div class="help-block"><strong>{{ $errors->first('content') }}</strong></div>
     @endif
 </div>
+
 <div class="form-group">
     <label>@gt('Zdjęcie')</label>
     <file-manager-file name="file_id" :file='@json($model->file)' :images_only="true"></file-manager-file>

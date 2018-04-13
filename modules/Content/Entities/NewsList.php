@@ -27,6 +27,7 @@ class NewsList extends Model
         'group_id',
         'read_more_url',
         'content',
+        'short_content',
         'params',
         'file_id',
         'is_active',

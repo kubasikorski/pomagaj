@@ -3,7 +3,7 @@
 namespace Modules\Content\Http\Controllers\Types;
 
 use Modules\Content\Entities\Content;
-
+use Modules\Content\Entities\NewsGroups;
 /**
  * Class GalleryController
  * @package Modules\Content\Http\Controllers\Types
@@ -18,6 +18,7 @@ class GalleryController extends DefaultController
         'col_sm'   => '6',
         'col_md'   => '6',
         'col_lg'   => '6',
+        'group_id'   => null
     ];
 
     /**
@@ -29,8 +30,10 @@ class GalleryController extends DefaultController
         $content->form_data = [
             'range' => [
                 '12', '6', '4', '3', '2',
-            ]
+            ],
+            'groups' => NewsGroups::get()
         ];
+
 
         return $content;
     }

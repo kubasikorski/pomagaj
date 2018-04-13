@@ -82,6 +82,7 @@ class ContentController extends Controller
         $request->validate($controller::validate());
 
         $model->title = $request->get('title');
+        $model->created_at = $request->get('created_at');
         $model->subtitle = $request->get('subtitle');
         $model->content = $request->get('content');
         $model->is_active = $request->get('is_active');

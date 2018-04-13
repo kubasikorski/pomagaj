@@ -1,3 +1,17 @@
+<div class="form-group{{ $errors->has('group_id') ? ' has-error' : '' }}">
+    <label for="group_id">Grupa galerii</label>
+    <select name="params[group_id]" id="group_id" class="form-control">
+        <option value="">- wybierz -</option>
+        @foreach($model->form_data['groups'] as $group)
+            <option @if(old('params.group_id', $model->params['group_id']) == $group->id)selected
+                    @endif value="{{$group->id}}">{{$group->title}}</option>
+        @endforeach
+    </select>
+    @if ($errors->has('group_id'))
+        <div class="help-block"><strong>{{ $errors->first('group_id') }}</strong></div>
+    @endif
+</div>
+<hr>
 <file-manager-collection :files='{!! $model->files !!}' :images_only="true" inline-template v-cloak>
     <div>
         <hr v-if="use_files.length > 0">
