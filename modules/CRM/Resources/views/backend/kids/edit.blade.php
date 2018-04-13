@@ -47,7 +47,7 @@
                                 <a href="#" class="openmodal-photos btn btn-xs btn-default"><i
                                             class="fa fa-edit"></i></a>
                             @else
-                                <img src="{{ route('imagecache', ['kid_template_xs', 'kids-photos/'.$model->id.'/'.$model->photo_file]) }}" class="img-responsive"
+                                <img src="/imagecache/kid_template/kids-photos/{{$model->id}}/{{$model->photo_file}}" class="img-responsive"
                                      style="border-radius: 50%;">
                                 <br>
                                 <a href="#" class="openmodal-photos btn btn-xs btn-default"><i
