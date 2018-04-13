@@ -754,6 +754,10 @@ ul.asidemenu2 li.link2 a.active {
   display: none;
 }
 
+#content a {
+  color: #e65a1e !important;
+}
+
 html.lb-disable-scrolling {
   overflow: hidden;
   /* Position fixed required for iOS. Just putting overflow: hidden; on the body is not enough. */
