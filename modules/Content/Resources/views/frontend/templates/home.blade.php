@@ -62,13 +62,16 @@
             </h2>
         </div>
         <div class="container">
-
             <div class="row">
                 @foreach($homecontent['galleriesList'] as $gallery)
                     @if(isset($gallery->files[0]))
                         <div class="col-12 col-sm-6 col-lg-3">
                             <div class="listitem">
-                                {{print_r($gallery->node)}}
+                                <div class="picture"><a href="{{url($gallery->node->url->url)}}"><img class="img-fluid"
+                                                                      src="{{ route('imagecache', ['content_gallery', $gallery->files[0]->file_name]) }}"
+                                                                      alt=""/></a></div>
+                                <div class="title"><a href="{{url($gallery->node->url->url)}}">{{$gallery->node->title}}</a></div>
+                                <div class="details"><span class="date">{{$gallery->human_date}}</span> {!! $gallery->badge($gallery->params['group_id']) !!}</div>
                             </div>
                         </div>
                     @endif
