@@ -37,6 +37,7 @@
     "vue-slider-component": "^2.4.3"
   },
   "dependencies": {
+    "lightbox2": "^2.10.0",
     "popper.js": "^1.14.3"
   }
 }

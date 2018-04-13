@@ -20,7 +20,7 @@ require('bootstrap-sass');
 require('jquery-slimscroll');
 require('eonasdan-bootstrap-datetimepicker');
 require('bootstrap-tagsinput');
-require('datatables.net-bs');
+require('datatables.net-bs')
 require('./components/mms');
 
 

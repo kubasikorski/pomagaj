@@ -14,7 +14,7 @@ window.toastr = require('toastr');
  * libraries & components
  */
 require('datatables.net-bs');
-
+require('lightbox2');
 /**
  * setup
  */
