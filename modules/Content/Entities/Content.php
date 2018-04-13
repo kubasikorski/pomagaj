@@ -53,7 +53,7 @@ class Content extends Model
      */
     public function node()
     {
-        return $this->belongsTo('Modules\Content\Entities\Tree', 'id', 'tree_id');
+        return $this->belongsTo('Modules\Content\Entities\Tree', 'tree_id', 'id');
     }
 
     /**
@@ -114,5 +114,23 @@ class Content extends Model
         $controller = $this->controller;
 
         return $this->attributes['params'] = serialize(array_merge($controller::$params, is_array($value) ? $value : []));
+    }
+    public function getHumanDateAttribute(){
+        setlocale(LC_TIME, 'sudo dpkg-reconfigure locales');
+        \Carbon\Carbon::setLocale('pl');
+        $dt = \Carbon\Carbon::parse($this->created_at);
+        return $dt->formatLocalized('%A %d %B %Y');
+    }
+
+    public function badge($group_id){
+        switch($group_id){
+            case '2':
+                return '<span class="badge nomargin tecza">CER Tęcza</span>';
+                break;
+            case '1':
+                return '<span class="badge nomargin fundacja">FD Pomagaj</span>';
+                break;
+
+        }
     }
 }
