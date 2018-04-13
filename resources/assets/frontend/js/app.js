@@ -27,7 +27,6 @@ if (token) {
     console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
 }
 
-
 /**
  * laravel echo
  */
@@ -44,6 +43,7 @@ $(document).ready(function () {
         return false;
     });
 });
+
 
 /**
  *  Vue & components
