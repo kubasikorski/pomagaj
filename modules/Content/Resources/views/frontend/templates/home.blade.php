@@ -43,7 +43,7 @@
                                                      alt=""/></a>
                                 @else
                                     <a href="#"><img class="img-fluid"
-                                                     src="http://via.placeholder.com/640x360" alt=""/></a>
+                                                     src="{{$item->badgeThumb}}" alt=""/></a>
                                 @endif
                             </div>
                             <div class="title"><a href="#">{{$item->title}}</a></div>

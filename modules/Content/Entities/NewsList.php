@@ -69,6 +69,18 @@ class NewsList extends Model
         }
     }
 
+    public function getBadgeThumbAttribute(){
+        switch($this->group->slug){
+            case 'fundacja-dzieciom-pomagaj':
+                return '/frontend/images/thumb_pomagaj.png';
+                break;
+            case 'cer-tecza':
+                return '/frontend/images/thumb_tecza.png';
+                break;
+
+        }
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
