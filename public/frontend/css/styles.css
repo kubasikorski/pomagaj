@@ -698,6 +698,10 @@ ul.asidemenu2 li.link2 a.active {
   margin-right: 30px;
 }
 
+#content h1 {
+  font-size: 18px;
+}
+
 html.lb-disable-scrolling {
   overflow: hidden;
   /* Position fixed required for iOS. Just putting overflow: hidden; on the body is not enough. */
