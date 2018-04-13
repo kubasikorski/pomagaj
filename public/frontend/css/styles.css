@@ -527,6 +527,10 @@ footer .footer {
   margin-left: 10px;
 }
 
+.listitem span.badge.nomargin {
+  margin-left: 0px !important;
+}
+
 .listitem span.badge.tecza {
   background-color: #f19014;
 }

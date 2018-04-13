@@ -15,7 +15,7 @@
                         @endif
                 </div>
 
-                <div class="title"><a href="{{ url($item->url->url) }}">{{$item->list_title}}</a>{!! $item->badge($item->group_id) !!}</div>
+                <div class="title">{!! $item->badge($item->group_id) !!} <a href="{{ url($item->url->url) }}">{{$item->list_title}}</a></div>
                 <div class="lead"><a href="{{ url($item->url->url) }}">Więcej »</a></div>
             </div>
         </div>

@@ -361,6 +361,9 @@ footer {
 		text-transform:uppercase;
 		margin-left:10px;
 	}
+	span.badge.nomargin{
+		margin-left:0px !important;
+	}
 	span.badge.tecza {
 		background-color:$color-2;
 	}

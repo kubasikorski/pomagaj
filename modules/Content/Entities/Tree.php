@@ -88,10 +88,10 @@ class Tree extends Model
     public function badge($group_id){
         switch($group_id){
             case '2':
-                return '<span class="badge tecza">CER Tęcza</span>';
+                return '<span class="badge nomargin tecza">CER Tęcza</span>';
                 break;
             case '1':
-                return '<span class="badge fundacja">FD Pomagaj</span>';
+                return '<span class="badge nomargin fundacja">FD Pomagaj</span>';
                 break;
 
         }
