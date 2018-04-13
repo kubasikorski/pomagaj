@@ -11,7 +11,6 @@
         </div>
         <div class="row">
             <div class="col-lg-9" id="content">
-                <h1>{{$node->title}}</h1>
                 @include('content::frontend.content', ['list' => $content->center])
             </div>
             <div class="col-lg-3 col-md-12">
