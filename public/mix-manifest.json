@@ -1,8 +1,8 @@
 {
     "/backend/js/app.js": "/backend/js/app.js",
     "/frontend/js/app.js": "/frontend/js/app.js",
-    "/frontend/css/styles.css": "/frontend/css/styles.css",
     "/backend/css/app.css": "/backend/css/app.css",
     "/backend/css/error.css": "/backend/css/error.css",
-    "/backend/css/plugins.css": "/backend/css/plugins.css"
+    "/backend/css/plugins.css": "/backend/css/plugins.css",
+    "/frontend/css/styles.css": "/frontend/css/styles.css"
 }

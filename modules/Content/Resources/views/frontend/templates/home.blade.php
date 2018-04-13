@@ -1,6 +1,8 @@
 @extends('frontend.layouts.app')
 
 @section('content')
+
+
     <div id="sliderspace">
         <div class="container">
             <div class="row">
@@ -68,5 +70,23 @@
             </div>
         </div>
     </div>
+
+@endsection
+
+@section('js')
+    <script>
+
+        $('.slide-fader').slick({
+            dots: false,
+            arrows: false,
+            infinite: true,
+            speed: 500,
+            fade: true,
+            cssEase: 'linear',
+            autoplay: true,
+            autoplaySpeed: 2000,
+        });
+
+    </script>
 
 @endsection
