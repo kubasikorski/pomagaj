@@ -1,5 +1,5 @@
 @if($cnt->files->isNotEmpty())
-    <ol>
+    <ul>
         @foreach($cnt->files as $file)
             <li>
                 <a href="{{ $file->download }}"><i
@@ -7,5 +7,5 @@
                 </a>
             </li>
         @endforeach
-    </ol>
+    </ul>
 @endif
