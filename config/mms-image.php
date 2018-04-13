@@ -47,34 +47,40 @@ return [
     */
     'templates' => [
         'content_html_photo' => [
-            'width'  => 1200,
+            'width' => 1200,
             'height' => null,
             'method' => 'width',
-            'bg'     => '#FFFFFF',
+            'bg' => '#FFFFFF',
         ],
         'content_gallery' => [
-            'width'  => 1200,
+            'width' => 1200,
             'height' => 675,
             'method' => 'crop',
-            'bg'     => '#FFFFFF',
+            'bg' => '#FFFFFF',
         ],
-            'side_thumb' => [
-            'width'  => 640,
+        'side_thumb' => [
+            'width' => 640,
             'height' => 360,
             'method' => 'crop',
-            'bg'     => '#FFFFFF',
+            'bg' => '#FFFFFF',
+        ],
+        'home_slider' => [
+            'width' => 1600,
+            'height' => 900,
+            'method' => 'crop',
+            'bg' => '#FFFFFF',
         ],
         'kid_template' => [
-            'width'  => 400,
+            'width' => 400,
             'height' => 400,
             'method' => 'crop',
-            'bg'     => '#FFFFFF',
+            'bg' => '#FFFFFF',
         ],
         'optimize' => [
-            'width'  => null,
+            'width' => null,
             'height' => null,
             'method' => 'optimize',
-            'bg'     => '#FFFFFF',
+            'bg' => '#FFFFFF',
         ],
     ],
 

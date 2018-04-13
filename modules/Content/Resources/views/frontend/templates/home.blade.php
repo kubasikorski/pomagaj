@@ -5,21 +5,10 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-9">
-                    <div id="slider">
-                        <div class="slide container" style="background-image:url(http://via.placeholder.com/1600x900)">
-                            <div class="over row"><a class="title col-md-auto mr-auto" href="">Lorem ipsum dolor sit
-                                    amet, consectetur adipisicing elit!</a><span class="col-md-auto"><a href=""><i
-                                                class="fa fa-arrow-left"></i></a> &nbsp; <a href=""><i
-                                                class="fa fa-arrow-right"></i></a></span></div>
-                        </div>
-                    </div>
+                    @include('content::frontend.content', ['list' => $content->left])
                 </div>
                 <div class="col-lg-3">
-                    <ul id="worthseeing">
-                        <li class="bg-col-1"><a href="#">Lorem ipsum dolor sit amet.</a></li>
-                        <li class="bg-col-2"><a href="#">Lorem ipsum dolor sit amet.</a></li>
-                        <li class="bg-col-3"><a href="#">Lorem ipsum dolor sit amet.</a></li>
-                    </ul>
+                    @include('content::frontend.content', ['list' => $content->right])
                 </div>
             </div>
         </div>
