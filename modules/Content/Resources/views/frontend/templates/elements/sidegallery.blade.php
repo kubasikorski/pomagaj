@@ -1,7 +1,7 @@
 @if(isset($sidebar['galleriesList']) && count($sidebar['newsList'])>0)
     <div id="gallerylist">
         <div class="heading">
-            <h2>Galerie<a href=""><i class="fa fa-image"></i></a></h2>
+            <h2>Galerie<a href="/pl/galerie"><i class="fa fa-image"></i></a></h2>
         </div>
         <div class="row">
             <div class="col">
