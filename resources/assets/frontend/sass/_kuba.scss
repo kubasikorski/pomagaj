@@ -12,15 +12,23 @@
 .page-item.active .page-link {
   z-index: 1;
   color: #fff;
-  background-color: #ea4e1a;
+  background-color: $color_1;
   border-color: #ffffff;
 }
 
-.news_content{
+.news_content {
   display: none;
 }
+
 #content {
   a {
-    color: #e65a1e !important;
+    color: $color_1 !important;
+  }
+}
+
+ul.downloads {
+  list-style: none;
+  li {
+    margin-bottom: 5px;
   }
 }

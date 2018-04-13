@@ -746,7 +746,7 @@ ul.asidemenu2 li.link2 a.active {
 .page-item.active .page-link {
   z-index: 1;
   color: #fff;
-  background-color: #ea4e1a;
+  background-color: #e94e19;
   border-color: #ffffff;
 }
 
@@ -755,7 +755,15 @@ ul.asidemenu2 li.link2 a.active {
 }
 
 #content a {
-  color: #e65a1e !important;
+  color: #e94e19 !important;
+}
+
+ul.downloads {
+  list-style: none;
+}
+
+ul.downloads li {
+  margin-bottom: 5px;
 }
 
 html.lb-disable-scrolling {
