@@ -28,13 +28,13 @@ class SubcategoriesController extends DefaultController
     {
         foreach ($tree as $item) {
             if (isset($content->params['title'])) {
-                $item->list_title = ($content->params['title'][$item->id] ? $content->params['title'][$item->id] : $item->title);
+                $item->list_title = (isset($content->params['title'][$item->id]) ? $content->params['title'][$item->id] : $item->title);
             } else {
                 $item->list_title = null;
             }
             $item->file = (isset($content->params['file'][$item->id]) ? File::where('id', $content->params['file'][$item->id])->first() : null);
             if (isset($content->params['group_id'])) {
-                $item->group_id = ($content->params['group_id'][$item->id] ? $content->params['group_id'][$item->id] : null);
+                $item->group_id = (isset($content->params['group_id'][$item->id]) ? $content->params['group_id'][$item->id] : null);
             } else {
                 $item->group_id = null;
             }
