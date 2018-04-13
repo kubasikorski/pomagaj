@@ -64,7 +64,7 @@
         <div class="container">
             <div class="row">
                 @foreach($homecontent['galleriesList'] as $gallery)
-                    @if(isset($gallery->files[0]))
+                    @if(isset($gallery->node->url) && isset($gallery->files[0]))
                         <div class="col-12 col-sm-6 col-lg-3">
                             <div class="listitem">
                                 <div class="picture"><a href="{{url($gallery->node->url->url)}}"><img class="img-fluid"
