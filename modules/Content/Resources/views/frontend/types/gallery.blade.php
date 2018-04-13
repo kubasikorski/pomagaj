@@ -4,7 +4,7 @@
             <div class="col-xs-{{ $cnt->params['col_xs'] }} col-sm-{{ $cnt->params['col_sm'] }} col-md-{{ $cnt->params['col_md'] }} col-lg-{{ $cnt->params['col_lg'] }}">
                 <div class="thumbnail">
                     <a href="{{ route('imagecache', ['optimize', $photo->file_name]) }}">
-                        <img src="{{ route('imagecache', ['content_gallery', $photo->file_name]) }}" alt="{{ $photo->file_name }}" class="img-responsive">
+                        <img src="{{ route('imagecache', ['content_gallery', $photo->file_name]) }}" alt="{{ $photo->file_name }}" class="img-fluid">
                     </a>
                 </div>
             </div>
