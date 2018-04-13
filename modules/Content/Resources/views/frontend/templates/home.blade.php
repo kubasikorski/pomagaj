@@ -78,13 +78,15 @@
 
         $('.slide-fader').slick({
             dots: false,
-            arrows: false,
+            arrows: true,
             infinite: true,
             speed: 500,
             fade: true,
             cssEase: 'linear',
-            autoplay: true,
-            autoplaySpeed: 2000,
+            // autoplay: true,
+            // autoplaySpeed: 2000,
+            prevArrow: $('.prev-arrow'),
+            nextArrow: $('.next-arrow')
         });
 
     </script>

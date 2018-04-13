@@ -3,18 +3,20 @@
     {{--lewo--}}
     @if($cnt->space == 'left')
         @if(isset($cnt->files[0]))
-            <div id="slider" class="slide-fader">
-                @foreach($cnt->files as $slide)
-                    <div class="slide container"
-                         style="background-image:url({{ route('imagecache', ['home_slider',$slide->file_name]) }})">
-                        <div class="over row"><a class="title col-md-auto mr-auto"
-                                                 href="{{$slide->pivot->link_url}}">{{ $slide->pivot->title ?:$slide->file_name }}</a>
-                            {{--<span class="col-md-auto"><a href=""><i--}}
-                            {{--class="fa fa-arrow-left"></i></a> &nbsp; <a href=""><i--}}
-                            {{--class="fa fa-arrow-right"></i></a></span>--}}
+            <div id="slider">
+                <div class="slide-fader">
+                    @foreach($cnt->files as $slide)
+                        <div class="slide container"
+                             style="background-image:url({{ route('imagecache', ['home_slider',$slide->file_name]) }})">
+                            <div class="over row"><a class="title col-md-auto mr-auto"
+                                                     href="{{$slide->pivot->link_url}}">{{ $slide->pivot->title ?:$slide->file_name }}</a>
+                            </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
+                <span class="navigation col-md-auto"><i
+                                class="fa fa-arrow-left prev-arrow"></i> &nbsp; <i
+                                class="fa fa-arrow-right next-arrow"></i></span>
             </div>
         @endif
         {{--prawo--}}

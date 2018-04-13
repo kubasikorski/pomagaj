@@ -334,6 +334,32 @@ footer .footer {
   margin-bottom: 30px;
 }
 
+#sliderspace #slider {
+  position: relative;
+}
+
+#sliderspace #slider .navigation {
+  position: absolute;
+  bottom: 27px;
+  right: 10px;
+  text-align: right;
+}
+
+#sliderspace #slider .navigation i {
+  cursor: pointer;
+  color: #fff;
+  font-weight: 900;
+}
+
+#sliderspace #slider .navigation i:hover {
+  text-decoration: none;
+  opacity: .8;
+}
+
+#sliderspace #slider .navigation span i {
+  font-weight: normal;
+}
+
 #sliderspace #slider .slide {
   background: rgba(0, 0, 0, 0.05);
   position: relative;
