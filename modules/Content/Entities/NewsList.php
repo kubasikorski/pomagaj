@@ -57,6 +57,18 @@ class NewsList extends Model
         return $dt->formatLocalized('%A %d %B %Y');
     }
 
+    public function getBadgeAttribute(){
+        switch($this->group->slug){
+            case 'cer-tecza':
+                return '<span class="badge tecza">CER Tęcza</span>';
+                break;
+            case 'fundacja-dzieciom-pomagaj':
+                return '<span class="badge fundacja">FD Pomagaj</span>';
+                break;
+
+        }
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */

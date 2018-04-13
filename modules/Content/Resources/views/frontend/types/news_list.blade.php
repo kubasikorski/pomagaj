@@ -1,8 +1,16 @@
 @foreach($cnt->render as $list)
     <div class="listitem">
-        <div class="title"><a href="#">{{$list->title}}</a></div>
-        <div class="details"><span class="date">{{$list->human_date}}</span><span class="badge tecza">CER Tęcza</span></div>
-        <div class="lead">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nobis dolorum, illum expedita nulla atque et ex saepe porro tenetur, tempore beatae blanditiis neque optio, voluptas consequuntur quo ea rem explicabo. <a href="#">Więcej »</a></div>
+        <div class="title">
+            @if($list->read_more_url!='')
+                <a href="{{$list->read_more_url}}">{{$list->title}}</a>
+            @else
+                {{$list->title}}
+            @endif
+        </div>
+        <div class="details"><span class="date">{{$list->human_date}}</span>{!! $list->badge !!}
+        </div>
+        <div class="lead">{{$list->short_content}} @if($list->read_more_url!='')<a href="{{$list->read_more_url}}">Więcej
+                »</a>@endif</div>
     </div>
 
 @endforeach
