@@ -36,17 +36,24 @@ class NewsListController extends DefaultController
      * @param Content $content
      * @return mixed
      */
-    public static function frontendRender(Content $content,$request)
+    public static function frontendRender(Content $content, $request)
     {
-        $feed = NewsList::where(function ($query) use ($content) {
+
+        $g = $request->input('g');
+        $feed = NewsList::where(function ($query) use ($content, $g) {
             if ($content->params['group'] > 0) {
                 $query->where('group_id', $content->params['group']);
             }
+            if ($g != '') {
+                $query->whereHas('group', function ($query) use ($g) {
+                    $query->where('slug', $g);
+                });
+            }
         });
+
         if ($content->params['showlimit'] > 0) {
-            $feed->take($content->params['showlimit']);
-            return $feed->orderBy('date', 'DESC')->get();
-        }else{
+            return $feed->take($content->params['showlimit'])->orderBy('date', 'DESC')->get();
+        } else {
             return $feed->orderBy('date', 'DESC')->paginate(10);
         }
     }

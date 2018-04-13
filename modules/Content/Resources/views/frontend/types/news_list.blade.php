@@ -19,4 +19,4 @@
     </div>
     <hr>
 @endforeach
-{{$cnt->render->links('vendor.pagination.bootstrap-4')}}
+{{$cnt->render->appends(['g' => Request::input('g')])->links('vendor.pagination.bootstrap-4')}}

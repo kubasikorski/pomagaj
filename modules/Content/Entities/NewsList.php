@@ -60,10 +60,10 @@ class NewsList extends Model
     public function getBadgeAttribute(){
         switch($this->group->slug){
             case 'cer-tecza':
-                return '<span class="badge tecza">CER Tęcza</span>';
+                return '<a href="/'.\Route::current()->any.'?g='.$this->group->slug.'"><span class="badge tecza">CER Tęcza</span></a>';
                 break;
             case 'fundacja-dzieciom-pomagaj':
-                return '<span class="badge fundacja">FD Pomagaj</span>';
+                return '<a href="/'.\Route::current()->any.'?g='.$this->group->slug.'"><span class="badge fundacja">FD Pomagaj</span></a>';
                 break;
 
         }
