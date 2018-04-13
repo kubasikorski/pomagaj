@@ -1,6 +1,6 @@
 <?php $tree = (isset($node->parent->parent) ? $node->parent : $node); ?>
-<ul class="bg-col-2 asidemenu">
-    @if(isset($tree->parent->children))
+@if(isset($tree->parent->children))
+    <ul class="bg-col-2 asidemenu">
         <li class="title">{{$tree->parent->title}}</li>
         @foreach($tree->parent->children as $child)
             <li class="link">
@@ -17,7 +17,5 @@
                 @endif
             </li>
         @endforeach
-    @else
-        <li class="title">{{$tree->title}}</li>
-    @endif
-</ul>
+    </ul>
+@endif
