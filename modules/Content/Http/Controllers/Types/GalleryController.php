@@ -14,10 +14,10 @@ class GalleryController extends DefaultController
      * @var array
      */
     public static $params = [
-        'col_xs'   => '6',
-        'col_sm'   => '6',
-        'col_md'   => '6',
-        'col_lg'   => '6',
+        'col_xs'   => '4',
+        'col_sm'   => '4',
+        'col_md'   => '4',
+        'col_lg'   => '4',
         'group_id'   => null
     ];
 
