@@ -50,10 +50,12 @@ class ForgotPasswordController extends Controller
         $TreeController = new TreeController();
         $node = $TreeController::getNode(22);
         $breadcrumbs = $TreeController::getBreadcrumbs($node);
+        $SidebarController = new SidebarController();
         return self::display('frontend.auth.passwords.email',[
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => $TreeController::getContent($node, null),
+            'sidebar' => $SidebarController->getSidebar()
         ]);
     }
 }
