@@ -11,6 +11,16 @@
                        class="mmsfield form-control"/>
             </div>
             <div class="form-group">
+                <label for="group_id">Grupa</label>
+                <select name="group_id[{{$item->id}}]" class="form-control">
+                    <option value="">- wybierz -</option>
+                    @foreach($model->form_data['groups'] as $group)
+                        <option @if($item->group_id == $group->id)selected
+                                @endif value="{{$group->id}}">{{$group->title}}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="form-group">
                 <label>@gt('Okładka')</label>
                 <file-manager-file name="list_file_id[{{$item->id}}]" :file='@json($item->file)'
                                    :images_only="true"></file-manager-file>

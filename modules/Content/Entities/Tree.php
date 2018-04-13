@@ -85,6 +85,18 @@ class Tree extends Model
         return $query->where('is_active', 1);
     }
 
+    public function badge($group_id){
+        switch($group_id){
+            case '2':
+                return '<span class="badge tecza">CER Tęcza</span>';
+                break;
+            case '1':
+                return '<span class="badge fundacja">FD Pomagaj</span>';
+                break;
+
+        }
+    }
+
     /**
      * @param $query
      * @return mixed

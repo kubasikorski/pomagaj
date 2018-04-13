@@ -340,19 +340,6 @@ footer {
 		span.date {
 			color:rgba(0,0,0,.5);
 		}
-		span.badge {
-			padding:3px 6px;
-			font-weight:900;
-			color:#fff;
-			text-transform:uppercase;
-			margin-left:10px;
-		}
-		span.badge.tecza {
-			background-color:$color-2;
-		}
-		span.badge.fundacja {
-			background-color:$color-1;
-		}
 	}
 	.lead {
 		margin-top:10px;
@@ -366,6 +353,19 @@ footer {
 				color:darken(#e65a1e,20%);
 			}
 		}
+	}
+	span.badge {
+		padding:3px 6px;
+		font-weight:900;
+		color:#fff;
+		text-transform:uppercase;
+		margin-left:10px;
+	}
+	span.badge.tecza {
+		background-color:$color-2;
+	}
+	span.badge.fundacja {
+		background-color:$color-1;
 	}
 }
 

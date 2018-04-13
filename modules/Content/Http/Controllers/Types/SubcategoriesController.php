@@ -5,6 +5,7 @@ namespace Modules\Content\Http\Controllers\Types;
 use Modules\Content\Entities\Content;
 use Modules\Content\Entities\Tree;
 use Modules\FileManager\Entities\File;
+use Modules\Content\Entities\NewsGroups;
 
 /**
  * Class DownloadsController
@@ -17,7 +18,8 @@ class SubcategoriesController extends DefaultController
         $tree = Tree::where('parent_id', $content->tree_id)->defaultOrder()->get();
         $categories = self::processTree($tree, $content);
         $content->form_data = [
-            'categories' => $categories
+            'categories' => $categories,
+            'groups' => NewsGroups::get()
         ];
         return $content;
     }
@@ -25,8 +27,17 @@ class SubcategoriesController extends DefaultController
     private static function processTree($tree, Content $content)
     {
         foreach ($tree as $item) {
-            $item->list_title = ($content->params['title'][$item->id] ? $content->params['title'][$item->id] : $item->title);
+            if (isset($content->params['title'])) {
+                $item->list_title = ($content->params['title'][$item->id] ? $content->params['title'][$item->id] : $item->title);
+            } else {
+                $item->list_title = null;
+            }
             $item->file = (isset($content->params['file'][$item->id]) ? File::where('id', $content->params['file'][$item->id])->first() : null);
+            if (isset($content->params['group_id'])) {
+                $item->group_id = ($content->params['group_id'][$item->id] ? $content->params['group_id'][$item->id] : null);
+            } else {
+                $item->group_id = null;
+            }
         }
         return $tree;
     }
@@ -36,6 +47,7 @@ class SubcategoriesController extends DefaultController
         $list = [];
         $list['title'] = request()->get('list_title');
         $list['file'] = request()->get('list_file_id');
+        $list['group_id'] = request()->get('group_id');
         $content->params = $list;
         return $content;
     }
