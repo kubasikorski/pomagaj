@@ -1,5 +1,5 @@
 @foreach($cnt->render as $item)
-<div class="content-item"><h3>{{$item->name}} {{$item->surname}}</h3>
+<div class="content-item"><h3>{{$item->surname}} {{$item->name}}</h3>
     <div class="row">
         <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"><p><img
                         src="{{ route('imagecache', ['kid_template_xs', 'kids-photos/'.$item->id.'/'.$item->photo_file]) }}"
