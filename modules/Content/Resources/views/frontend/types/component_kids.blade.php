@@ -8,4 +8,5 @@
     </div>
 </div>
 @endforeach
+<hr>
 {{$cnt->render->links('vendor.pagination.bootstrap-4')}}
