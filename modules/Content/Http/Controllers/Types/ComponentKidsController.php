@@ -14,6 +14,6 @@ class ComponentKidsController extends DefaultController
 {
     public static function frontendRender(Content $content, $request)
     {
-        return Kids::Visible()->get();
+        return Kids::Visible()->take(2)->get();
     }
 }
