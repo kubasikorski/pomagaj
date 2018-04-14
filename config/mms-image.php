@@ -77,9 +77,9 @@ return [
             'bg' => '#FFFFFF',
         ],
         'kid_template_xs' => [
-            'width' => 200,
-            'height' => 200,
-            'method' => 'crop',
+            'width' => 110,
+            'height' => 160,
+            'method' => 'width',
             'bg' => '#FFFFFF',
         ],
         'optimize' => [
