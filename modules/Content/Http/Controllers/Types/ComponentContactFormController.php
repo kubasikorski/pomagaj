@@ -23,7 +23,7 @@ class ComponentContactFormController  extends DefaultController
             'message'    => 'required',
         ]);
 
-        \Mail::to(config('mail.from.address'), config('mail.from.name'))->queue(new ComponentContactFormMail($request->all()));
+        \Mail::to(config('mail.to.address'), config('mail.to.name'))->queue(new ComponentContactFormMail($request->all()));
 
         return redirect()->back()->with('sent', true);
     }
