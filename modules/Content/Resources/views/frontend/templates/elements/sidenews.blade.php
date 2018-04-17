@@ -9,18 +9,18 @@
                     <div class="listitem">
                         <div class="picture">
                             @if(isset($item->file))
-                                <a href="#"><img class="img-fluid"
+                                <a {!! $item->readmore !!}><img class="img-fluid"
                                                  src="{{ route('imagecache', ['side_thumb', $item->file->file_name]) }}"
                                                  alt=""/></a>
                             @else
-                                <a href="#"><img class="img-fluid"
+                                <a {!! $item->readmore !!}><img class="img-fluid"
                                                  src="{{$item->badgeThumb}}" alt=""/></a>
                             @endif
                         </div>
-                        <div class="title"><a href="#">{{$item->title}}</a></div>
+                        <div class="title"><a {!! $item->readmore !!}>{{$item->title}}</a></div>
                         <div class="details"><span class="date">{{$item->humanDate}}</span>{!! $item->badge !!}
                         </div>
-                        <div class="lead">{{$item->short_content}} <a href="#">Więcej &raquo;</a></div>
+                        <div class="lead">{{$item->short_content}} <a {!! $item->readmore !!}>Więcej &raquo;</a></div>
                     </div>
                 @endforeach
             </div>

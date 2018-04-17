@@ -29,18 +29,20 @@
 
                             <div class="picture">
                                 @if(isset($item->file))
-                                    <a href="#"><img class="img-fluid"
-                                                     src="{{ route('imagecache', ['side_thumb', $item->file->file_name]) }}"
-                                                     alt=""/></a>
+                                    <a {!! $item->readmore !!}><img class="img-fluid"
+                                                                src="{{ route('imagecache', ['side_thumb', $item->file->file_name]) }}"
+                                                                alt=""/></a>
                                 @else
-                                    <a href="#"><img class="img-fluid"
-                                                     src="{{$item->badgeThumb}}" alt=""/></a>
+                                    <a {!! $item->readmore !!}><img class="img-fluid"
+                                                                src="{{$item->badgeThumb}}" alt=""/></a>
                                 @endif
                             </div>
-                            <div class="title"><a href="#">{{$item->title}}</a></div>
+                            <div class="title">
+                                <a {!! $item->readmore !!}>{{$item->title}}</a>
+                            </div>
                             <div class="details"><span class="date">{{$item->humanDate}}</span>{!! $item->badge !!}
                             </div>
-                            <div class="lead">{{$item->short_content}} <a href="#">Więcej &raquo;</a></div>
+                            <div class="lead">{{$item->short_content}}</div>
                         </div>
                     </div>
                 @endforeach
@@ -59,10 +61,13 @@
                         <div class="col-12 col-sm-6 col-lg-3">
                             <div class="listitem">
                                 <div class="picture"><a href="{{url($gallery->node->url->url)}}"><img class="img-fluid"
-                                                                      src="{{ route('imagecache', ['content_gallery', $gallery->files[0]->file_name]) }}"
-                                                                      alt=""/></a></div>
-                                <div class="title"><a href="{{url($gallery->node->url->url)}}">{{$gallery->node->title}}</a></div>
-                                <div class="details"><span class="date">{{$gallery->human_date}}</span> {!! $gallery->badge($gallery->params['group_id']) !!}</div>
+                                                                                                      src="{{ route('imagecache', ['content_gallery', $gallery->files[0]->file_name]) }}"
+                                                                                                      alt=""/></a></div>
+                                <div class="title"><a
+                                            href="{{url($gallery->node->url->url)}}">{{$gallery->node->title}}</a></div>
+                                <div class="details"><span
+                                            class="date">{{$gallery->human_date}}</span> {!! $gallery->badge($gallery->params['group_id']) !!}
+                                </div>
                             </div>
                         </div>
                     @endif

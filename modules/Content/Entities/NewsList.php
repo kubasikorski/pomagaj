@@ -50,27 +50,41 @@ class NewsList extends Model
         return $query->where('is_active', 1);
     }
 
-    public function getHumanDateAttribute(){
+    public function getHumanDateAttribute()
+    {
         setlocale(LC_TIME, 'sudo dpkg-reconfigure locales');
         \Carbon\Carbon::setLocale('pl');
         $dt = \Carbon\Carbon::parse($this->date);
         return $dt->formatLocalized('%A %d %B %Y');
     }
 
-    public function getBadgeAttribute(){
-        switch($this->group->slug){
+    public function getBadgeAttribute()
+    {
+        switch ($this->group->slug) {
             case 'cer-tecza':
-                return '<a href="/'.\Route::current()->any.'?g='.$this->group->slug.'"><span class="badge tecza">CER Tęcza</span></a>';
+                return '<a href="/' . \Route::current()->any . '?g=' . $this->group->slug . '"><span class="badge tecza">CER Tęcza</span></a>';
                 break;
             case 'fundacja-dzieciom-pomagaj':
-                return '<a href="/'.\Route::current()->any.'?g='.$this->group->slug.'"><span class="badge fundacja">FD Pomagaj</span></a>';
+                return '<a href="/' . \Route::current()->any . '?g=' . $this->group->slug . '"><span class="badge fundacja">FD Pomagaj</span></a>';
                 break;
 
         }
     }
 
-    public function getBadgeThumbAttribute(){
-        switch($this->group->slug){
+    public function getReadMoreAttribute()
+    {
+        if ($this->read_more_url != '') {
+            return 'href="' . $this->read_more_url . '"';
+        } elseif ($this->content != '') {
+            return 'href="/pl/aktualnosci#news-' . $this->id . '" class="news_read_more" data-newsid="' . $this->id . '" href="#"';
+        } else {
+            return 'href="#"';
+        }
+    }
+
+    public function getBadgeThumbAttribute()
+    {
+        switch ($this->group->slug) {
             case 'fundacja-dzieciom-pomagaj':
                 return '/frontend/images/thumb_pomagaj.png';
                 break;
