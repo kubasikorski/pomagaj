@@ -11,15 +11,12 @@
                     <li class="bread"><a
                                 href="{{ route('frontend.parent-area.index', $lang) }}">{{$kid->name}} {{$kid->surname}}</a>
                     </li>
+                    <li class="crumb"><h1>Informacje o dziecku</h1></li>
                 </ul>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-9" id="content">
-                {{--<h3>Lista transakcji</h3>--}}
-                {{--@include('crm::frontend.parent-area.transactions-filter')--}}
-                {{--<hr>--}}
-                {{--@include('crm::frontend.parent-area.transactions')--}}
                 @include('crm::frontend.parent-area.aboutkid')
             </div>
             <div class="col-lg-3 col-md-12">
@@ -28,15 +25,4 @@
             </div>
         </div>
     </div>
-@endsection
-
-@section('js')
-    <script type="text/javascript">
-        $(function () {
-            $('.datepicker').datetimepicker({
-                locale: 'pl',
-                format: 'YYYY-MM-DD'
-            });
-        });
-    </script>
 @endsection

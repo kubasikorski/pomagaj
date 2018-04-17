@@ -20,17 +20,34 @@ class KidController extends Controller
     public function index()
     {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+        return self::display('crm::frontend.parent-area.index',
+            [
+                'kid' => $kid,
+            ]);
+    }
+
+    public function transactions()
+    {
+        $kid = Kids::where('id', \Auth::user()->kid_id)->first();
         $filter = session('parent-area.transactions.filter', []);
-        $list = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji', 'DESC')->where(function ($query)use ($filter) {
+        $list = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji', 'DESC')->where(function ($query) use ($filter) {
             $this->filterQuery($query, $filter);
         });
-
-        return self::display('crm::frontend.parent-area.index',
+        return self::display('crm::frontend.parent-area.transactions',
             [
                 'kid' => $kid,
                 'balance' => $this->getBalance(Transactions::where('kid_id', $kid->id)->get()),
                 'transactions' => $list->paginate('10'),
                 'filter' => $filter
+            ]);
+    }
+
+    public function opinions()
+    {
+        $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+        return self::display('crm::frontend.parent-area.opinions',
+            [
+                'kid' => $kid,
             ]);
     }
 
@@ -82,7 +99,7 @@ class KidController extends Controller
             }
         }
         session()->put('parent-area.transactions.filter', $filter);
-        return redirect(route('frontend.parent-area.index', [$lang]));
+        return redirect(route('frontend.parent-area.transactions', [$lang]));
     }
 
     /**
@@ -92,6 +109,6 @@ class KidController extends Controller
     public function filterReset($lang)
     {
         session()->forget('parent-area.transactions.filter');
-        return redirect(route('frontend.parent-area.index', [$lang]));
+        return redirect(route('frontend.parent-area.transactions', [$lang]));
     }
 }
