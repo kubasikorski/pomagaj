@@ -8,13 +8,14 @@
 @endsection
 
 @section('content')
+    @include('content::backend.news.filter')
     <div class="panel panel-mms">
         <div class="panel-heading">
             <h3 class="panel-title">@gt('Lista')</h3>
         </div>
         <div class="panel-body">
 
-            @if($list->isNotEmpty())
+            @if($list)
                 <div class="table-responsive">
                     <table class="table table-striped datatable">
                         <thead>
@@ -73,6 +74,7 @@
             $('.datatable').DataTable({
                 responsive: true,
                 paginate: false,
+                searching: false,
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [],
                 stateSave: true,

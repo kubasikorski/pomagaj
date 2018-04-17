@@ -19,8 +19,33 @@ class NewsController extends Controller
     public function index()
     {
         $this->grant('content-content-index');
-        $list = NewsList::orderBy('date', 'DESC')->paginate(10);
-        return view('content::backend.news.index', ['list' => $list]);
+        $filter = session('content.news.filter', []);
+        if (count($filter) > 0) {
+            $list = $this->getList($filter);
+        } else {
+            $list = $this->getList(null);
+        }
+        return view('content::backend.news.index', [
+            'list' => $list,
+            'groups' => NewsGroups::get(),
+            'filter' => $filter,
+        ]);
+    }
+
+    private function getList($filter = [])
+    {
+        $list = NewsList::orderBy('date', 'DESC')->where(function ($query) use ($filter) {
+            if (isset($filter['group_id'])) {
+                $query->where('group_id', $filter['group_id']);
+            }
+            if (isset($filter['search_text'])) {
+                $query->where(function ($query) use ($filter) {
+                    $query->where('title', 'LIKE', '%' . $filter['search_text'] . '%');
+                    $query->orWhere('content', 'LIKE', '%' . $filter['search_text'] . '%');
+                });
+            }
+        })->paginate(10);
+        return $list;
     }
 
     /**
@@ -137,6 +162,24 @@ class NewsController extends Controller
             alert('Publikacja wpisu nie powiodła się!', 'danger');
         }
         return redirect(route('backend.content.news.edit', [$model->id]));
+    }
+
+    public function filterSet(Request $request)
+    {
+        $filter = [];
+        foreach ($request->get('filter', []) as $k => $v) {
+            if ($v) {
+                $filter[$k] = $v;
+            }
+        }
+        session()->put('content.news.filter', $filter);
+        return redirect(route('backend.content.news.index'));
+    }
+
+    public function filterReset()
+    {
+        session()->forget('content.news.filter');
+        return redirect(route('backend.content.news.index'));
     }
 
 }

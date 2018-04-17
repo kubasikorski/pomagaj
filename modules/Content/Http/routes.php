@@ -11,7 +11,9 @@ Route::group([
     Route::post('tree/position', 'TreeController@position')->name('tree.position');
 
     Route::get('news/publish-fb/{id}', 'NewsController@publishFB')->name('news.publish-fb');
+    Route::get('news/filter', 'NewsController@filterReset')->name('news.filter');
     Route::resource('news', 'NewsController');
+    Route::post('news/filter', 'NewsController@filterSet')->name('news.filter');
 
 
     Route::group([
