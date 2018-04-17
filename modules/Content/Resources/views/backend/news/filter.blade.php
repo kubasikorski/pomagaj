@@ -29,9 +29,26 @@
                                class="form-control">
                     </div>
                 </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_date_from">@gt('Data od')</label>
+                        <input type="text" name="filter[date_from]" value="{{ $filter['date_from'] or '' }}"
+                               id="filter_date_from"
+                               class="form-control datepicker">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="filter_date_to">@gt('Data do')</label>
+                        <input type="text" name="filter[date_to]" value="{{ $filter['date_to'] or '' }}"
+                               id="filter_date_to"
+                               class="form-control datepicker">
+                    </div>
+                </div>
             </div>
             <div class="panel-footer">
-                <a href="{{ route('backend.content.news.filter') }}" class="btn btn-default pull-left">@gt('Resetuj')</a>
+                <a href="{{ route('backend.content.news.filter') }}"
+                   class="btn btn-default pull-left">@gt('Resetuj')</a>
                 <button type="submit" class="btn btn-primary">@gt('Filtruj')</button>
             </div>
         </div>

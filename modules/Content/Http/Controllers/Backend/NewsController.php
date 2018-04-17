@@ -45,6 +45,12 @@ class NewsController extends Controller
                     $query->orWhere('content', 'LIKE', '%' . $filter['search_text'] . '%');
                 });
             }
+            if (isset($filter['date_from']) && $filter['date_from'] != '') {
+                $query->whereDate('date', '>=', $filter['date_from']);
+            }
+            if (isset($filter['date_to']) && $filter['date_to'] != '') {
+                $query->whereDate('date', '<=', $filter['date_to']);
+            }
         })->paginate(10);
         return $list;
     }
