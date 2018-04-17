@@ -72,7 +72,7 @@ class LoginController extends Controller
             return redirect(route('frontend.password.request', ['pl']))->with('status', 'Twoje hasło utraciło ważność, użyj opcji resetowania hasła');
         }
         //return redirect()->intended($this->redirectPath());
-        return redirect(route('frontend.parent-area.index'));
+        return redirect(route('frontend.parent-area.index',['pl']));
     }
 
     /**
