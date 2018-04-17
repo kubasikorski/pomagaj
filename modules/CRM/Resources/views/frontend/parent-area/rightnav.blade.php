@@ -3,5 +3,5 @@
     <li class="link"><a class="@if($active == 'index')active @endif" href="">Informacje o dziecku</a></li>
     <li class="link"><a class="@if($active == 'transactions')active @endif" href="">Saldo i transakcje</a></li>
     <li class="link"><a class="@if($active == 'opinions')active @endif" href="">Orzeczenia</a></li>
-    <li class="link"><a class="@if($active == 'logout')active @endif" href="">Wyloguj się</a></li>
+    <li class="link"><a class="@if($active == 'logout')active @endif" href="{{route('frontend.logout',['pl'])}}">Wyloguj się</a></li>
 </ul>
