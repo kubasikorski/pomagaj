@@ -14,6 +14,6 @@ class ComponentKidsController extends DefaultController
 {
     public static function frontendRender(Content $content, $request)
     {
-        return Kids::Visible()->inRandomOrder()->paginate(10);
+        return Kids::Visible()->orderBy(\DB::raw('RAND(' . \Carbon\Carbon::now()->toDateString() . ')'))->paginate(10);
     }
 }
