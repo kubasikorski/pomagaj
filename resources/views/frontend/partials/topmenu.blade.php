@@ -1,6 +1,6 @@
 <div class="collapse navbar-collapse" id="mainnav">
     <ul class="navbar-nav mr-auto">
-        @foreach($content_nav as $node)
+        @foreach($content_nav as $key=> $node)
             @if ($node->children->isNotEmpty())
                 <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" id="navbarDropdown" href="#"
                                                  role="button" data-toggle="dropdown">{{ $node->title }}</a>
@@ -11,7 +11,7 @@
                     </div>
                 </li>
             @else
-                <li class="nav-item">
+                <li class="nav-item @if($key==6) last @endif">
                     <a class="nav-link" href="{{ url($node->url->url) }}">{{ $node->title }}</a>
                 </li>
             @endif

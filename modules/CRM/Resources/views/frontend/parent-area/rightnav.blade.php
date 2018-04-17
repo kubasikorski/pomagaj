@@ -1,0 +1,7 @@
+<ul class="bg-col-2 asidemenu">
+    <li class="title">{{$kid->name}} {{$kid->surname}}</li>
+    <li class="link"><a class="@if($active == 'index')active @endif" href="">Informacje o dziecku</a></li>
+    <li class="link"><a class="@if($active == 'transactions')active @endif" href="">Saldo i transakcje</a></li>
+    <li class="link"><a class="@if($active == 'opinions')active @endif" href="">Orzeczenia</a></li>
+    <li class="link"><a class="@if($active == 'logout')active @endif" href="">Wyloguj się</a></li>
+</ul>
