@@ -512,7 +512,7 @@ footer .footer {
 }
 
 .listitem .title a {
-  color: #e65a1e;
+  color: #000;
 }
 
 .listitem .title a:hover {
@@ -536,7 +536,7 @@ footer .footer {
 }
 
 .listitem .lead a {
-  color: #e65a1e;
+  color: #000;
   white-space: nowrap;
 }
 
@@ -732,6 +732,15 @@ ul.asidemenu2 li.link2 a.active {
   font-size: 18px;
 }
 
+#content a {
+  color: #000;
+}
+
+#content a:hover {
+  text-decoration: none;
+  color: #8e3610;
+}
+
 .page-link {
   position: relative;
   display: block;
@@ -752,10 +761,6 @@ ul.asidemenu2 li.link2 a.active {
 
 .news_content {
   display: none;
-}
-
-#content a {
-  color: #e94e19 !important;
 }
 
 ul.downloads {
