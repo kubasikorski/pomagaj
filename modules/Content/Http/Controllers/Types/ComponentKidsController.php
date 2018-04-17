@@ -14,6 +14,6 @@ class ComponentKidsController extends DefaultController
 {
     public static function frontendRender(Content $content, $request)
     {
-        return Kids::Visible()->orderBy('surname','ASC')->paginate(2);
+        return Kids::Visible()->inRandomOrder()->paginate(10);
     }
 }
