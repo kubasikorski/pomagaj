@@ -41,6 +41,7 @@ class NewsController extends Controller
             if (isset($filter['search_text'])) {
                 $query->where(function ($query) use ($filter) {
                     $query->where('title', 'LIKE', '%' . $filter['search_text'] . '%');
+                    $query->orWhere('short_content', 'LIKE', '%' . $filter['search_text'] . '%');
                     $query->orWhere('content', 'LIKE', '%' . $filter['search_text'] . '%');
                 });
             }
