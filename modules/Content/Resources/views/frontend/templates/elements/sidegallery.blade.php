@@ -1,4 +1,4 @@
-@if(isset($sidebar['galleriesList']) && count($sidebar['newsList'])>0)
+@if(isset($sidebar['galleriesList']) && count($sidebar['newsList'])>0 && isset($gallery->files[0]))
     <div id="gallerylist">
         <div class="heading">
             <h2>Galerie<a href="/pl/galerie"><i class="fa fa-image"></i></a></h2>
