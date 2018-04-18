@@ -16,6 +16,7 @@ window.toastr = require('toastr');
 require('datatables.net-bs');
 require('lightbox2');
 require('slick-carousel');
+require('eonasdan-bootstrap-datetimepicker');
 /**
  * setup
  */

@@ -14,7 +14,9 @@ Route::group([
     Route::get('news/filter', 'NewsController@filterReset')->name('news.filter');
     Route::resource('news', 'NewsController');
     Route::post('news/filter', 'NewsController@filterSet')->name('news.filter');
-
+    Route::get('gallery-create/{idgallery}/{idcat}', 'GalleryCreatorController@create')->name('gallery.create');
+    Route::get('gallery-addsubcategories/{idcat}', 'GalleryCreatorController@addsubcategories')->name('gallery.addsubcategories');
+    Route::get('gallery-addgallery/{idcat}', 'GalleryCreatorController@addgallery')->name('gallery.addgallery');
 
     Route::group([
         'prefix' => 'content',
@@ -28,7 +30,12 @@ Route::group([
         Route::get('status/{content_id}/{is_active}', 'ContentController@status')->name('status');
         Route::get('{tree_id}/{content_id}/duplicate', 'ContentController@duplicate')->name('duplicate');
         Route::delete('{tree_id}/{content_id}', 'ContentController@destroy')->name('destroy');
+        //
+
     });
+
+
+
 });
 
 Route::group([
