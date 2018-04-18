@@ -56,7 +56,7 @@
         <div class="fm-breadcrumbs">
             <a v-on:click="loadData(null)">@gt('fm_root_dir')</a>
             <a v-for="item in breadcrumbs" v-on:click="loadData(item.id)">@{{ item.name }}</a>
-            <a v-if="dir" v-on:click="loadData(dir.id)">@{{ dir.name }}</a>
+            <a v-if="dir" v-on:click="loadData(dir.id)">@{{ dir.name }} <small style="color:#aaa;">(@{{ dir.id }})</small></a>
         </div>
 
         <div class="fm-files">
