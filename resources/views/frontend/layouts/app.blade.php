@@ -32,7 +32,7 @@
                             src="{{ asset('frontend/images/logo_certecza.png') }}"
                             alt="Centrum Edukacyjno-Rehabilitacyjne Tęcza - logo"></a></div>
             <div class="col-lg-7 col-md-12 d-xs-none">
-                <div class="header_ad d-none d-sm-block"></div>
+                <a href="/pl/fundacja-dzieciom-pomagaj/przekaz-1"><img src="/frontend/images/topbanner/1proc.png"></a>
             </div>
         </div>
     </div>
