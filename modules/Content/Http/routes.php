@@ -16,7 +16,7 @@ Route::group([
     Route::post('news/filter', 'NewsController@filterSet')->name('news.filter');
     Route::get('gallery-create/{idgallery}/{idcat}', 'GalleryCreatorController@create')->name('gallery.create');
     Route::get('gallery-addsubcategories/{idcat}', 'GalleryCreatorController@addsubcategories')->name('gallery.addsubcategories');
-    Route::get('gallery-addgallery/{idgallery}/{idcat}', 'GalleryCreatorController@addgallery')->name('gallery.addgallery');
+    Route::get('gallery-addgallery/{idcat}', 'GalleryCreatorController@addgallery')->name('gallery.addgallery');
 
     Route::group([
         'prefix' => 'content',
