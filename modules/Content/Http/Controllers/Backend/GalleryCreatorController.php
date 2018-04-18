@@ -39,27 +39,33 @@ class GalleryCreatorController extends Controller
         foreach ($dirs as $dir) {
             $check = Content::where('tree_id', $dir->id)->where('type', 'gallery')->first();
             if (!$check) {
-                $Content = new Content();
-                $Content->tree_id = $dir->id;
-                $Content->space = 'center';
-                $Content->type = 'gallery';
-                $Content->is_active = 1;
-                $Content->position = 1;
-                $Content->params = 'a:5:{s:6:"col_xs";s:1:"4";s:6:"col_sm";s:1:"4";s:6:"col_md";s:1:"4";s:6:"col_lg";s:1:"4";s:8:"group_id";s:1:"2";}';
-                $Content->save();
+
+                $cid = DB::table('content_contents')->insertGetId(
+                    [
+                        'tree_id' => $dir->id,
+                        'space' => 'center',
+                        'type' => 'gallery',
+                        'is_active' => 1,
+                        'position' => 1,
+                        'params' => 'a:5:{s:6:"col_xs";s:1:"4";s:6:"col_sm";s:1:"4";s:6:"col_md";s:1:"4";s:6:"col_lg";s:1:"4";s:8:"group_id";s:1:"2";}'
+                    ]
+                );
                 //
-                $finddir = Dir::where('name',$dir->title)->first();
-                if($finddir) {
+                $finddir = Dir::where('name', $dir->title)->first();
+                if ($finddir) {
                     $filelist = File::where('dir_id', $finddir->id)->get();
                     foreach ($filelist as $file) {
                         $pos = 0;
-                        $check = ContentFiles::where('content_id', $Content->id)->where('file_id', $file->id)->first();
+                        $check = ContentFiles::where('content_id', $cid)->where('file_id', $file->id)->first();
                         if (!$check) {
-                            $ContentFiles = new ContentFiles();
-                            $ContentFiles->position = $pos;
-                            $ContentFiles->content_id = $Content->id;
-                            $ContentFiles->file_id = $file->id;
-                            $ContentFiles->save();
+                            $cfid = DB::table('content_files')->insertGetId(
+                                [
+                                    'position' => $pos,
+                                    'content_id' => $cid,
+                                    'file_id' => $file->id,
+
+                                ]
+                            );
                             $pos++;
                         }
                     }
