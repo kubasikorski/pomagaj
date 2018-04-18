@@ -33,7 +33,7 @@ class GalleryCreatorController extends Controller
         }
     }
 
-    public function addgallery($galleryid, $treeid)
+    public function addgallery($treeid)
     {
         $dirs = Tree::where('parent_id', $treeid)->get();
         foreach ($dirs as $dir) {
@@ -48,17 +48,20 @@ class GalleryCreatorController extends Controller
                 $Content->params = 'a:5:{s:6:"col_xs";s:1:"4";s:6:"col_sm";s:1:"4";s:6:"col_md";s:1:"4";s:6:"col_lg";s:1:"4";s:8:"group_id";s:1:"2";}';
                 $Content->save();
                 //
-                $filelist = File::where('dir_id', $galleryid)->get();
-                foreach ($filelist as $file) {
-                    $pos = 0;
-                    $check = ContentFiles::where('content_id', $Content->id)->where('file_id', $file->id)->first();
-                    if (!$check) {
-                        $ContentFiles = new ContentFiles();
-                        $ContentFiles->position = $pos;
-                        $ContentFiles->content_id = $Content->id;
-                        $ContentFiles->file_id = $file->id;
-                        $ContentFiles->save();
-                        $pos++;
+                $finddir = Dir::where('name',$dir->title)->first();
+                if($finddir) {
+                    $filelist = File::where('dir_id', $finddir->id)->get();
+                    foreach ($filelist as $file) {
+                        $pos = 0;
+                        $check = ContentFiles::where('content_id', $Content->id)->where('file_id', $file->id)->first();
+                        if (!$check) {
+                            $ContentFiles = new ContentFiles();
+                            $ContentFiles->position = $pos;
+                            $ContentFiles->content_id = $Content->id;
+                            $ContentFiles->file_id = $file->id;
+                            $ContentFiles->save();
+                            $pos++;
+                        }
                     }
                 }
             }
