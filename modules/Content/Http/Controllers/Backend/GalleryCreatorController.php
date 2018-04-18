@@ -64,8 +64,8 @@ class GalleryCreatorController extends Controller
                 $model->title = $dir->name;
                 $model->slug = str_slug($dir->name);
                 $model->template = 'text_1_col';
-                $model->is_active = 0;
-                $model->is_visible = 1;
+                $model->is_active = 1;
+                $model->is_visible = 0;
                 $model->is_home = 0;
                 $model->save();
                 if ($parent = Tree::find($treeid)) {
