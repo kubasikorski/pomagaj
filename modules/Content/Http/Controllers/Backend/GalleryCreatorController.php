@@ -29,6 +29,22 @@ class GalleryCreatorController extends Controller
             $Content->type = 'subcategories';
             $Content->is_active = 1;
             $Content->position = 1;
+
+            $list = [];
+            $list['title'] = [];
+            $list['file'] = [];
+            $list['group_id'] = [];
+
+            $dirs = Tree::where('parent_id', $treeid)->get();
+            foreach ($dirs as $dir) {
+                $finddir = Dir::where('name', $dir->name)->first();
+                $findfile = File::where('dir_id', $finddir->id)->first();
+                $list['title'][$dir->id] = $dir->name;
+                $list['file'][$dir->id] = (isset($findfile->id) ? $findfile->id : null);
+                $list['group_id'][$dir->id] = 2;
+            }
+
+            $Content->params = $list;
             $Content->save();
         }
     }
