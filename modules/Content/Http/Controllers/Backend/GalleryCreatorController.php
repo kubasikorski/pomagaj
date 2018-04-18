@@ -40,7 +40,7 @@ class GalleryCreatorController extends Controller
             $check = Content::where('tree_id', $dir->id)->where('type', 'gallery')->first();
             if (!$check) {
 
-                $cid = DB::table('content_contents')->insertGetId(
+                $cid = \DB::table('content_contents')->insertGetId(
                     [
                         'tree_id' => $dir->id,
                         'space' => 'center',
@@ -58,7 +58,7 @@ class GalleryCreatorController extends Controller
                         $pos = 0;
                         $check = ContentFiles::where('content_id', $cid)->where('file_id', $file->id)->first();
                         if (!$check) {
-                            $cfid = DB::table('content_files')->insertGetId(
+                            $cfid = \DB::table('content_files')->insertGetId(
                                 [
                                     'position' => $pos,
                                     'content_id' => $cid,
