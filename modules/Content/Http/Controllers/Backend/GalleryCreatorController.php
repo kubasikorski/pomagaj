@@ -47,6 +47,8 @@ class GalleryCreatorController extends Controller
                         'type' => 'gallery',
                         'is_active' => 1,
                         'position' => 1,
+                        'created_at' => \Carbon\Carbon::now(),
+                        'updated_at' => \Carbon\Carbon::now(),
                         'params' => 'a:5:{s:6:"col_xs";s:1:"4";s:6:"col_sm";s:1:"4";s:6:"col_md";s:1:"4";s:6:"col_lg";s:1:"4";s:8:"group_id";s:1:"2";}'
                     ]
                 );
