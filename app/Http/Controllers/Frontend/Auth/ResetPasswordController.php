@@ -8,7 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\Events\PasswordReset;
-
+use Modules\Content\Http\Controllers\Frontend\TreeController;
+use Modules\Content\Http\Controllers\Frontend\SidebarController;
 /**
  * Class ResetPasswordController
  * @package App\Http\Controllers\Frontend\Auth
