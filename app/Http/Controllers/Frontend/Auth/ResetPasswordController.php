@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Auth\Events\PasswordReset;
+use Modules\Content\Http\Controllers\Frontend\TreeController;
+use Modules\Content\Http\Controllers\Frontend\SidebarController;
 /**
  * Class ResetPasswordController
  * @package App\Http\Controllers\Frontend\Auth
@@ -75,6 +77,17 @@ class ResetPasswordController extends Controller
      */
     public function showResetForm(Request $request, $token = null)
     {
-        return self::display('frontend.auth.passwords.reset', ['token' => $token, 'email' => $request->email]);
+        $TreeController = new TreeController();
+        $node = $TreeController::getNode(22);
+        $breadcrumbs = $TreeController::getBreadcrumbs($node);
+        $SidebarController = new SidebarController();
+        return self::display('frontend.auth.passwords.reset', [
+            'node' => $node,
+            'breadcrumbs' => $breadcrumbs,
+            'content' => $TreeController::getContent($node, null),
+            'sidebar' => $SidebarController->getSidebar(),
+            'top' => $TreeController::getTop(),
+            'token' => $token, 'email' => $request->email
+        ]);
     }
 }
