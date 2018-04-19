@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Auth\Events\PasswordReset;
 use Modules\Content\Http\Controllers\Frontend\TreeController;
 use Modules\Content\Http\Controllers\Frontend\SidebarController;
+
 /**
  * Class ResetPasswordController
  * @package App\Http\Controllers\Frontend\Auth
@@ -70,7 +71,7 @@ class ResetPasswordController extends Controller
         $this->guard()->login($user);
     }
 
-    public function showResetForm(Request $request, $token = null)
+    public function showResetForm(Request $request, $lang = 'pl', $token = null)
     {
         $TreeController = new TreeController();
         $node = $TreeController::getNode(22);
