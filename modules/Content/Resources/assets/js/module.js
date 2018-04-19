@@ -10,4 +10,8 @@ $(function () {
         locale: 'pl',
         format: 'YYYY-MM-DD'
     });
+    $('.datetimepicker').datetimepicker({
+        locale: 'pl',
+        format: 'YYYY-MM-DD hh:mm:ss'
+    });
 });

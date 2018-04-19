@@ -30,7 +30,7 @@
                                     </div>
                                     <div class="form-group{{ $errors->has('created_at') ? ' has-error' : '' }}">
                                         <label for="created_at">@gt('Data utworzenia')</label>
-                                        <input type="text" name="created_at" value="{{ old('created_at', $model->created_at) }}" id="title" class="form-control datepicker"/>
+                                        <input type="text" name="created_at" value="{{ old('created_at', $model->created_at) }}" id="title" class="form-control datetimepicker"/>
                                         @if ($errors->has('created_at'))
                                             <div class="help-block"><strong>{{ $errors->first('created_at') }}</strong></div>
                                         @endif
