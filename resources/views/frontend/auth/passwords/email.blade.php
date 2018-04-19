@@ -24,7 +24,7 @@
                         <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}"
                                required placeholder="@lang('auth.email')">
                         @if ($errors->has('email'))
-                            <div class="invalid-feedback">{{ $errors->first('email') }}</div>
+                            <div class="text-danger">{{ $errors->first('email') }}</div>
                         @endif
                     </div>
 
