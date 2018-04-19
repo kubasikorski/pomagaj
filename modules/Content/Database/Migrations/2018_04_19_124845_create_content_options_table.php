@@ -15,7 +15,7 @@ class CreateContentOptionsTable extends Migration
     {
         Schema::create('content_options', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('slug')->index();
+            $table->string('slug',120)->index();
             $table->string('value')->nullable();
             $table->timestamps();
         });
