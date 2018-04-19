@@ -6,7 +6,14 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                @include('frontend.partials.breadcrumbs')
+                <ul id="breadcrumbtitle">
+                    <li class="bread"><a href="/">Home</a></li>
+                    <li class="bread"><a href="/pl/cer-tecza">CER Tęcza</a></li>
+                    <li class="bread"><a href="/pl/cer-tecza/dla-rodzicow">Dla rodziców</a></li>
+                    <li class="bread"><a href="/pl/cer-tecza/dla-rodzicow/logowanie">Logowanie</a>
+                    </li>
+                    <li class="crumb"><h1>Resetowanie hasła</h1></li>
+                </ul>
             </div>
         </div>
         <div class="row">

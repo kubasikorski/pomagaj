@@ -6,7 +6,14 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                @include('frontend.partials.breadcrumbs')
+                <ul id="breadcrumbtitle">
+                    <li class="bread"><a href="/">Home</a></li>
+                    <li class="bread"><a href="/pl/cer-tecza">CER Tęcza</a></li>
+                    <li class="bread"><a href="/pl/cer-tecza/dla-rodzicow">Dla rodziców</a></li>
+                    <li class="bread"><a href="/pl/cer-tecza/dla-rodzicow/logowanie">Logowanie</a>
+                    </li>
+                    <li class="crumb"><h1>Ustal nowe hasło</h1></li>
+                </ul>
             </div>
         </div>
         <div class="row">
@@ -26,7 +33,7 @@
                                    value="{{ $email or old('email') }}" required autofocus
                                    placeholder="@lang('auth.email')">
                             @if ($errors->has('email'))
-                                <div class="help-block">{{ $errors->first('email') }}</div>
+                                <div class="text-danger">{{ $errors->first('email') }}</div>
                             @endif
                         </div>
 
@@ -34,7 +41,7 @@
                             <input id="password" type="password" class="form-control" name="password" required
                                    placeholder="@lang('auth.password')">
                             @if ($errors->has('password'))
-                                <div class="help-block">{{ $errors->first('password') }}</div>
+                                <div class="text-danger">{{ $errors->first('password') }}</div>
                             @endif
                         </div>
 
@@ -42,7 +49,7 @@
                             <input id="password-confirm" type="password" class="form-control" name="password_confirmation"
                                    required placeholder="@lang('auth.password_repeat')">
                             @if ($errors->has('password_confirmation'))
-                                <div class="help-block">{{ $errors->first('password_confirmation') }}</div>
+                                <div class="text-danger">{{ $errors->first('password_confirmation') }}</div>
                             @endif
                         </div>
 

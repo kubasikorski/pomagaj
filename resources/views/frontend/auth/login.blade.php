@@ -19,7 +19,7 @@
                         <input id="login" type="text" class="form-control" name="login" value="{{ old('login') }}"
                                autofocus required placeholder="@lang('auth.email')">
                         @if ($errors->has('login'))
-                            <div class="help-block">{{ $errors->first('login') }}</div>
+                            <div class="text-danger">{{ $errors->first('login') }}</div>
                         @endif
                     </div>
 
@@ -27,7 +27,7 @@
                         <input id="password" type="password" class="form-control" name="password" required
                                placeholder="@lang('auth.password')">
                         @if ($errors->has('password'))
-                            <div class="help-block">{{ $errors->first('password') }}</div>
+                            <div class="text-danger">{{ $errors->first('password') }}</div>
                         @endif
                     </div>
 

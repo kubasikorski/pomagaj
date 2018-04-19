@@ -11,20 +11,20 @@
                 <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
                     <input type="text" name="email" value="{{ old('email') }}" id="email" class="form-control" required autofocus placeholder="@lang('auth.email')">
                     @if ($errors->has('email'))
-                        <div class="help-block">{{ $errors->first('email') }}</div>
+                        <div class="text-danger">{{ $errors->first('email') }}</div>
                     @endif
                 </div>
 
                 <div class="form-group{{ $errors->has('password') ? ' has-error' : '' }}">
                     <input type="password" name="password" id="password" class="form-control" required placeholder="@lang('auth.password')"/>
                     @if ($errors->has('password'))
-                        <div class="help-block">{{ $errors->first('password') }}</div>
+                        <div class="text-danger">{{ $errors->first('password') }}</div>
                     @endif
                 </div>
                 <div class="form-group{{ $errors->has('password_confirmation') ? ' has-error' : '' }}">
                     <input type="password" name="password_confirmation" id="password_confirmation" class="form-control" placeholder="@lang('auth.password_repeat')"/>
                     @if ($errors->has('password_confirmation'))
-                        <div class="help-block">{{ $errors->first('password_confirmation') }}</div>
+                        <div class="text-danger">{{ $errors->first('password_confirmation') }}</div>
                     @endif
                 </div>
                 <button type="submit" class="btn btn-primary">@lang('auth.register')</button>
