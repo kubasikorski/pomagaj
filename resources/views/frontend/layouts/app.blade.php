@@ -33,7 +33,7 @@
                             alt="Centrum Edukacyjno-Rehabilitacyjne Tęcza - logo"></a></div>
             <div class="col-lg-7 col-md-12 d-xs-none">
                 @if($top->get('top_banner_image')->file)
-                    <a href="{{$top->get('top_banner_url')->value}}"><img src="{{ route('imagecache', ['optimize',$top->get('top_banner_image')->file->file_name]) }}"></a>
+                    <a href="{{$top->get('top_banner_url')->value}}"><img style="topbanner" src="{{ route('imagecache', ['optimize',$top->get('top_banner_image')->file->file_name]) }}"></a>
                 @endif
             </div>
         </div>
