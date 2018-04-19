@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Modules\CRM\Entities\Kids;
 use Modules\CRM\Entities\Transactions;
 use App\User;
+use Modules\Content\Http\Controllers\Frontend\TreeController;
 
 /**
  * Class UserController.
@@ -20,9 +21,11 @@ class KidController extends Controller
     public function index()
     {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.index',
             [
                 'kid' => $kid,
+                'top' => $TreeController::getTop()
             ]);
     }
 
@@ -33,21 +36,25 @@ class KidController extends Controller
         $list = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji', 'DESC')->where(function ($query) use ($filter) {
             $this->filterQuery($query, $filter);
         });
+        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.transactions',
             [
                 'kid' => $kid,
                 'balance' => $this->getBalance(Transactions::where('kid_id', $kid->id)->get()),
                 'transactions' => $list->paginate('10'),
-                'filter' => $filter
+                'filter' => $filter,
+                'top' => $TreeController::getTop()
             ]);
     }
 
     public function opinions()
     {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.opinions',
             [
                 'kid' => $kid,
+                'top' => $TreeController::getTop()
             ]);
     }
 
