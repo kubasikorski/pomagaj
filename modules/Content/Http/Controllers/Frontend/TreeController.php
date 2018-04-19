@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Content\Entities\Content;
 use Modules\Content\Entities\Tree;
+use Modules\Content\Entities\Option;
 
 /**
  * Class TreeController
@@ -38,8 +39,14 @@ class TreeController extends Controller
             'breadcrumbs' => $breadcrumbs,
             'content' => self::getContent($node, $request),
             'homecontent' => ($node->is_home == 1 ? self::getHomeContent() : null),
-            'sidebar' => $SidebarController->getSidebar()
+            'sidebar' => $SidebarController->getSidebar(),
+            'top' => self::getTop()
         ]);
+    }
+
+    public static function getTop()
+    {
+        return Option::get(['slug', 'value'])->keyBy('slug');
     }
 
     /**

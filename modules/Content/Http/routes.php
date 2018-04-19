@@ -34,7 +34,9 @@ Route::group([
 
     });
 
-
+    // option
+    Route::get('option', 'OptionController@index')->name('option.index');
+    Route::put('option', 'OptionController@update')->name('option.update');
 
 });
 

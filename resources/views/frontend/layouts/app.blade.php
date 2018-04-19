@@ -32,7 +32,9 @@
                             src="{{ asset('frontend/images/logo_certecza.png') }}"
                             alt="Centrum Edukacyjno-Rehabilitacyjne Tęcza - logo"></a></div>
             <div class="col-lg-7 col-md-12 d-xs-none">
-                <a href="/pl/fundacja-dzieciom-pomagaj/przekaz-1"><img src="/frontend/images/topbanner/1proc.png"></a>
+                @if($top->get('top_banner_image')->file)
+                    <a href="{{$top->get('top_banner_url')->value}}"><img src="{{ route('imagecache', ['optimize',$top->get('top_banner_image')->file->file_name]) }}"></a>
+                @endif
             </div>
         </div>
     </div>

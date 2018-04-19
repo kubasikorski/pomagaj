@@ -88,7 +88,8 @@ class LoginController extends Controller
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => $TreeController::getContent($node, null),
-            'sidebar' => $SidebarController->getSidebar()
+            'sidebar' => $SidebarController->getSidebar(),
+            'top' => $TreeController::getTop()
         ]);
 
     }
