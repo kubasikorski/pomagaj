@@ -91,6 +91,10 @@ class Kids extends Model
         return $this->hasOne('App\User', 'kid_id', 'id');
     }
 
+    public function getValidCertificateAttribute()
+    {
+        return \Modules\CRM\Entities\KidsCertificates::where('kid_id',$this->id)->whereDate('end_date','>=',\Carbon\Carbon::now()->toDateString())->first();
+    }
 
     public function certificates()
     {

@@ -24,7 +24,7 @@ class KidController extends Controller
         $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.index',
             [
-                'kid' => $kid,
+                'kid' => $this->getKid(),
                 'top' => $TreeController::getTop()
             ]);
     }
@@ -39,7 +39,7 @@ class KidController extends Controller
         $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.transactions',
             [
-                'kid' => $kid,
+                'kid' => $this->getKid(),
                 'balance' => $this->getBalance(Transactions::where('kid_id', $kid->id)->get()),
                 'transactions' => $list->paginate('10'),
                 'filter' => $filter,
@@ -49,13 +49,23 @@ class KidController extends Controller
 
     public function opinions()
     {
-        $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+
         $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.opinions',
             [
-                'kid' => $kid,
+                'kid' => $this->getKid(),
                 'top' => $TreeController::getTop()
             ]);
+    }
+
+
+    private function getKid($kidid = null)
+    {
+        if ($kidid == null) {
+            $kidid = \Auth::user()->kid_id;
+        }
+        $kid = Kids::where('id', $kidid)->first();
+        return $kid;
     }
 
     /**
