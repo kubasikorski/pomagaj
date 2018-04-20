@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Http\UploadedFile;
+use Rdev\MmsImage\Image;
 
 /**
  * Class Uploadable
@@ -56,7 +57,7 @@ trait Uploadable
      */
     public function getUploadDirAttribute()
     {
-        return public_path($this->dir).DIRECTORY_SEPARATOR;
+        return public_path($this->dir) . DIRECTORY_SEPARATOR;
     }
 
     /**
@@ -64,7 +65,7 @@ trait Uploadable
      */
     public function getWebDirAttribute()
     {
-        return '/'.$this->dir.'/';
+        return '/' . $this->dir . '/';
     }
 
     /**
@@ -72,7 +73,7 @@ trait Uploadable
      */
     public function getPathAttribute()
     {
-        return null === $this->attributes['file_name'] ? null : $this->getUploadDirAttribute().$this->attributes['file_name'];
+        return null === $this->attributes['file_name'] ? null : $this->getUploadDirAttribute() . $this->attributes['file_name'];
     }
 
     /**
@@ -80,7 +81,7 @@ trait Uploadable
      */
     public function getWebPathAttribute()
     {
-        return null === $this->attributes['file_name'] ? null : $this->getWebDirAttribute().$this->attributes['file_name'];
+        return null === $this->attributes['file_name'] ? null : $this->getWebDirAttribute() . $this->attributes['file_name'];
     }
 
     /**
@@ -88,7 +89,7 @@ trait Uploadable
      */
     public function getBaseNameAttribute()
     {
-        return basename($this->attributes['file_name'], '.'.$this->attributes['extension']);
+        return basename($this->attributes['file_name'], '.' . $this->attributes['extension']);
     }
 
     /**
@@ -109,6 +110,19 @@ trait Uploadable
         );
 
         $this->attributes['is_image'] = $this->checkIsImage();
+
+        // jesli to obrazek wiekszy niz 1920x1080 to zmniejszamy
+        if ($this->attributes['is_image'] == true) {
+            list($width, $height, $type, $attr) = getimagesize($this->getUploadDirAttribute() . '/' . $this->attributes['file_name']);
+            if ($width > 1920 || $height > 1080) {
+                $image = new Image();
+                $image
+                    ->open($this->getUploadDirAttribute() . '/' . $this->attributes['file_name'])
+                    ->max(1920, 1080)->save($this->getUploadDirAttribute() . '/' . $this->attributes['file_name']);
+                $this->attributes['size'] = filesize($this->getUploadDirAttribute() . '/' . $this->attributes['file_name']);
+            }
+        }
+
         $this->attributes['title'] = $this->original_name;
 
         $this->save();
@@ -136,9 +150,9 @@ trait Uploadable
      */
     private function uniqueFileName($mod_name, $append = 0)
     {
-        $unique_name = $mod_name.($append ? $append : '');
-        $file_name = $unique_name.'.'.$this->attributes['extension'];
-        $file_path = $this->getUploadDirAttribute().DIRECTORY_SEPARATOR.$file_name;
+        $unique_name = $mod_name . ($append ? $append : '');
+        $file_name = $unique_name . '.' . $this->attributes['extension'];
+        $file_path = $this->getUploadDirAttribute() . DIRECTORY_SEPARATOR . $file_name;
 
         if (file_exists($file_path)) {
             return $this->uniqueFileName($mod_name, ++$append);
@@ -160,7 +174,7 @@ trait Uploadable
      */
     private function checkIsImage()
     {
-        return (bool) exif_imagetype($this->getPathAttribute()) && in_array($this->attributes['extension'], self::$image_extensions);
+        return (bool)exif_imagetype($this->getPathAttribute()) && in_array($this->attributes['extension'], self::$image_extensions);
     }
 
     /**
