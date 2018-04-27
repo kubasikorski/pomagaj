@@ -148,11 +148,12 @@ class NewsController extends Controller
             'default_access_token' => \Config::get('fb.token'),
         ]);
         $linkData = [
-            'link' => $model->read_more_url,
-            'message' => $model->content,
+            'link' => ($model->read_more_url != '' ? $model->read_more_url : 'http://pomagaj.org.pl'),
+            'message' => $model->short_content,
+            'picture' => ($model->file->file_name != '' ? route('imagecache', ['side_thumb', $model->file->file_name]) : null),
         ];
         try {
-            $response = $fb->post('/179632095392980/feed', $linkData, 'EAAYhvEt6rcQBAB4hoa4IfcCQJ7PzfL2YQVSXunc6tg9XOgErf82ibr4LauVZAZAZB5q3OAmME4tz5d9NFFh9uz3tfj7BjzNb9g4uzIfPSeCgkGQFIqAyYZCM2EZADHeAdj9sWHEOZAjTSPvp69P3ZA0IOyO6KdjgjtHdol0okn2JWNkXpVNjeZAXZCC8ViZAbJF7dDPtVIctSMsAZDZD');
+            $response = $fb->post('/' . \Config::get('fb.fanpage_id') . '/feed', $linkData, \Config::get('fb.token'));
         } catch (\Facebook\Exceptions\FacebookResponseException $e) {
             alert('Graph returned an error: ' . $e->getMessage(), 'danger');
             return redirect(route('backend.content.news.edit', [$model->id]));
