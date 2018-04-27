@@ -152,7 +152,7 @@ class NewsController extends Controller
             'message' => $model->content,
         ];
         try {
-            $response = $fb->post('/1592068731085262/feed', $linkData, 'EAAhhYuCnurABAAXlt9Y3ZB27FifZAvAmm9aIrKEnnwT1wq6gioyg4rw6dc8AybEBenc8nbB7x325ZB252xkbVCt2g4YKsCTwaFh7pBGscqRu1ZBhcYOBB9keZAOqaztGtRKqtSHfHd8ZCOEgL9i6QGAt8TsQeEjVACZAfWPQhruvHFzZCgcbjNAXEOXfONeB2ADZCO3fAoBg9weuftdk1NIO6');
+            $response = $fb->post('/179632095392980/feed', $linkData, 'EAAYhvEt6rcQBAB4hoa4IfcCQJ7PzfL2YQVSXunc6tg9XOgErf82ibr4LauVZAZAZB5q3OAmME4tz5d9NFFh9uz3tfj7BjzNb9g4uzIfPSeCgkGQFIqAyYZCM2EZADHeAdj9sWHEOZAjTSPvp69P3ZA0IOyO6KdjgjtHdol0okn2JWNkXpVNjeZAXZCC8ViZAbJF7dDPtVIctSMsAZDZD');
         } catch (\Facebook\Exceptions\FacebookResponseException $e) {
             alert('Graph returned an error: ' . $e->getMessage(), 'danger');
             return redirect(route('backend.content.news.edit', [$model->id]));
