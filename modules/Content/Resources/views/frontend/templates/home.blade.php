@@ -1,8 +1,6 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-
-
     <div id="sliderspace">
         <div class="container">
             <div class="row">
