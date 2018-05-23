@@ -1,25 +1,35 @@
-@foreach($cnt->render as $list)
-    @if($list->group->slug == 'zamowienia-publiczne')
-        <div class="listitem">
-            <div class="title">{{$list->title}}</div>
-            <div class="details"><span class="date">{{$list->human_date}}</span></div>
-            <div class="lead">{!! ($list->content) !!}</div>
-        </div>
-        <hr>
-    @else
-        <div class="listitem">
-            <a name="news-{{$list->id}}"></a>
-            <div class="title">
-                <a {!! $list->readmore !!}>{{$list->title}}</a>
+<div class="row">
+    @foreach($cnt->render as $list)
+        @if($list->group->slug == 'zamowienia-publiczne')
+            <div class="listitem">
+                <div class="title">{{$list->title}}</div>
+                <div class="details"><span class="date">{{$list->human_date}}</span></div>
+                <div class="lead">{!! ($list->content) !!}</div>
             </div>
-            <div class="details"><span class="date">{{$list->human_date}}</span>{!! $list->badge !!}
+            <hr>
+        @else
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="listitem">
+
+                    <div class="picture">
+                        @if(isset($list->file))
+                            <a {!! $list->readmore !!}><img class="img-fluid"
+                                                            src="{{ route('imagecache', ['side_thumb', $list->file->file_name]) }}"
+                                                            alt=""/></a>
+                        @else
+                            <a {!! $list->readmore !!}><img class="img-fluid"
+                                                            src="{{$list->badgeThumb}}" alt=""/></a>
+                        @endif
+                    </div>
+                    <div class="title">
+                        <a {!! $list->readmore !!}>{{$list->title}}</a>
+                    </div>
+                    <div class="details"><span class="date">{{$list->humanDate}}</span>{!! $list->badge !!}
+                    </div>
+                    <div class="lead">{{$list->short_content}}</div>
+                </div>
             </div>
-            <div class="lead">{!! nl2br($list->short_content) !!} <a
-                        {!! $list->readmore !!}>Więcej
-                    »</a></div>
-            <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
-        </div>
-        <hr>
-    @endif
-@endforeach
+        @endif
+    @endforeach
+</div>
 {{$cnt->render->appends(['g' => Request::input('g')])->links('vendor.pagination.bootstrap-4')}}
