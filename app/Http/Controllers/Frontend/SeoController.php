@@ -17,6 +17,9 @@ class SeoController extends Controller
      */
     public function oldRedirect($path = null)
     {
+        if (strpos($path, 'newsy/') !== false) {
+            return '/pl/aktualnosci';
+        }
         switch ($path) {
             case 'kontakt':
                 return '/pl/kontakt';
@@ -39,6 +42,15 @@ class SeoController extends Controller
                 break;
             case 'newsy-fundacja':
                 return '/pl/aktualnosci';
+                break;
+            case 'newsy':
+                return '/pl/aktualnosci';
+                break;
+            case 'rehabilitacja/dogoterapia':
+                return '/pl/cer-tecza/terapie/dogoterapia';
+                break;
+            case 'rehabilitacja/hipoterapia':
+                return '/pl/cer-tecza/terapie/hipoterapia';
                 break;
             default:
                 return null;
