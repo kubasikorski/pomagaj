@@ -6,6 +6,7 @@ use Exception;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Illuminate\Validation\ValidationException;
+use App\Http\Controllers\Frontend\SeoController;
 
 class Handler extends ExceptionHandler
 {
@@ -50,6 +51,25 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
+        if ($exception instanceof \Symfony\Component\HttpKernel\Exception\NotFoundHttpException) {
+            // ajax 404 json feedback
+            if ($request->ajax()) {
+                return response()->json(['error' => 'Not Found'], 404);
+            }
+
+
+            $SeoController = new SeoController();
+            $oldR = $SeoController->oldRedirect($request->path());
+            if ($oldR != null) {
+                return redirect($oldR);
+            }
+            // normal 404 view page feedback
+            return response()->view('frontend.errors.missing', [
+                'lang' => 'pl',
+                'locales' => session('locales'),
+                'content_nav' => \Modules\Content\Http\Controllers\Frontend\TreeController::getTreeNav(),
+            ], 404);
+        }
         return parent::render($request, $exception);
     }
 

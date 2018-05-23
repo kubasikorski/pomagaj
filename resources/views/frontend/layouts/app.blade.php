@@ -35,7 +35,7 @@
                             src="{{ asset('frontend/images/logo_certecza.png') }}"
                             alt="Centrum Edukacyjno-Rehabilitacyjne Tęcza - logo"></a></div>
             <div class="col-lg-7 col-md-12 d-none d-lg-block d-xl-block">
-                @if($top->get('top_banner_image')->file)
+                @if(isset($top) && $top->get('top_banner_image')->file)
                     <a href="{{$top->get('top_banner_url')->value}}"><img class="topbanner img-fluid" src="{{ route('imagecache', ['optimize',$top->get('top_banner_image')->file->file_name]) }}"></a>
                 @endif
             </div>

@@ -10,41 +10,38 @@ use Illuminate\Http\Request;
  */
 class SeoController extends Controller
 {
-    public function __construct(Request $request)
-    {
-        $this->request = $request;
-    }
+
 
     /**
      * @param string $uri
      */
-    public function oldRedirect()
+    public function oldRedirect($path = null)
     {
-        switch($this->request->path()){
+        switch ($path) {
             case 'kontakt':
-                return redirect('/pl/kontakt');
+                return '/pl/kontakt';
                 break;
             case 'podopieczni':
-                return redirect('/pl/nasi-podopieczni');
+                return '/pl/nasi-podopieczni';
                 break;
             case 'informacje-o-fundacji':
             case 'o-nas':
-                return redirect('/pl/fundacja-dzieciom-pomagaj/informacje-o-fundacji');
+                return '/pl/fundacja-dzieciom-pomagaj/informacje-o-fundacji';
                 break;
             case '1p':
-                return redirect('/pl/fundacja-dzieciom-pomagaj/przekaz-1');
+                return '/pl/fundacja-dzieciom-pomagaj/przekaz-1';
                 break;
             case 'konkursy':
-                return redirect('/pl/cer-tecza/konkursy/pomagajac-laczy-nas-tecza');
+                return '/pl/cer-tecza/konkursy/pomagajac-laczy-nas-tecza';
                 break;
             case 'tecza':
-                return redirect('/pl/cer-tecza/osrodek');
+                return '/pl/cer-tecza/osrodek';
                 break;
             case 'newsy-fundacja':
-                return redirect('/pl/aktualnosci');
+                return '/pl/aktualnosci';
                 break;
             default:
-                return redirect('/');
+                return null;
                 break;
         }
     }
