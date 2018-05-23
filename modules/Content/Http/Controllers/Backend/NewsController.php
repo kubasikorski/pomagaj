@@ -6,7 +6,6 @@ use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\Content\Entities\NewsGroups;
 use Modules\Content\Entities\NewsList;
-use Modules\Content\Http\Controllers\Backend\FacebookController;
 /**
  * Class ContentController
  * @package Modules\Content\Http\Controllers
@@ -84,7 +83,6 @@ class NewsController extends Controller
         return view('content::backend.news.edit', [
             'model' => $model,
             'groups' => NewsGroups::get(),
-            //'loginUrl'=>$FacebookController->getLoginUrl()
         ]);
     }
 
