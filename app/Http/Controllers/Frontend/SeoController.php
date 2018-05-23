@@ -43,6 +43,9 @@ class SeoController extends Controller
             case 'newsy-fundacja':
                 return redirect('/pl/aktualnosci');
                 break;
+            default:
+                return redirect('/');
+                break;
         }
     }
 
