@@ -18,7 +18,7 @@ Route::group([
     'prefix'     => 'crm',
     'as'         => 'backend.crm.',
     'namespace'  => 'Modules\CRM\Http\Controllers\Backend',
-    'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
+    'domain'     => config('app.frontend') ? 'admin.'.config('app.admindomain') : null,
 ], function() {
     Route::get('kids/import', 'KidsImportController@import')->name('kids.import');
     Route::get('kids/export', 'KidsExportController@index')->name('kids.export.index');

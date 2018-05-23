@@ -5,7 +5,7 @@ Route::group([
     'prefix'     => 'content',
     'as'         => 'backend.content.',
     'namespace'  => 'Modules\Content\Http\Controllers\Backend',
-    'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
+    'domain'     => config('app.frontend') ? 'admin.'.config('app.admindomain') : null,
 ], function() {
     Route::resource('tree', 'TreeController')->except(['show']);
     Route::post('tree/position', 'TreeController@position')->name('tree.position');

@@ -5,7 +5,7 @@ Route::group([
     'prefix'     => 'file-manager',
     'as'         => 'file-manager.',
     'namespace'  => 'Modules\FileManager\Http\Controllers',
-    'domain'     => config('app.frontend') ? 'admin.'.config('app.domain') : null,
+    'domain'     => config('app.frontend') ? 'admin.'.config('app.admindomain') : null,
 ], function() {
     Route::get('/', 'FileManagerController@show')->name('show');
     Route::get('/load', 'FileManagerController@load')->name('load');
