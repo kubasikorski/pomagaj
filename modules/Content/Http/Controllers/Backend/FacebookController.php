@@ -47,7 +47,6 @@ class FacebookController extends Controller
             'app_secret' => \Config::get('fb.app_secret'),
             'default_graph_version' => 'v2.10',
             'default_access_token' => \Config::get('fb.token'),
-            'persistent_data_handler' => new SymfonyPersistentDataHandler($session),
         ]);
     }
 
@@ -61,10 +60,8 @@ class FacebookController extends Controller
     public function publishFB($id)
     {
 
-        dd($session);
         //
         $response = $this->fb->get('/me/accounts');
-        dd($response);
         $body = json_decode($response->getBody());
         foreach ($body->data as $page) {
             if ($page->id == '179632095392980') {
