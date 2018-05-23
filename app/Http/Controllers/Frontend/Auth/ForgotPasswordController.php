@@ -49,7 +49,7 @@ class ForgotPasswordController extends Controller
     public function showLinkRequestForm()
     {
         $TreeController = new TreeController();
-        $node = $TreeController::getNode(22);
+        $node = $TreeController::getNode(27);
         $breadcrumbs = $TreeController::getBreadcrumbs($node);
         $SidebarController = new SidebarController();
         return self::display('frontend.auth.passwords.email', [

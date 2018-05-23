@@ -74,7 +74,7 @@ class ResetPasswordController extends Controller
     public function showResetForm(Request $request, $lang = 'pl', $token = null)
     {
         $TreeController = new TreeController();
-        $node = $TreeController::getNode(22);
+        $node = $TreeController::getNode(27);
         $breadcrumbs = $TreeController::getBreadcrumbs($node);
         $SidebarController = new SidebarController();
         return self::display('frontend.auth.passwords.reset', [
