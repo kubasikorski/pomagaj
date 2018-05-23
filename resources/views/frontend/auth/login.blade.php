@@ -17,7 +17,7 @@
 
                     <div class="form-group{{ $errors->has('login') ? ' has-error' : '' }}">
                         <input id="login" type="text" class="form-control" name="login" value="{{ old('login') }}"
-                               autofocus required placeholder="@lang('auth.email')">
+                               autofocus required placeholder="Login">
                         @if ($errors->has('login'))
                             <div class="text-danger">{{ $errors->first('login') }}</div>
                         @endif
