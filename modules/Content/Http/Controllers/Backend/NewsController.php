@@ -129,7 +129,7 @@ class NewsController extends Controller
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse|\Illuminate\Routing\Redirector
      */
-    public function destroy($tree_id, $id)
+    public function destroy($id)
     {
         $this->grant('content-content-delete');
         NewsList::findOrFail($id)->delete();
