@@ -50,6 +50,8 @@
                         </div>
                     </div>
                 </form>
+                <hr>
+                <p>Logowanie do starego serwisu - <a target="_blank" href="http://pomagaj.home.pl/dzieci">kliknij tutaj</a></p>
             </div>
             <div class="col-lg-3 col-md-12">
                 <div class="row">
