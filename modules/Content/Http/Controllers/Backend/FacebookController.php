@@ -1,7 +1,8 @@
 <?php
 
 namespace Modules\Content\Http\Controllers\Backend;
-
+use Facebook\PersistentData\PersistentDataInterface;
+use Symfony\Component\HttpFoundation\Session\Session;
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\Content\Entities\NewsGroups;
@@ -13,10 +14,30 @@ use Modules\Content\Entities\NewsList;
  */
 class FacebookController extends Controller
 {
-
-    public function __construct()
+    use Session;
+    public function __construct(Request $request)
     {
         $this->fb = $this->createFB();
+        $this->request = $request;
+    }
+
+    public function callback(){
+        $helper = $this->fb->getRedirectLoginHelper();
+        try {
+          $accessToken = $helper->getAccessToken();
+        } catch(Facebook\Exceptions\FacebookResponseException $e) {
+          // When Graph returns an error
+          echo 'Graph returned an error: ' . $e->getMessage();
+          exit;
+        } catch(Facebook\Exceptions\FacebookSDKException $e) {
+          // When validation fails or other local issues
+          echo 'Facebook SDK returned an error: ' . $e->getMessage();
+          exit;
+        }
+
+        if (isset($accessToken)) {
+            dd($accessToken);
+        }
     }
 
     private function createFB()
@@ -26,13 +47,14 @@ class FacebookController extends Controller
             'app_secret' => \Config::get('fb.app_secret'),
             'default_graph_version' => 'v2.10',
             'default_access_token' => \Config::get('fb.token'),
+            'persistent_data_handler' => new SymfonyPersistentDataHandler($session),
         ]);
     }
 
     public function getLoginUrl()
     {
         $helper = $this->fb->getRedirectLoginHelper();
-        $loginUrl = $helper->getLoginUrl('https://admin.pomagaj.org/facebook-callback', []);
+        $loginUrl = $helper->getLoginUrl('https://admin.pomagaj.org.pl/content/facebook-callback', []);
         return $loginUrl;
     }
 

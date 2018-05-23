@@ -9,7 +9,7 @@ Route::group([
 ], function() {
     Route::resource('tree', 'TreeController')->except(['show']);
     Route::post('tree/position', 'TreeController@position')->name('tree.position');
-
+    Route::get('facebook-callback', 'FacebookController@callback')->name('news.facebook-callback');
     Route::get('news/publish-fb/{id}', 'FacebookController@publishFB')->name('news.publish-fb');
     Route::get('news/filter', 'NewsController@filterReset')->name('news.filter');
     Route::resource('news', 'NewsController');
