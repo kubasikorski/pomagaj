@@ -1,14 +1,14 @@
-<div class="row">
-    @foreach($cnt->render as $list)
-        @if($list->group->slug == 'zamowienia-publiczne')
-            <div class="listitem">
-                <div class="title">{{$list->title}}</div>
-                <div class="details"><span class="date">{{$list->human_date}}</span></div>
-                <div class="lead">{!! ($list->content) !!}</div>
-            </div>
-            <hr>
-        @else
-            <div class="col-12 col-sm-6 col-lg-3">
+@foreach($cnt->render as $list)
+    @if($list->group->slug == 'zamowienia-publiczne')
+        <div class="listitem">
+            <div class="title">{{$list->title}}</div>
+            <div class="details"><span class="date">{{$list->human_date}}</span></div>
+            <div class="lead">{!! ($list->content) !!}</div>
+        </div>
+        <hr>
+    @else
+
+            <div class="col-12 col-sm-12 col-lg-12">
                 <div class="listitem">
 
                     <div class="picture">
@@ -27,9 +27,12 @@
                     <div class="details"><span class="date">{{$list->humanDate}}</span>{!! $list->badge !!}
                     </div>
                     <div class="lead">{{$list->short_content}}</div>
+                    <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
                 </div>
             </div>
-        @endif
-    @endforeach
-</div>
+
+
+        <hr>
+    @endif
+@endforeach
 {{$cnt->render->appends(['g' => Request::input('g')])->links('vendor.pagination.bootstrap-4')}}
