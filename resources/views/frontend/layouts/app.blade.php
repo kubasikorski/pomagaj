@@ -10,7 +10,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="keywords" content="CER Tecza, Pomagaj" />
     <meta name="description" content="Fundacja Dzieciom Pomagaj - przekaż 1 % podatku" />
-    <title>{{ config('app.name', 'MMS') }}</title>
+    <title>Fundacja Dzieciom Pomagaj - przekaż 1 % podatku</title>
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.3/css/bootstrap.min.css"
           integrity="sha384-Zug+QiDoJOrZ5t4lssLdxGhVrurbmBWopoEl+M6BdEfwnCJZtKxi1KgxUyJq13dy" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css?family=Lato:400,400i,900,900i&amp;subset=latin-ext" rel="stylesheet">
