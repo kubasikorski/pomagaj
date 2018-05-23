@@ -8,9 +8,9 @@
         <hr>
     @else
 
-            <div class="col-12 col-sm-12 col-lg-12">
-                <div class="listitem">
-
+        <div class="col-12 col-sm-12 col-lg-12">
+            <div class="listitem row">
+                <div class="col-xs-12 col-md-3">
                     <div class="picture">
                         @if(isset($list->file))
                             <a {!! $list->readmore !!}><img class="img-fluid"
@@ -21,18 +21,20 @@
                                                             src="{{$list->badgeThumb}}" alt=""/></a>
                         @endif
                     </div>
+                </div>
+                <div class="col-xs-12 col-md-9">
                     <div class="title">
                         <a {!! $list->readmore !!}>{{$list->title}}</a>
                     </div>
                     <div class="details"><span class="date">{{$list->humanDate}}</span>{!! $list->badge !!}
                     </div>
-                    <div class="lead">{{$list->short_content}}</div>
-                    <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
+                    <div class="lead">{{$list->short_content}} <a
+                                {!! $list->readmore !!}>Więcej
+                            »</a></div>
                 </div>
+                <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
             </div>
-
-
-        <hr>
+        </div>
     @endif
 @endforeach
 {{$cnt->render->appends(['g' => Request::input('g')])->links('vendor.pagination.bootstrap-4')}}
