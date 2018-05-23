@@ -84,7 +84,7 @@ class NewsController extends Controller
         return view('content::backend.news.edit', [
             'model' => $model,
             'groups' => NewsGroups::get(),
-            'loginUrl'=>$FacebookController->getLoginUrl()
+            //'loginUrl'=>$FacebookController->getLoginUrl()
         ]);
     }
 
