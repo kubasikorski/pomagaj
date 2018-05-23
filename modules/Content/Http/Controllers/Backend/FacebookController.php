@@ -1,8 +1,6 @@
 <?php
 
 namespace Modules\Content\Http\Controllers\Backend;
-use Facebook\PersistentData\PersistentDataInterface;
-use Symfony\Component\HttpFoundation\Session\Session;
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\Content\Entities\NewsGroups;
