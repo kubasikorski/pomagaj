@@ -40,7 +40,7 @@ class SeoController extends Controller
             case 'tecza':
                 return redirect('/pl/cer-tecza/osrodek');
                 break;
-            case 'tecza':
+            case 'newsy-fundacja':
                 return redirect('/pl/aktualnosci');
                 break;
         }
