@@ -7,7 +7,7 @@ Route::pattern('any', '(?!(imagecache|maintenance|_debugbar)).*');
 | backend
 |--------------------------------------------------------------------------
 */
-Route::domain(config('app.frontend') ? 'admin.'.config('app.domain') : null)->name('backend.')->group(function () {
+Route::domain(config('app.frontend') ? 'admin.'.config('app.admindomain') : null)->name('backend.')->group(function () {
 
     // auth
     Route::get('login', 'Backend\Auth\LoginController@showLoginForm')->name('login');

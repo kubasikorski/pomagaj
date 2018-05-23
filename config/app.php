@@ -56,8 +56,9 @@ return [
 
     'protocol'    => env('APP_PROTOCOL', 'http'),
     'domain'      => env('APP_DOMAIN', 'localhost'),
+    'admindomain'      => env('APP_ADMINDOMAIN', 'localhost'),
     'url'         => env('APP_URL', env('APP_PROTOCOL', 'http').'://'.env('APP_DOMAIN', 'localhost')),
-    'backend_url' => env('APP_BACKEND_URL', env('APP_PROTOCOL', 'http').'://admin.'.env('APP_DOMAIN', 'localhost')),
+    'backend_url' => env('APP_BACKEND_URL', env('APP_PROTOCOL', 'http').'://admin.'.env('APP_ADMINDOMAIN', 'localhost')),
 
     /*
     |--------------------------------------------------------------------------
