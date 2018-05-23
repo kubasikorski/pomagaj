@@ -77,7 +77,6 @@ class NewsController extends Controller
      */
     public function edit($id)
     {
-        $FacebookController = new FacebookController();
         $this->grant('content-content-update');
         $model = NewsList::findOrFail($id);
         return view('content::backend.news.edit', [
