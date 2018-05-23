@@ -67,6 +67,12 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
     // root
     Route::get('/', 'Frontend\UrlController@root')->name('root');
 
+    // seo old
+    Route::get('/kontakt', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/podopieczni', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/informacje-o-fundacji', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/1p', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+
     // redirect
     Route::get('redir-{type}-{id}', 'Frontend\RedirectController@handle')->name('redirect');
 
