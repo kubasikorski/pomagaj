@@ -12,7 +12,6 @@ use Modules\Content\Entities\NewsList;
  */
 class FacebookController extends Controller
 {
-    use Session;
     public function __construct(Request $request)
     {
         $this->fb = $this->createFB();
