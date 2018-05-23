@@ -40,6 +40,12 @@ class SeoController extends Controller
             case 'tecza':
                 return '/pl/cer-tecza/osrodek';
                 break;
+            case 'galeria-tecza':
+                return '/pl/galerie';
+                break;
+            case 'kadra-tecza':
+                return '/pl/cer-tecza/kadra';
+                break;
             case 'newsy-fundacja':
                 return '/pl/aktualnosci';
                 break;
