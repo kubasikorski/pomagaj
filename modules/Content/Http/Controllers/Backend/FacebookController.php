@@ -73,6 +73,7 @@ class FacebookController extends Controller
         }
         if (isset($access_token)) {
             //https://developers.facebook.com/tools/explorer/2358877117463216?method=POST&path=1592068731085262%2Ffeed&version=v2.12
+            //https://developers.facebook.com/tools/debug/accesstoken/
             $model = NewsList::findOrFail($id);
             $linkData = [
                 'link' => ($model->read_more_url != '' ? $model->read_more_url : 'http://pomagaj.org.pl'),

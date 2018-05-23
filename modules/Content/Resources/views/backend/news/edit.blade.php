@@ -42,8 +42,8 @@
                 </div>
                 @if($model->fbid==null)
                     <div class="panel-footer">
-                        <a href="{{ $loginUrl }}" class="btn btn-primary"><i
-                                    class="fa fa-facebook"></i> @gt('Zaloguj się na Facebook')</a>
+                        {{--<a href="{{ $loginUrl }}" class="btn btn-primary"><i--}}
+                                    {{--class="fa fa-facebook"></i> @gt('Zaloguj się na Facebook')</a>--}}
                         <a href="{{ route('backend.content.news.publish-fb',[$model->id]) }}" class="btn btn-success"><i
                                     class="fa fa-facebook"></i> @gt('Opublikuj na Facebook')</a>
                     </div>
