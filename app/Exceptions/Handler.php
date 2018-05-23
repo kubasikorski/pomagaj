@@ -57,11 +57,10 @@ class Handler extends ExceptionHandler
                 return response()->json(['error' => 'Not Found'], 404);
             }
 
-
             $SeoController = new SeoController();
             $oldR = $SeoController->oldRedirect($request->path());
             if ($oldR != null) {
-                return redirect($oldR);
+                return redirect($oldR, 301);
             }
             // normal 404 view page feedback
             return response()->view('frontend.errors.missing', [
