@@ -72,6 +72,10 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
     Route::get('/podopieczni', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
     Route::get('/informacje-o-fundacji', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
     Route::get('/1p', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/konkursy', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/tecza', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/o-nas', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
+    Route::get('/newsy-fundacja', 'Frontend\SeoController@oldRedirect')->name('oldRedirect');
 
     // redirect
     Route::get('redir-{type}-{id}', 'Frontend\RedirectController@handle')->name('redirect');
