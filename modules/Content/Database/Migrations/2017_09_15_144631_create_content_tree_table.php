@@ -26,6 +26,7 @@ class CreateContentTreeTable extends Migration
             $table->string('redirect')->nullable();
             $table->boolean('is_active')->nullable()->default(false);
             $table->boolean('is_visible')->nullable()->default(false);
+            $table->boolean('is_submenu_visible')->nullable()->default(false);
             $table->boolean('is_home')->nullable()->default(false);
             NestedSet::columns($table);
             $table->timestamps();

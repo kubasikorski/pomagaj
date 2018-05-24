@@ -31,6 +31,7 @@ class Tree extends Model
         'redirect',
         'is_active',
         'is_visible',
+        'is_submenu_visible',
         'is_home',
     ];
 
@@ -104,6 +105,11 @@ class Tree extends Model
     public function scopeVisible($query)
     {
         return $query->where('is_visible', 1);
+    }
+
+    public function scopeSubmenuVisible($query)
+    {
+        return $query->where('is_submenu_visible', 1);
     }
 
     /**

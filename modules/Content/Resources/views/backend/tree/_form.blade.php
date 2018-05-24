@@ -80,6 +80,20 @@
                 </div>
             </div>
             <div class="col-md-3">
+                <div class="form-group{{ $errors->has('is_submenu_visible') ? ' has-error' : '' }}">
+                    <div class="checkbox">
+                        <label>
+                            <input type="hidden" name="is_submenu_visible" value="0">
+                            <input type="checkbox" name="is_submenu_visible" value="1"{{ old('is_submenu_visible', $model->is_submenu_visible) == '1' ? ' checked' : '' }}>
+                            @gt('Widoczna')
+                        </label>
+                    </div>
+                    @if ($errors->has('is_visible'))
+                        <div class="help-block">{{ $errors->first('is_visible') }}</div>
+                    @endif
+                </div>
+            </div>
+            <div class="col-md-3">
                 <div class="form-group{{ $errors->has('is_home') ? ' has-error' : '' }}">
                     <div class="checkbox">
                         <label>
