@@ -85,7 +85,7 @@
                         <label>
                             <input type="hidden" name="is_submenu_visible" value="0">
                             <input type="checkbox" name="is_submenu_visible" value="1"{{ old('is_submenu_visible', $model->is_submenu_visible) == '1' ? ' checked' : '' }}>
-                            @gt('Widoczna')
+                            @gt('Widoczna w bocznym menu')
                         </label>
                     </div>
                     @if ($errors->has('is_visible'))
