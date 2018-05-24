@@ -1,5 +1,5 @@
 @foreach($model->form_data['categories'] as $item)
-    @if($item->is_visible == true)
+    @if($item->is_active == true)
         <div class="row">
             <div class="col-xs-12 col-md-3">
                 <h4>{{$item->title}}</h4>
