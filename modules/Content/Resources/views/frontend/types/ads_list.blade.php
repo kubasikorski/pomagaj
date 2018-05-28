@@ -9,7 +9,7 @@
                         <div class="slide container"
                              style="background-image:url({{ route('imagecache', ['home_slider',$slide->file_name]) }})">
                             <div class="over row"><a class="title col-md-auto mr-auto"
-                                                     href="{{$slide->pivot->link_url}}">{{ $slide->pivot->title ?:$slide->file_name }}</a>
+                                                     href="{{$slide->pivot->link_url}}">{{ $slide->pivot->title ?: '' }}</a>
                             </div>
                         </div>
                     @endforeach
@@ -25,7 +25,7 @@
             @if($cnt->files->isNotEmpty())
                 @foreach($cnt->files as $key=>$file)
                     <li style="background-size: cover;background-image:url({{ route('imagecache', ['home_slider',$file->file_name]) }})" class="bg-col-{{$key+1}}"><a
-                                href="{{$file->pivot->link_url}}">{{ $file->pivot->title ?: $file->file_name }}</a></li>
+                                href="{{$file->pivot->link_url}}">{{ $file->pivot->title ?: '' }}</a></li>
                 @endforeach
             @endif
         </ul>
