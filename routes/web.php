@@ -67,7 +67,6 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
     // root
     Route::get('/', 'Frontend\UrlController@root')->name('root');
 
-
     // redirect
     Route::get('redir-{type}-{id}', 'Frontend\RedirectController@handle')->name('redirect');
 
@@ -84,6 +83,7 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
             Route::post('register', 'Frontend\Auth\RegisterController@register')->name('register');
         });
 
+        Route::get('/{lang}/aktualnosci/{id}', 'Frontend\UrlController@news')->name('news.show-news');
         // home
         Route::get('/{lang}', 'Frontend\UrlController@home')->name('home');
         // any

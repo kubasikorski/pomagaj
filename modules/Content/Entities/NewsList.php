@@ -76,7 +76,7 @@ class NewsList extends Model
         if ($this->read_more_url != '') {
             return 'href="' . $this->read_more_url . '"';
         } elseif ($this->content != '') {
-            return 'href="/pl/aktualnosci#news-' . $this->id . '" class="news_read_more" data-newsid="' . $this->id . '" href="#"';
+            return 'href="/pl/aktualnosci/' . $this->id . '" class="news_read_more" data-newsid="' . $this->id . '" href="#"';
         } else {
             return 'href="#"';
         }
@@ -87,7 +87,7 @@ class NewsList extends Model
         if ($this->read_more_url != '') {
             return 'href="' . $this->read_more_url . '"';
         } elseif ($this->content != '') {
-            return 'href="/pl/aktualnosci#news-' . $this->id . '"';
+            return 'href="/pl/aktualnosci/' . $this->id . '"';
         } else {
             return 'href="/pl/aktualnosci"';
         }

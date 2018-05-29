@@ -40,6 +40,8 @@ Route::group([
 
 });
 
+
+
 Route::group([
     'middleware' => ['web', 'frontend.domain'],
     'prefix'     => '{lang}/content',

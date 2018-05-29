@@ -38,9 +38,9 @@ class NewsListController extends DefaultController
      */
     public static function frontendRender(Content $content, $request)
     {
-
+        $id = self::getId($request->getPathInfo());
         $g = $request->input('g');
-        $feed = NewsList::where(function ($query) use ($content, $g) {
+        $feed = NewsList::where(function ($query) use ($content, $g, $id) {
             if ($content->params['group'] > 0) {
                 $query->where('group_id', $content->params['group']);
             }
@@ -49,6 +49,9 @@ class NewsListController extends DefaultController
                     $query->where('slug', $g);
                 });
             }
+            if ($id > 0) {
+                $query->where('id', $id);
+            }
         });
 
         if ($content->params['showlimit'] > 0) {
@@ -56,5 +59,11 @@ class NewsListController extends DefaultController
         } else {
             return $feed->orderBy('date', 'DESC')->paginate(10);
         }
+    }
+
+    private static function getId($path)
+    {
+        $path = str_replace('/pl/aktualnosci/', '', $path);
+        return $path;
     }
 }
