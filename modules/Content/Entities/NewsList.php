@@ -82,6 +82,17 @@ class NewsList extends Model
         }
     }
 
+    public function getReadMoreHomeAttribute()
+    {
+        if ($this->read_more_url != '') {
+            return 'href="' . $this->read_more_url . '"';
+        } elseif ($this->content != '') {
+            return 'href="/pl/aktualnosci#news-' . $this->id . '"';
+        } else {
+            return 'href="/pl/aktualnosci"';
+        }
+    }
+
     public function getBadgeThumbAttribute()
     {
         switch ($this->group->slug) {
