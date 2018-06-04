@@ -14,9 +14,11 @@
                         </div>
                     @endforeach
                 </div>
-                <span class="navigation col-md-auto"><i
-                                class="fa fa-arrow-left prev-arrow"></i> &nbsp; <i
-                                class="fa fa-arrow-right next-arrow"></i></span>
+                <span class="navigation col-md-auto">
+                    {{--<i--}}
+                                {{--class="fa fa-arrow-left prev-arrow"></i> &nbsp; <i--}}
+                                {{--class="fa fa-arrow-right next-arrow"></i>--}}
+                </span>
             </div>
         @endif
         {{--prawo--}}
@@ -32,4 +34,3 @@
     @endif
 @else
 @endif
-

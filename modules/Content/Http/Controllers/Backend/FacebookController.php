@@ -72,7 +72,7 @@ class FacebookController extends Controller
             $linkData = [
                 'link' => ($model->read_more_url != '' ? $model->read_more_url : 'http://pomagaj.org.pl'),
                 'message' => $model->short_content,
-                'picture' => ($model->file->file_name != '' ? route('imagecache', ['side_thumb', $model->file->file_name]) : null),
+                'picture' => (isset($model->file) && $model->file->file_name != '' ? route('imagecache', ['side_thumb', $model->file->file_name]) : null),
             ];
             try {
                 $response = $this->fb->post('/' . \Config::get('fb.fanpage_id') . '/feed', $linkData, $access_token);
