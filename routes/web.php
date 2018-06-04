@@ -83,7 +83,7 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
             Route::post('register', 'Frontend\Auth\RegisterController@register')->name('register');
         });
 
-        Route::get('/{lang}/aktualnosci/{id}', 'Frontend\UrlController@news')->name('news.show-news');
+        Route::get('/{lang}/aktualnosci/{news_id}', 'Frontend\NewsController@showNews')->name('news.show-news');
         // home
         Route::get('/{lang}', 'Frontend\UrlController@home')->name('home');
         // any

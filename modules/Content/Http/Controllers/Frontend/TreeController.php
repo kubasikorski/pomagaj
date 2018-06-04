@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Modules\Content\Entities\Content;
 use Modules\Content\Entities\Tree;
+use Modules\Content\Entities\NewsList;
 use Modules\Content\Entities\Option;
 
 /**
@@ -23,7 +24,7 @@ class TreeController extends Controller
      */
 
 
-    public function render($id, $request)
+    public function render($id, $request, $newsid = null)
     {
         $data = [];
         /** @var Tree $node */
@@ -32,12 +33,13 @@ class TreeController extends Controller
             return redirect($node->redirect);
         }
         /** @var Collection $breadcrumbs */
-        $breadcrumbs = self::getBreadcrumbs($node);
+        $breadcrumbs = self::getBreadcrumbs($node, $newsid);
         $SidebarController = new SidebarController();
         return self::display('content::frontend.templates.' . $node->template, [
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => self::getContent($node, $request),
+            'newsid' => $newsid,
             'homecontent' => ($node->is_home == 1 ? self::getHomeContent() : null),
             'sidebar' => $SidebarController->getSidebar(),
             'top' => self::getTop()
@@ -74,7 +76,7 @@ class TreeController extends Controller
      * @param Tree $node
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public static function getBreadcrumbs(Tree $node)
+    public static function getBreadcrumbs(Tree $node, $newsid = null)
     {
         $breadcrumbs = $node
             ->ancestors()
@@ -85,7 +87,13 @@ class TreeController extends Controller
             ])
             ->get(['id', 'title', 'parent_id', '_lft', '_rgt']);
         $breadcrumbs->push($node);
-
+        if ($newsid != null) {
+            $nodex = new \stdClass();
+            $nodex->url = new \stdClass();
+            $nodex->url->url = $node->url->url . '/' . $newsid;
+            $nodex->title = NewsList::where('id', $newsid)->value('title');
+            $breadcrumbs->push($nodex);
+        }
         return $breadcrumbs;
     }
 

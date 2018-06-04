@@ -28,11 +28,17 @@
                     </div>
                     <div class="details"><span class="date">{{$list->humanDate}}</span>{!! $list->badge !!}
                     </div>
-                    <div class="lead">{{$list->short_content}} <a
-                                {!! $list->readmore !!}>Więcej
-                            »</a></div>
+                    @if($newsid==null)
+                        <div class="lead">{{$list->short_content}} <a
+                                    {!! $list->readmore !!}>Więcej
+                                »</a></div>
+                    @endif
                 </div>
-                <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
+                @if($newsid==null)
+                    <div id="news_content_{{$list->id}}" class="news_content">{!! $list->content !!}</div>
+                @else
+                    <div><br>{{$list->short_content}}<br>{!! $list->content !!}</div>
+                @endif
             </div>
         </div>
     @endif
