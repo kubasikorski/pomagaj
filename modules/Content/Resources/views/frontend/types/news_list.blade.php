@@ -30,8 +30,7 @@
                     </div>
                     @if($newsid==null)
                         <div class="lead">{{$list->short_content}} <a
-                                    {!! $list->readmore !!}>Więcej
-                                »</a></div>
+                                    {!! $list->readmore !!}>Więcej »</a></div>
                     @endif
                 </div>
                 @if($newsid==null)
