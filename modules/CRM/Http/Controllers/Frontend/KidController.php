@@ -18,11 +18,27 @@ class KidController extends Controller
     /**
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
+
+
+
     public function index()
     {
+        if(\Auth::user() && \Auth::user()->rodo_accept_date == null){
+            return redirect(route('frontend.parent-area.rodo-acceptation', ['pl']));
+        }
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
         $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.index',
+            [
+                'kid' => $this->getKid(),
+                'top' => $TreeController::getTop()
+            ]);
+    }
+
+    public function rodoAcceptation(){
+        $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+        $TreeController = new TreeController();
+        return self::display('crm::frontend.parent-area.rodo-acceptation',
             [
                 'kid' => $this->getKid(),
                 'top' => $TreeController::getTop()
