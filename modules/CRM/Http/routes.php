@@ -9,6 +9,7 @@ Route::group([
         Route::get('transactions', 'Modules\CRM\Http\Controllers\Frontend\KidController@transactions')->name('transactions');
         Route::get('opinions', 'Modules\CRM\Http\Controllers\Frontend\KidController@opinions')->name('opinions');
         Route::get('rodo-acceptation', 'Modules\CRM\Http\Controllers\Frontend\KidController@rodoAcceptation')->name('rodo-acceptation');
+        Route::get('rodo-acceptation/submit', 'Modules\CRM\Http\Controllers\Frontend\KidController@rodoSubmit')->name('rodo-submit');
         Route::get('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterReset')->name('transactions.filter');
         Route::post('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterSet')->name('transactions.filter');
     });

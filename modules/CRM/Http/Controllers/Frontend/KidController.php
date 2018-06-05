@@ -20,11 +20,10 @@ class KidController extends Controller
      */
 
 
-
     public function index()
     {
-        if(\Auth::user() && \Auth::user()->rodo_accept_date == null){
-            return redirect(route('frontend.parent-area.rodo-acceptation', ['pl']));
+        if ($this->rodoCheck() != null) {
+            return $this->rodoCheck();
         }
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
         $TreeController = new TreeController();
@@ -35,7 +34,15 @@ class KidController extends Controller
             ]);
     }
 
-    public function rodoAcceptation(){
+    public function rodoSubmit()
+    {
+        \Auth::user()->rodo_accept_date = \Carbon\Carbon::now();
+        \Auth::user()->save();
+        return redirect(route('frontend.parent-area.index', ['pl']));
+    }
+
+    public function rodoAcceptation()
+    {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
         $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.rodo-acceptation',
@@ -47,6 +54,9 @@ class KidController extends Controller
 
     public function transactions()
     {
+        if ($this->rodoCheck() != null) {
+            return $this->rodoCheck();
+        }
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
         $filter = session('parent-area.transactions.filter', []);
         $list = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji', 'DESC')->where(function ($query) use ($filter) {
@@ -65,7 +75,9 @@ class KidController extends Controller
 
     public function opinions()
     {
-
+        if ($this->rodoCheck() != null) {
+            return $this->rodoCheck();
+        }
         $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.opinions',
             [
@@ -143,5 +155,14 @@ class KidController extends Controller
     {
         session()->forget('parent-area.transactions.filter');
         return redirect(route('frontend.parent-area.transactions', [$lang]));
+    }
+
+    private function rodoCheck()
+    {
+        if (\Auth::user() && \Auth::user()->rodo_accept_date == null) {
+            return redirect(route('frontend.parent-area.rodo-acceptation', ['pl']));
+        } else {
+            return null;
+        }
     }
 }
