@@ -28,7 +28,6 @@ class RODOController extends Controller
         return User::orderBy('login', 'ASC')->whereNotNull('rodo_accept_date')->get(['id', 'name', 'login', 'email', 'rodo_accept_date']);
     }
 
-
     public function xlsExport(Request $request)
     {
         $array = $this->getList();
