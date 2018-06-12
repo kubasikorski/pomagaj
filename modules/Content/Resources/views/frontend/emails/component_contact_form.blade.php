@@ -6,7 +6,7 @@
 
 @gt('Nazwisko')<br><strong>{{ $form['last_name'] }}</strong>
 
-@gt('E-mail')<br><strong>{{ $form['email'] }}</strong>
+E-mail<br><strong>{{ $form['email'] }}</strong>
 
 @gt('Telefon')<br><strong>{{ $form['phone'] }}</strong>
 

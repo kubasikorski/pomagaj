@@ -26,11 +26,10 @@ class KidController extends Controller
             return $this->rodoCheck();
         }
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
-        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.index',
             [
                 'kid' => $this->getKid(),
-                'top' => $TreeController::getTop()
+                'top' => TreeController::getTop()
             ]);
     }
 
@@ -44,11 +43,10 @@ class KidController extends Controller
     public function rodoAcceptation()
     {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
-        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.rodo-acceptation',
             [
                 'kid' => $this->getKid(),
-                'top' => $TreeController::getTop()
+                'top' => TreeController::getTop()
             ]);
     }
 
@@ -62,14 +60,13 @@ class KidController extends Controller
         $list = Transactions::where('kid_id', $kid->id)->orderBy('data_operacji', 'DESC')->where(function ($query) use ($filter) {
             $this->filterQuery($query, $filter);
         });
-        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.transactions',
             [
                 'kid' => $this->getKid(),
                 'balance' => $this->getBalance(Transactions::where('kid_id', $kid->id)->get()),
                 'transactions' => $list->paginate('10'),
                 'filter' => $filter,
-                'top' => $TreeController::getTop()
+                'top' => TreeController::getTop()
             ]);
     }
 
@@ -78,11 +75,10 @@ class KidController extends Controller
         if ($this->rodoCheck() != null) {
             return $this->rodoCheck();
         }
-        $TreeController = new TreeController();
         return self::display('crm::frontend.parent-area.opinions',
             [
                 'kid' => $this->getKid(),
-                'top' => $TreeController::getTop()
+                'top' => TreeController::getTop()
             ]);
     }
 

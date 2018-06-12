@@ -30,8 +30,9 @@ class ForgotPasswordController extends Controller
     /**
      * Create a new controller instance.
      */
-    public function __construct()
+    public function __construct(Request $request)
     {
+        parent::__construct($request);
         $this->middleware('guest');
     }
 
@@ -43,22 +44,41 @@ class ForgotPasswordController extends Controller
         return \Password::broker('frontend');
     }
 
+//    public function sendResetLinkEmail()
+//    {
+//        $this->validate($this->request, ['email' => 'required']);
+//
+//        // We will send the password reset link to this user. Once we have attempted
+//        // to send the link, we will examine the response then see the message we
+//        // need to show to the user. Finally, we'll send out a proper response.
+//        $response = $this->broker()->sendResetLink(
+//            $this->request->only('email')
+//        );
+//
+//
+//
+//        // If an error was returned by the password broker, we will get this message
+//        // translated so we can notify a user of the problem. We'll redirect back
+//        // to where the users came from so they can attempt this process again.
+//        return back()->withErrors(
+//            ['username' => trans('passwords.username')]
+//        );
+//    }
 
     /**
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
     public function showLinkRequestForm()
     {
-        $TreeController = new TreeController();
-        $node = $TreeController::getNode(27);
-        $breadcrumbs = $TreeController::getBreadcrumbs($node);
+        $node = TreeController::getNode(27);
+        $breadcrumbs = TreeController::getBreadcrumbs($node);
         $SidebarController = new SidebarController();
         return self::display('frontend.auth.passwords.email', [
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
-            'content' => $TreeController::getContent($node, null),
+            'content' => TreeController::getContent($node, null),
             'sidebar' => $SidebarController->getSidebar(),
-            'top' => $TreeController::getTop()
+            'top' => TreeController::getTop()
         ]);
     }
 }

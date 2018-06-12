@@ -36,8 +36,9 @@ class LoginController extends Controller
     /**
      * Create a new controller instance.
      */
-    public function __construct()
+    public function __construct(Request $request)
     {
+        parent::__construct($request);
         $this->middleware('guest')->except('logout');
     }
 
@@ -80,16 +81,15 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
-        $TreeController = new TreeController();
-        $node = $TreeController::getNode(27);
-        $breadcrumbs = $TreeController::getBreadcrumbs($node);
+        $node = TreeController::getNode(27);
+        $breadcrumbs = TreeController::getBreadcrumbs($node);
         $SidebarController = new SidebarController();
         return self::display('frontend.auth.login',[
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
-            'content' => $TreeController::getContent($node, null),
+            'content' => TreeController::getContent($node, null),
             'sidebar' => $SidebarController->getSidebar(),
-            'top' => $TreeController::getTop()
+            'top' => TreeController::getTop()
         ]);
 
     }
