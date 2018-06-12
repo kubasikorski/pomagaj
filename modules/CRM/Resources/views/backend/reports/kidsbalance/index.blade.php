@@ -2,7 +2,10 @@
 
 @section('title', gt('Lista transakcji'))
 @section('buttons')
-
+    @if(isset($list) && !is_null($list))
+    <a href="{{ route('backend.crm.reports.kids-balance.xls') }}" class="btn btn-primary"><i
+                class="fa fa-file-excel-o"></i> Eksport do XLS</a>
+    @endif
 @endsection
 
 @section('content')
@@ -37,9 +40,6 @@
                     @endforeach
                     </tbody>
                 </table>
-                <hr>
-                <a href="{{ route('backend.crm.reports.kids-balance.xls') }}" class="btn btn-primary"><i
-                            class="fa fa-file-excel-o"></i> Eksport do XLS</a>
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif

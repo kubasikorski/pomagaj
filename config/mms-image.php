@@ -55,13 +55,13 @@ return [
         'content_gallery' => [
             'width' => 1200,
             'height' => 675,
-            'method' => 'crop',
+            'method' => 'croptop',
             'bg' => '#FFFFFF',
         ],
         'side_thumb' => [
             'width' => 640,
             'height' => 360,
-            'method' => 'crop',
+            'method' => 'croptop',
             'bg' => '#FFFFFF',
         ],
         'home_slider' => [

@@ -61,4 +61,7 @@ Route::group([
     Route::get('reports/disability/xls', 'Reports\DisabilityController@xlsExport')->name('reports.disability.xls');
     Route::get('reports/disability/filter', 'Reports\DisabilityController@filterReset')->name('reports.disability.filter');
     Route::post('reports/disability/filter', 'Reports\DisabilityController@filterSet')->name('reports.disability.filter');
+
+    Route::get('reports/rodo-acceptance/index', 'Reports\RODOController@index')->name('reports.rodo-acceptance.index');
+    Route::get('reports/rodo-acceptance/xls', 'Reports\RODOController@xlsExport')->name('reports.rodo-acceptance.xls');
 });

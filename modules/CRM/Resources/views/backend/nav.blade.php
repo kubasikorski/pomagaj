@@ -44,6 +44,9 @@
             @grant('crm-reports-disability')
             <li{!! is_active_url('crm/reports/disability') !!}><a href="{{ route('backend.crm.reports.disability.index') }}">@gt('Orzeczenia o niepełnosprawności')</a></li>
             @endgrant
+            @grant('crm-reports-kidsbalance')
+            <li{!! is_active_url('crm/reports/rodo-acceptance') !!}><a href="{{ route('backend.crm.reports.rodo-acceptance.index') }}">@gt('Akceptacje RODO')</a></li>
+            @endgrant
         </ul>
     </li>
     @endgrant

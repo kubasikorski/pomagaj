@@ -23,3 +23,7 @@
         <span class="help-block"><strong>{{ $errors->first('password_expiration_date') }}</strong></span>
     @endif
 </div>
+<div class="form-group">
+    <label for="rodo_accept_date">@gt('Data akceptacji RODO')</label>
+    <input type="text" disabled name="rodo_accept_date" value="{{ $model->user->rodo_accept_date }}"  class="form-control "/>
+</div>
