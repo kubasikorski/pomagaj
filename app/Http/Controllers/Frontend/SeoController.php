@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
  * Class UrlController
  * @package App\Http\Controllers\Frontend
  */
-class SeoController extends Controller
+class SeoController
 {
 
 
