@@ -1,4 +1,3 @@
-{{--glowna--}}
 @if($cnt->node->is_home == true)
     {{--lewo--}}
     @if($cnt->space == 'left')
