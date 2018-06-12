@@ -23,7 +23,7 @@ class ComponentContactFormController  extends DefaultController
             'message'    => 'required',
         ]);
 
-        \Mail::to('kuba.sikorski@gmail.com', 'Fundacja Dziecom Pomagaj')->queue(new ComponentContactFormMail($request->all()));
+        \Mail::to('kuba.sikorski+cf@gmail.com', 'Fundacja Dziecom Pomagaj')->queue(new ComponentContactFormMail($request->all()));
 
         return redirect()->back()->with('sent', true);
     }
