@@ -80,8 +80,8 @@
     <script>
 
         $('.slide-fader').slick({
-            dots: false,
-            arrows: true,
+            dots: true,
+            arrows: false,
             infinite: true,
             speed: 500,
             fade: true,
