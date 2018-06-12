@@ -129,11 +129,18 @@ class KidsController extends Controller
         $model = Kids::findOrFail($id);
         $request->validate([
             'name' => 'required',
-            //'email' => 'required|email',
+            'email' => 'email',
             //'username' => 'required|unique:backend_users,username,'.$model->id,
         ]);
 
         $model->update($request->all());
+
+        if($request->get('email')!=''){
+            $User = User::where('kid_id',$id)->first();
+            $User->email = $request->get('email');
+            $User->save();
+        }
+
         alert('Wpis został zaktualizowany', 'success');
         return redirect(route('backend.crm.kids.edit', $model->id));
     }

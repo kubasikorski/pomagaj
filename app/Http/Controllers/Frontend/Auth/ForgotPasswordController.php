@@ -43,6 +43,7 @@ class ForgotPasswordController extends Controller
         return \Password::broker('frontend');
     }
 
+
     /**
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
