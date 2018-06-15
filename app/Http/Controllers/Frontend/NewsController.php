@@ -34,7 +34,7 @@ class NewsController extends Controller
         if ($model) {
             $url_map = config('mms-url.map.' . $model->model);
             if ($url_map && \Module::active($url_map['module'])) {
-                $controller = new $url_map['controller']();
+                $controller = new $url_map['controller']($this->request);
                 return $controller->render($model->model_id, $this->request,$news_id);
             }
         }
