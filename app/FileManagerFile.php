@@ -15,7 +15,7 @@ class FileManagerFile extends Model
 
     /**
      * @var string
-     */
+     */download
     protected $table = 'file_manager_files';
 
     /**
@@ -89,6 +89,8 @@ class FileManagerFile extends Model
     {
         return route('backend.file-manager.file.download', $this->hash);
     }
+
+
 
     /**
      * @return string
