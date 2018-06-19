@@ -91,7 +91,6 @@ class FileManagerFile extends Model
     }
 
 
-
     /**
      * @return string
      */
