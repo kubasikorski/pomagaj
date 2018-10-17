@@ -17,11 +17,7 @@
             <td>{{$item->data_operacji}}</td>
             <td>{{$item->wplata}}</td>
             <td>{{$item->wyplata}}</td>
-            @if($item->wyplata > 0)
-                <td>{{$item->tytulem}}</td>
-            @elseif($item->wplata > 0)
-                <td>{{$item->kategoria}}</td>
-            @endif
+            <td>{{$item->tytulem}}</td>
         </tr>
     @endforeach
     </tbody>
