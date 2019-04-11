@@ -34,8 +34,8 @@
                     <tbody>
                     @foreach($list as $v)
                         <tr>
-                            <td>{{$v->kid->surname}} {{$v->kid->name}}</td>
-                            <td>{{$v->kid->accountant_number}}</td>
+                            <td>@if($v->kid){{$v->kid->surname}} {{$v->kid->name}}@else ? @endif</td>
+                            <td>@if($v->kid){{$v->kid->accountant_number}}@else ? @endif</td>
                             <td>{{ $v->data_operacji }}</td>
                             <td>{{ $v->dowod_ksiegowy }}</td>
                             <td>{{ $v->wplata }}</td>

@@ -137,7 +137,7 @@ class ImportController extends Controller
         foreach ($feed as $key => $item) {
             if ($key > 0 && $item[13] != '') {
                 $Transactions = Transactions::firstOrNew(['dowod_ksiegowy' => $item['8']]);
-                $kid_id = Kids::where('accountant_number', $item[13])->first();
+                $kid_id = Kids::where('accountant_number', trim($item[13]))->first();
                 $Transactions->kid_id = (isset($kid_id) ? $kid_id->id : null);
                 $Transactions->import_id = $import->id;
                 $Transactions->data_operacji = $item[4];
