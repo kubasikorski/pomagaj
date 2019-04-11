@@ -71,9 +71,7 @@ class NewsController extends Controller
         ]);
     }
 
-    public function getFBFeed(){
-        return null;
-    }
+
 
     /**
      * @param int $tree_id

@@ -18,6 +18,67 @@ class FacebookController extends Controller
         $this->request = $request;
     }
 
+    public function create(){
+        $this->grant('content-content-update');
+        $model = new NewsList();
+        return view('content::backend.news.create-fb', [
+            'model' => $model,
+            'facebook_feed'=>$this->getFBFeed(),
+            'groups' => NewsGroups::get()
+        ]);
+    }
+
+    public function store(Request $request){
+        $this->grant('content-content-update');
+        $request->validate([
+            'fb_id' => 'required',
+            'group_id' => 'required'
+        ]);
+
+        $fbPost= $this->getFBPost($request->get('fb_id'));
+        if($fbPost && isset($fbPost->id)) {
+            $model = new NewsList();
+            $model->group_id = $request->get('group_id');
+            $model->title = $str = strtok($fbPost->message, "\n");
+            $model->date = \Carbon\Carbon::parse($fbPost->created_time)->toDateString();
+            $model->read_more_url = $fbPost->link;
+            $model->content = nl2br($fbPost->message);
+            $model->short_content = $fbPost->message;
+            $model->is_active = 1;
+            $model->save();
+            alert('Wpis został utworzony', 'success');
+            return redirect(route('backend.content.news.edit', [$model->id]));
+        }else{
+            alert('Niestety, post na FB nie został odnaleziony', 'danger');
+            return redirect(route('backend.content.news.create-fb'));
+        }
+    }
+
+    public function getFBPost($post_id){
+        $url = 'https://graph.facebook.com/v3.2/'.$post_id.'/?fields=id,created_time,message,link,attachments{media}&access_token='.\Config::get('fb.token');
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL,$url);
+        $result = curl_exec($ch);
+        curl_close($ch);
+        $obj = json_decode($result);
+        return $obj;
+    }
+
+
+    public function getFBFeed(){
+        $url = 'https://graph.facebook.com/v3.2/'.\Config::get('fb.fanpage_id').'/feed?fields=id,created_time,message,link,attachments{media}&access_token='.\Config::get('fb.token');
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL,$url);
+        $result = curl_exec($ch);
+        curl_close($ch);
+        $obj = json_decode($result);
+        return $obj;
+    }
+
     public function callback(){
         $helper = $this->fb->getRedirectLoginHelper();
         try {
