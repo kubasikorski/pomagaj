@@ -5,6 +5,8 @@ use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\Content\Entities\NewsGroups;
 use Modules\Content\Entities\NewsList;
+use Modules\FileManager\Entities\File;
+use Modules\FileManager\Entities\Dir;
 
 /**
  * Class ContentController
@@ -45,6 +47,21 @@ class FacebookController extends Controller
             $model->content = nl2br($fbPost->message);
             $model->short_content = $fbPost->message;
             $model->is_active = 1;
+
+            if(isset($fbPost->attachments->data[0]->media->image->src)){
+                $path = $fbPost->attachments->data[0]->media->image->src;
+                $contents = file_get_contents($path);
+                $name = substr($path, strrpos($path, '/') + 1);
+                \Storage::put($name, $contents);
+                exit;
+                $dir = Dir::where('name','FB')->first();
+                $file = new File();
+                $file->dir_id = $dir->id;
+                $file->upload($upload, $dir);
+
+
+            }
+
             $model->save();
             alert('Wpis został utworzony', 'success');
             return redirect(route('backend.content.news.edit', [$model->id]));
