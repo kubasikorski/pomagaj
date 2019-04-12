@@ -1,6 +1,7 @@
 <?php
 
 namespace Modules\Content\Http\Controllers\Backend;
+
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\Content\Entities\NewsGroups;
@@ -20,25 +21,27 @@ class FacebookController extends Controller
         $this->request = $request;
     }
 
-    public function create(){
+    public function create()
+    {
         $this->grant('content-content-update');
         $model = new NewsList();
         return view('content::backend.news.create-fb', [
             'model' => $model,
-            'facebook_feed'=>$this->getFBFeed(),
+            'facebook_feed' => $this->getFBFeed(),
             'groups' => NewsGroups::get()
         ]);
     }
 
-    public function store(Request $request){
+    public function store(Request $request)
+    {
         $this->grant('content-content-update');
         $request->validate([
             'fb_id' => 'required',
             'group_id' => 'required'
         ]);
 
-        $fbPost= $this->getFBPost($request->get('fb_id'));
-        if($fbPost && isset($fbPost->id)) {
+        $fbPost = $this->getFBPost($request->get('fb_id'));
+        if ($fbPost && isset($fbPost->id)) {
             $model = new NewsList();
             $model->group_id = $request->get('group_id');
             $model->title = $str = strtok($fbPost->message, "\n");
@@ -48,35 +51,45 @@ class FacebookController extends Controller
             $model->short_content = $fbPost->message;
             $model->is_active = 1;
 
-            if(isset($fbPost->attachments->data[0]->media->image->src)){
+
+            if (isset($fbPost->attachments->data[0]->media->image->src)) {
                 $path = $fbPost->attachments->data[0]->media->image->src;
-                $contents = file_get_contents($path);
-                $name = substr($path, strrpos($path, '/') + 1);
-                \Storage::put($name, $contents);
-                exit;
-                $dir = Dir::where('name','FB')->first();
+                $file_content = file_get_contents($path);
+                $name = $fbPost->id . '.jpg';
+                \Storage::disk('public_uploads')->put($name, $file_content);
+                $dir = Dir::where('name', 'FB')->first();
                 $file = new File();
                 $file->dir_id = $dir->id;
-                $file->upload($upload, $dir);
-
-
+                $file->hash = uniqid();
+                $file->file_name = $name;
+                $file->original_name = $name;
+                $file->mime_type = 'image/jpeg';
+                $file->extension = 'jpg';
+                $file->size = null;
+                $file->is_image = 1;
+                $file->image_width = $fbPost->attachments->data[0]->media->image->width;
+                $file->image_height = $fbPost->attachments->data[0]->media->image->height;
+                $file->save();
+                $model->file_id = $file->id;
             }
+
 
             $model->save();
             alert('Wpis został utworzony', 'success');
             return redirect(route('backend.content.news.edit', [$model->id]));
-        }else{
+        } else {
             alert('Niestety, post na FB nie został odnaleziony', 'danger');
             return redirect(route('backend.content.news.create-fb'));
         }
     }
 
-    public function getFBPost($post_id){
-        $url = 'https://graph.facebook.com/v3.2/'.$post_id.'/?fields=id,created_time,message,link,attachments{media}&access_token='.\Config::get('fb.token');
+    public function getFBPost($post_id)
+    {
+        $url = 'https://graph.facebook.com/v3.2/' . $post_id . '/?fields=id,created_time,message,link,attachments{media}&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_URL,$url);
+        curl_setopt($ch, CURLOPT_URL, $url);
         $result = curl_exec($ch);
         curl_close($ch);
         $obj = json_decode($result);
@@ -84,30 +97,32 @@ class FacebookController extends Controller
     }
 
 
-    public function getFBFeed(){
-        $url = 'https://graph.facebook.com/v3.2/'.\Config::get('fb.fanpage_id').'/feed?fields=id,created_time,message,link,attachments{media}&access_token='.\Config::get('fb.token');
+    public function getFBFeed()
+    {
+        $url = 'https://graph.facebook.com/v3.2/' . \Config::get('fb.fanpage_id') . '/feed?fields=id,created_time,message,link,attachments{media}&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_URL,$url);
+        curl_setopt($ch, CURLOPT_URL, $url);
         $result = curl_exec($ch);
         curl_close($ch);
         $obj = json_decode($result);
         return $obj;
     }
 
-    public function callback(){
+    public function callback()
+    {
         $helper = $this->fb->getRedirectLoginHelper();
         try {
-          $accessToken = $helper->getAccessToken();
-        } catch(Facebook\Exceptions\FacebookResponseException $e) {
-          // When Graph returns an error
-          echo 'Graph returned an error: ' . $e->getMessage();
-          exit;
-        } catch(Facebook\Exceptions\FacebookSDKException $e) {
-          // When validation fails or other local issues
-          echo 'Facebook SDK returned an error: ' . $e->getMessage();
-          exit;
+            $accessToken = $helper->getAccessToken();
+        } catch (Facebook\Exceptions\FacebookResponseException $e) {
+            // When Graph returns an error
+            echo 'Graph returned an error: ' . $e->getMessage();
+            exit;
+        } catch (Facebook\Exceptions\FacebookSDKException $e) {
+            // When validation fails or other local issues
+            echo 'Facebook SDK returned an error: ' . $e->getMessage();
+            exit;
         }
 
         if (isset($accessToken)) {
