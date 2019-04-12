@@ -8,6 +8,7 @@ use Modules\Content\Entities\NewsGroups;
 use Modules\Content\Entities\NewsList;
 use Modules\FileManager\Entities\File;
 use Modules\FileManager\Entities\Dir;
+use Rdev\MmsImage\Image;
 
 /**
  * Class ContentController
@@ -46,17 +47,27 @@ class FacebookController extends Controller
             $model->group_id = $request->get('group_id');
             $model->title = $str = strtok($fbPost->message, "\n");
             $model->date = \Carbon\Carbon::parse($fbPost->created_time)->toDateString();
-            $model->read_more_url = $fbPost->link;
+            //$model->read_more_url = $fbPost->link;
+            $model->read_more_url = '';
             $model->content = nl2br($fbPost->message);
-            $model->short_content = $fbPost->message;
+            $model->short_content = str_limit($fbPost->message, 100);
             $model->is_active = 1;
-
 
             if (isset($fbPost->attachments->data[0]->media->image->src)) {
                 $path = $fbPost->attachments->data[0]->media->image->src;
                 $file_content = file_get_contents($path);
                 $name = $fbPost->id . '.jpg';
                 \Storage::disk('public_uploads')->put($name, $file_content);
+
+                $image = new Image();
+                $image
+                    ->open(public_path() . '/uploads/' . $name)
+                    ->fit(360, 270, '#ffffff')
+                    ->save(public_path() . '/uploads/' . '/thumb_' . $name)
+                    ->width(400, null)
+                    ->save(public_path() . '/uploads/' . '/preview_' . $name);
+
+
                 $dir = Dir::where('name', 'FB')->first();
                 $file = new File();
                 $file->dir_id = $dir->id;
