@@ -9,6 +9,8 @@ use Modules\Content\Entities\NewsList;
 use Modules\FileManager\Entities\File;
 use Modules\FileManager\Entities\Dir;
 use Rdev\MmsImage\Image;
+use Modules\Content\Entities\Tree;
+use Modules\Content\Entities\Content;
 
 /**
  * Class ContentController
@@ -42,13 +44,13 @@ class FacebookController extends Controller
         ]);
 
         $fbPost = $this->getFBPost($request->get('fb_id'));
+//        dd($fbPost);
         if ($fbPost && isset($fbPost->id)) {
             $model = new NewsList();
             $model->group_id = $request->get('group_id');
             $model->title = $str = strtok($fbPost->message, "\n");
             $model->date = \Carbon\Carbon::parse($fbPost->created_time)->toDateString();
             //$model->read_more_url = $fbPost->link;
-            $model->read_more_url = '';
             $model->content = nl2br($fbPost->message);
             $model->short_content = str_limit($fbPost->message, 100);
             $model->is_active = 1;
@@ -84,8 +86,34 @@ class FacebookController extends Controller
                 $model->file_id = $file->id;
             }
 
-
             $model->save();
+
+            $tree = new Tree();
+            $tree->domain_id = 1;
+            $tree->locale_id = 1;
+            $tree->title = $model->title;
+            $tree->slug = str_slug($tree->title);
+            $tree->template = 'text_1_col';
+            $tree->is_active = 1;
+            $tree->is_visible = 1;
+            $tree->save();
+            $parent = Tree::where('id','7')->first();
+            $tree->appendToNode($parent)->save();
+
+            $model->read_more_url = config('app.protocol').'://'.session()->get('domain.domain').'/'.$tree->url->url;
+            $model->save();
+
+            $content = new Content();
+            $content->tree_id = $tree->id;
+            $content->space = 'center';
+            $content->type = 'html';
+            $content->title = null;
+            $content->content = $model->content;
+            $content->params = 'a:0:{}';
+            $content->is_active = 1;
+            $content->position = 1;
+            $content->save();
+
             alert('Wpis został utworzony', 'success');
             return redirect(route('backend.content.news.edit', [$model->id]));
         } else {
@@ -96,7 +124,7 @@ class FacebookController extends Controller
 
     public function getFBPost($post_id)
     {
-        $url = 'https://graph.facebook.com/v3.2/' . $post_id . '/?fields=id,created_time,message,link,attachments{media}&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/v3.2/' . $post_id . '/?fields=id,created_time,message,link,attachments&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
