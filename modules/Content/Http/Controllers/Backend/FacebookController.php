@@ -45,17 +45,18 @@ class FacebookController extends Controller
         ]);
 
         $fbPost = $this->getFBPost($request->get('fb_id'));
-//        dd($fbPost);
         if ($fbPost && isset($fbPost->id)) {
 
             $newsEntity = $this->createNewsEntity($request->get('group_id'), $fbPost);
             $treeEntity = $this->createTreeEntity($newsEntity);
             $textContent = $this->createTextContent($newsEntity, $treeEntity);
+
             $imageFiles = $this->makeGallery($fbPost);
             if (isset($imageFiles) && count($imageFiles) > 0) {
                 $galleryContent = $this->createGalleryContent($treeEntity, $imageFiles);
                 $newsCover = $this->createNewsCover($newsEntity, $imageFiles[0]);
             }
+            $videoContent = $this->createVideoContent($fbPost, $treeEntity);
 
             alert('Wpis został utworzony', 'success');
             return redirect(route('backend.content.news.edit', [$newsEntity->id]));
@@ -169,6 +170,25 @@ class FacebookController extends Controller
         return $tree;
     }
 
+    private function createVideoContent($fbPost, $treeEntity)
+    {
+        if (isset($fbPost->attachments) && is_array($fbPost->attachments->data)) {
+            foreach ($fbPost->attachments->data as $data) {
+                if($data->type == 'video_inline') {
+                    $content = new Content();
+                    $content->tree_id = $treeEntity->id;
+                    $content->space = 'center';
+                    $content->type = 'video';
+                    $content->content = $data->media->source;
+                    $content->params = 'a:2:{s:10:"proportion";s:5:"16by9";s:9:"video_tag";s:0:"";}';
+                    $content->is_active = 1;
+                    $content->position = 1;
+                    $content->save();
+                }
+            }
+        }
+    }
+
     private function createGalleryContent($treeEntity, $imageFiles)
     {
         $content = new Content();
@@ -186,10 +206,10 @@ class FacebookController extends Controller
             $content->files()->attach(
                 $image->id,
                 [
-                    'position'   => $key,
-                    'title'      => null,
+                    'position' => $key,
+                    'title' => null,
                     'link_title' => null,
-                    'link_url'   => null,
+                    'link_url' => null,
                 ]
             );
 

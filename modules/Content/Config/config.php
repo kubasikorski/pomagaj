@@ -33,7 +33,7 @@ return [
         ],
         'video'         => [
             'name'   => 'Film video',
-            'render' => false
+            'render' => true
         ],
 
         'component_contact_form' => [

@@ -15,13 +15,14 @@ class VideoController extends DefaultController
      */
     public static $params = [
         'proportion' => '16by9',
-        'video_tag'  => '',
+        'video_tag' => '',
     ];
 
     /**
      * @var string
      */
     public static $youtube_pattern = '%(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/ ]{11})%i';
+    public static $fb_pattern = '.*video.*.fbcdn.net.*';
 
     /**
      * @param Content $content
@@ -32,7 +33,7 @@ class VideoController extends DefaultController
         $content->form_data = [
             'proportion' => [
                 '16by9' => '16:9',
-                '4by3'  => '4:3',
+                '4by3' => '4:3',
             ]
         ];
 
@@ -47,7 +48,7 @@ class VideoController extends DefaultController
         return [
             'content' => [
                 'url',
-                'regex:'.self::$youtube_pattern,
+//                'regex:'.self::$youtube_pattern,
             ],
         ];
     }
@@ -59,7 +60,10 @@ class VideoController extends DefaultController
     public static function update(Content $content)
     {
         $params = $content->params;
-        $params['video_tag'] = self::getVideoTag(request()->get('content'));
+        $vt = self::getVideoTag(request()->get('content'));
+        if ($vt) {
+            $params['video_tag'] = self::getVideoTag(request()->get('content'));
+        }
         $content->params = $params;
 
         return $content;
@@ -72,7 +76,27 @@ class VideoController extends DefaultController
     public static function getVideoTag($link)
     {
         preg_match(self::$youtube_pattern, $link, $matches);
-
-        return $matches[1];
+        if ($matches) {
+            return $matches[1];
+        } else {
+            return null;
+        }
     }
+
+    public static function frontendRender(Content $content, $request)
+    {
+        $response = [];
+        $url = $content->content;
+        preg_match('/.*video.*.fbcdn.net.*/', $url, $fbv);
+        if(isset($fbv[0])){
+            $response['type']='fb';
+            return $response;
+        }
+        else{
+            $response['type']='yt';
+            return $response;
+        }
+        return null;
+    }
+
 }
