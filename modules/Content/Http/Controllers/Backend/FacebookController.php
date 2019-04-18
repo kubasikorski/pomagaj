@@ -46,73 +46,51 @@ class FacebookController extends Controller
         $fbPost = $this->getFBPost($request->get('fb_id'));
 //        dd($fbPost);
         if ($fbPost && isset($fbPost->id)) {
-            $model = new NewsList();
-            $model->group_id = $request->get('group_id');
-            $model->title = $str = strtok($fbPost->message, "\n");
-            $model->date = \Carbon\Carbon::parse($fbPost->created_time)->toDateString();
-            //$model->read_more_url = $fbPost->link;
-            $model->content = nl2br($fbPost->message);
-            $model->short_content = str_limit($fbPost->message, 100);
-            $model->is_active = 1;
 
-            if (isset($fbPost->attachments->data[0]->media->image->src)) {
-                $path = $fbPost->attachments->data[0]->media->image->src;
-                $file_content = file_get_contents($path);
-                $name = $fbPost->id . '.jpg';
-                \Storage::disk('public_uploads')->put($name, $file_content);
+            $newsEntity = $this->createNewsEntity($request->get('group_id'), $fbPost);
+            $treeEntity = $this->createTreeEntity($newsEntity);
+            $textContent = $this->createTextContent($newsEntity,$treeEntity);
 
-                $image = new Image();
-                $image
-                    ->open(public_path() . '/uploads/' . $name)
-                    ->fit(360, 270, '#ffffff')
-                    ->save(public_path() . '/uploads/' . '/thumb_' . $name)
-                    ->width(400, null)
-                    ->save(public_path() . '/uploads/' . '/preview_' . $name);
+//
+//
+//            if (isset($fbPost->attachments->data[0]->media->image->src)) {
+//                $path = $fbPost->attachments->data[0]->media->image->src;
+//                $file_content = file_get_contents($path);
+//                $name = $fbPost->id . '.jpg';
+//                \Storage::disk('public_uploads')->put($name, $file_content);
+//
+//                $image = new Image();
+//                $image
+//                    ->open(public_path() . '/uploads/' . $name)
+//                    ->fit(360, 270, '#ffffff')
+//                    ->save(public_path() . '/uploads/' . '/thumb_' . $name)
+//                    ->width(400, null)
+//                    ->save(public_path() . '/uploads/' . '/preview_' . $name);
+//
+//
+//                $dir = Dir::where('name', 'FB')->first();
+//                $file = new File();
+//                $file->dir_id = $dir->id;
+//                $file->hash = uniqid();
+//                $file->file_name = $name;
+//                $file->original_name = $name;
+//                $file->mime_type = 'image/jpeg';
+//                $file->extension = 'jpg';
+//                $file->size = null;
+//                $file->is_image = 1;
+//                $file->image_width = $fbPost->attachments->data[0]->media->image->width;
+//                $file->image_height = $fbPost->attachments->data[0]->media->image->height;
+//                $file->save();
+//                $model->file_id = $file->id;
+//            }
+//
 
+//
 
-                $dir = Dir::where('name', 'FB')->first();
-                $file = new File();
-                $file->dir_id = $dir->id;
-                $file->hash = uniqid();
-                $file->file_name = $name;
-                $file->original_name = $name;
-                $file->mime_type = 'image/jpeg';
-                $file->extension = 'jpg';
-                $file->size = null;
-                $file->is_image = 1;
-                $file->image_width = $fbPost->attachments->data[0]->media->image->width;
-                $file->image_height = $fbPost->attachments->data[0]->media->image->height;
-                $file->save();
-                $model->file_id = $file->id;
-            }
+//
 
-            $model->save();
+//
 
-            $tree = new Tree();
-            $tree->domain_id = 1;
-            $tree->locale_id = 1;
-            $tree->title = $model->title;
-            $tree->slug = str_slug($tree->title);
-            $tree->template = 'text_1_col';
-            $tree->is_active = 1;
-            $tree->is_visible = 1;
-            $tree->save();
-            $parent = Tree::where('id','7')->first();
-            $tree->appendToNode($parent)->save();
-
-            $model->read_more_url = config('app.protocol').'://'.session()->get('domain.domain').'/'.$tree->url->url;
-            $model->save();
-
-            $content = new Content();
-            $content->tree_id = $tree->id;
-            $content->space = 'center';
-            $content->type = 'html';
-            $content->title = null;
-            $content->content = $model->content;
-            $content->params = 'a:0:{}';
-            $content->is_active = 1;
-            $content->position = 1;
-            $content->save();
 
             alert('Wpis został utworzony', 'success');
             return redirect(route('backend.content.news.edit', [$model->id]));
@@ -120,6 +98,53 @@ class FacebookController extends Controller
             alert('Niestety, post na FB nie został odnaleziony', 'danger');
             return redirect(route('backend.content.news.create-fb'));
         }
+    }
+
+    private function createNewsEntity($group_id, $fbPost)
+    {
+        $model = new NewsList();
+        $model->group_id = $group_id;
+        $model->title = $str = strtok($fbPost->message, "\n");
+        $model->date = \Carbon\Carbon::parse($fbPost->created_time)->toDateString();
+        $model->content = nl2br($fbPost->message);
+        $model->short_content = str_limit($fbPost->message, 100);
+        $model->is_active = 1;
+        $model->save();
+        return $model;
+    }
+
+    private function createTreeEntity($newsEntity){
+        $tree = new Tree();
+        $tree->domain_id = 1;
+        $tree->locale_id = 1;
+        $tree->title = $newsEntity->title;
+        $tree->slug = str_slug($tree->title);
+        $tree->template = 'text_1_col';
+        $tree->is_active = 1;
+        $tree->is_visible = 1;
+        $tree->save();
+        $parent = Tree::where('id', '7')->first();
+        $tree->appendToNode($parent)->save();
+        //
+        if($tree->url->url) {
+            $newsEntity->read_more_url = config('app.protocol') . '://' . session()->get('domain.domain') . '/' . $tree->url->url;
+            $newsEntity->save();
+        }
+        return $tree;
+    }
+
+    private function createTextContent($newsEntity,$treeEntity){
+        $content = new Content();
+        $content->tree_id = $treeEntity->id;
+        $content->space = 'center';
+        $content->type = 'html';
+        $content->title = null;
+        $content->content = $newsEntity->content;
+        $content->params = 'a:0:{}';
+        $content->is_active = 1;
+        $content->position = 1;
+        $content->save();
+        return $content;
     }
 
     public function getFBPost($post_id)
