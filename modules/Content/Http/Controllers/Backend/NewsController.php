@@ -66,7 +66,6 @@ class NewsController extends Controller
         $model = new NewsList();
         return view('content::backend.news.create', [
             'model' => $model,
-            'facebook_feed'=>$this->getFBFeed(),
             'groups' => NewsGroups::get()
         ]);
     }
