@@ -85,7 +85,8 @@ class FacebookController extends Controller
                         if (isset($subdata->media->image->src)) {
                             $images = $this->getFBImage($subdata->target->id);
                             if (isset($images->images) && isset($images->images[0])) {
-                                array_push($photos, $images->images[0]->source);
+                                $images->images[0]->src = $images->images[0]->source;
+                                array_push($photos, $images->images[0]);
                             } else {
                                 array_push($photos, $subdata->media->image);
                             }
