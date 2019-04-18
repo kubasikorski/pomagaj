@@ -45,6 +45,7 @@ class FacebookController extends Controller
         ]);
 
         $fbPost = $this->getFBPost($request->get('fb_id'));
+        dd($fbPost);
         if ($fbPost && isset($fbPost->id)) {
 
             $newsEntity = $this->createNewsEntity($request->get('group_id'), $fbPost);
@@ -191,30 +192,34 @@ class FacebookController extends Controller
 
     private function createGalleryContent($treeEntity, $imageFiles)
     {
-        $content = new Content();
-        $content->tree_id = $treeEntity->id;
-        $content->space = 'center';
-        $content->type = 'gallery';
-        $content->title = null;
-        $content->params = 'a:4:{s:6:"col_xs";s:1:"6";s:6:"col_sm";s:1:"6";s:6:"col_md";s:1:"6";s:6:"col_lg";s:1:"2";}';
-        $content->is_active = 1;
-        $content->position = 1;
-        $content->save();
-        //
-        foreach ($imageFiles as $key => $image) {
+        if(count($imageFiles)>1) {
+            $content = new Content();
+            $content->tree_id = $treeEntity->id;
+            $content->space = 'center';
+            $content->type = 'gallery';
+            $content->title = null;
+            $content->params = 'a:4:{s:6:"col_xs";s:1:"6";s:6:"col_sm";s:1:"6";s:6:"col_md";s:1:"6";s:6:"col_lg";s:1:"2";}';
+            $content->is_active = 1;
+            $content->position = 1;
+            $content->save();
+            //
+            foreach ($imageFiles as $key => $image) {
 
-            $content->files()->attach(
-                $image->id,
-                [
-                    'position' => $key,
-                    'title' => null,
-                    'link_title' => null,
-                    'link_url' => null,
-                ]
-            );
+                $content->files()->attach(
+                    $image->id,
+                    [
+                        'position' => $key,
+                        'title' => null,
+                        'link_title' => null,
+                        'link_url' => null,
+                    ]
+                );
 
+            }
+            return $content;
+        }else{
+            return null;
         }
-        return $content;
     }
 
     private function createNewsCover($newsEntity, $imageFile)
