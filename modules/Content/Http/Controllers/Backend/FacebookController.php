@@ -83,7 +83,13 @@ class FacebookController extends Controller
                 if (isset($data->subattachments) && is_array($data->subattachments->data)) {
                     foreach ($data->subattachments->data as $subdata) {
                         if (isset($subdata->media->image->src)) {
-                            array_push($photos, $subdata->media->image);
+                            $images = $this->getFBImage($subdata->target->id);
+                            if (isset($images->images) && isset($images->images[0])) {
+                                array_push($photos, $images->images[0]->source);
+                            } else {
+                                array_push($photos, $subdata->media->image);
+                            }
+
                         }
                     }
                 }
@@ -176,7 +182,7 @@ class FacebookController extends Controller
         if (isset($fbPost->attachments) && is_array($fbPost->attachments->data)) {
             foreach ($fbPost->attachments->data as $data) {
 
-                if($data->type == 'video_inline') {
+                if ($data->type == 'video_inline') {
                     $video = $this->getFBVideo($data->target->id);
                     $content = new Content();
                     $content->tree_id = $treeEntity->id;
@@ -195,7 +201,7 @@ class FacebookController extends Controller
 
     private function createGalleryContent($treeEntity, $imageFiles)
     {
-        if(count($imageFiles)>1) {
+        if (count($imageFiles) > 1) {
             $content = new Content();
             $content->tree_id = $treeEntity->id;
             $content->space = 'center';
@@ -220,7 +226,7 @@ class FacebookController extends Controller
 
             }
             return $content;
-        }else{
+        } else {
             return null;
         }
     }
@@ -272,6 +278,19 @@ class FacebookController extends Controller
         return $obj;
     }
 
+    public function getFBImage($imageid)
+    {
+        $url = 'https://graph.facebook.com/v3.2/' . $imageid . '/?fields=images&access_token=' . \Config::get('fb.token');
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        $result = curl_exec($ch);
+        curl_close($ch);
+        $obj = json_decode($result);
+        return $obj;
+    }
+
 
     public function getFBFeed()
     {
@@ -285,7 +304,6 @@ class FacebookController extends Controller
         $obj = json_decode($result);
         return $obj;
     }
-
 
 
     public function callback()
