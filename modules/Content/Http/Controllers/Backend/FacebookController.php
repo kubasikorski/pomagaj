@@ -180,6 +180,7 @@ class FacebookController extends Controller
                     $content->tree_id = $treeEntity->id;
                     $content->space = 'center';
                     $content->type = 'video';
+                    $content->title = $data->title;
                     $content->content = $data->media->source;
                     $content->params = 'a:2:{s:10:"proportion";s:5:"16by9";s:9:"video_tag";s:0:"";}';
                     $content->is_active = 1;
