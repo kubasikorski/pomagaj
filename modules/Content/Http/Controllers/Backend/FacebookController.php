@@ -11,6 +11,7 @@ use Modules\FileManager\Entities\Dir;
 use Rdev\MmsImage\Image;
 use Modules\Content\Entities\Tree;
 use Modules\Content\Entities\Content;
+use Modules\Content\Entities\ContentFiles;
 
 /**
  * Class ContentController
@@ -49,55 +50,89 @@ class FacebookController extends Controller
 
             $newsEntity = $this->createNewsEntity($request->get('group_id'), $fbPost);
             $treeEntity = $this->createTreeEntity($newsEntity);
-            $textContent = $this->createTextContent($newsEntity,$treeEntity);
-
-//
-//
-//            if (isset($fbPost->attachments->data[0]->media->image->src)) {
-//                $path = $fbPost->attachments->data[0]->media->image->src;
-//                $file_content = file_get_contents($path);
-//                $name = $fbPost->id . '.jpg';
-//                \Storage::disk('public_uploads')->put($name, $file_content);
-//
-//                $image = new Image();
-//                $image
-//                    ->open(public_path() . '/uploads/' . $name)
-//                    ->fit(360, 270, '#ffffff')
-//                    ->save(public_path() . '/uploads/' . '/thumb_' . $name)
-//                    ->width(400, null)
-//                    ->save(public_path() . '/uploads/' . '/preview_' . $name);
-//
-//
-//                $dir = Dir::where('name', 'FB')->first();
-//                $file = new File();
-//                $file->dir_id = $dir->id;
-//                $file->hash = uniqid();
-//                $file->file_name = $name;
-//                $file->original_name = $name;
-//                $file->mime_type = 'image/jpeg';
-//                $file->extension = 'jpg';
-//                $file->size = null;
-//                $file->is_image = 1;
-//                $file->image_width = $fbPost->attachments->data[0]->media->image->width;
-//                $file->image_height = $fbPost->attachments->data[0]->media->image->height;
-//                $file->save();
-//                $model->file_id = $file->id;
-//            }
-//
-
-//
-
-//
-
-//
-
+            $textContent = $this->createTextContent($newsEntity, $treeEntity);
+            $imageFiles = $this->makeGallery($fbPost);
+            if (isset($imageFiles) && count($imageFiles) > 0) {
+                $galleryContent = $this->createGalleryContent($treeEntity, $imageFiles);
+                $newsCover = $this->createNewsCover($newsEntity, $imageFiles[0]);
+            }
 
             alert('Wpis został utworzony', 'success');
-            return redirect(route('backend.content.news.edit', [$model->id]));
+            return redirect(route('backend.content.news.edit', [$newsEntity->id]));
         } else {
             alert('Niestety, post na FB nie został odnaleziony', 'danger');
             return redirect(route('backend.content.news.create-fb'));
         }
+    }
+
+    private function makeGallery($fbPost)
+    {
+        $photos = [];
+        if (isset($fbPost->attachments) && is_array($fbPost->attachments->data)) {
+            foreach ($fbPost->attachments->data as $data) {
+                if (isset($data->media->image->src)) {
+                    array_push($photos, $data->media->image);
+                }
+            }
+        }
+        //
+        if (is_array($fbPost->attachments->data)) {
+            foreach ($fbPost->attachments->data as $data) {
+                if (isset($data->subattachments) && is_array($data->subattachments->data)) {
+                    foreach ($data->subattachments->data as $subdata) {
+                        if (isset($subdata->media->image->src)) {
+                            array_push($photos, $subdata->media->image);
+                        }
+                    }
+                }
+            }
+        }
+        if (is_array($photos) && count($photos) > 0) {
+            $imagefiles = [];
+            $dir = $this->createFMDir($fbPost);
+            foreach ($photos as $key => $photo) {
+                $file_content = file_get_contents($photo->src);
+                $name = $fbPost->id . '_' . $key . '_' . '.jpg';
+                \Storage::disk('public_uploads')->put($name, $file_content);
+                $image = new Image();
+                $image
+                    ->open(public_path() . '/uploads/' . $name)
+                    ->fit(360, 270, '#ffffff')
+                    ->save(public_path() . '/uploads/' . '/thumb_' . $name)
+                    ->width(400, null)
+                    ->save(public_path() . '/uploads/' . '/preview_' . $name);
+                $imagefile = $this->createFMFile($dir, $name, $photo);
+                array_push($imagefiles, $imagefile);
+            }
+        }
+        return $imagefiles;
+    }
+
+    private function createFMFile($dir, $name, $photo)
+    {
+        $file = new File();
+        $file->dir_id = $dir->id;
+        $file->hash = uniqid();
+        $file->file_name = $name;
+        $file->original_name = $name;
+        $file->mime_type = 'image/jpeg';
+        $file->extension = 'jpg';
+        $file->size = null;
+        $file->is_image = 1;
+        $file->image_width = $photo->width;
+        $file->image_height = $photo->height;
+        $file->save();
+        return $file;
+    }
+
+    private function createFMDir($fbPost)
+    {
+        $parent_dir = Dir::where('name', 'FB')->first();
+        $dir = new Dir();
+        $dir->name = $fbPost->id;
+        $dir->save();
+        $dir->appendToNode($parent_dir)->save();
+        return $dir;
     }
 
     private function createNewsEntity($group_id, $fbPost)
@@ -113,7 +148,8 @@ class FacebookController extends Controller
         return $model;
     }
 
-    private function createTreeEntity($newsEntity){
+    private function createTreeEntity($newsEntity)
+    {
         $tree = new Tree();
         $tree->domain_id = 1;
         $tree->locale_id = 1;
@@ -126,14 +162,49 @@ class FacebookController extends Controller
         $parent = Tree::where('id', '7')->first();
         $tree->appendToNode($parent)->save();
         //
-        if($tree->url->url) {
+        if ($tree->url->url) {
             $newsEntity->read_more_url = config('app.protocol') . '://' . session()->get('domain.domain') . '/' . $tree->url->url;
             $newsEntity->save();
         }
         return $tree;
     }
 
-    private function createTextContent($newsEntity,$treeEntity){
+    private function createGalleryContent($treeEntity, $imageFiles)
+    {
+        $content = new Content();
+        $content->tree_id = $treeEntity->id;
+        $content->space = 'center';
+        $content->type = 'gallery';
+        $content->title = null;
+        $content->params = 'a:4:{s:6:"col_xs";s:1:"6";s:6:"col_sm";s:1:"6";s:6:"col_md";s:1:"6";s:6:"col_lg";s:1:"2";}';
+        $content->is_active = 1;
+        $content->position = 1;
+        $content->save();
+        //
+        foreach ($imageFiles as $key => $image) {
+
+            $content->files()->attach(
+                $image->id,
+                [
+                    'position'   => $key,
+                    'title'      => null,
+                    'link_title' => null,
+                    'link_url'   => null,
+                ]
+            );
+
+        }
+        return $content;
+    }
+
+    private function createNewsCover($newsEntity, $imageFile)
+    {
+        $newsEntity->file_id = $imageFile->id;
+        $newsEntity->save();
+    }
+
+    private function createTextContent($newsEntity, $treeEntity)
+    {
         $content = new Content();
         $content->tree_id = $treeEntity->id;
         $content->space = 'center';

@@ -8,7 +8,7 @@
 @endsection
 
 @section('content')
-    <form action="{{ route('backend.content.news.store-fb', $model->id) }}" method="post">
+    <form action="{{ route('backend.content.news.store-fb') }}" method="post">
         {{ csrf_field() }}
         {{ method_field('post') }}
         <div class="panel panel-mms">
