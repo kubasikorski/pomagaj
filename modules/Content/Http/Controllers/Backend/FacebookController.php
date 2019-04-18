@@ -45,7 +45,7 @@ class FacebookController extends Controller
         ]);
 
         $fbPost = $this->getFBPost($request->get('fb_id'));
-        dd($fbPost);
+        //dd($fbPost);
         if ($fbPost && isset($fbPost->id)) {
 
             $newsEntity = $this->createNewsEntity($request->get('group_id'), $fbPost);
@@ -175,13 +175,15 @@ class FacebookController extends Controller
     {
         if (isset($fbPost->attachments) && is_array($fbPost->attachments->data)) {
             foreach ($fbPost->attachments->data as $data) {
+
                 if($data->type == 'video_inline') {
+                    $video = $this->getFBVideo($data->target->id);
                     $content = new Content();
                     $content->tree_id = $treeEntity->id;
                     $content->space = 'center';
                     $content->type = 'video';
                     $content->title = $data->title;
-                    $content->content = $data->media->source;
+                    $content->content = $video->source;
                     $content->params = 'a:2:{s:10:"proportion";s:5:"16by9";s:9:"video_tag";s:0:"";}';
                     $content->is_active = 1;
                     $content->position = 1;
@@ -257,6 +259,19 @@ class FacebookController extends Controller
         return $obj;
     }
 
+    public function getFBVideo($videoid)
+    {
+        $url = 'https://graph.facebook.com/v3.2/' . $videoid . '/?fields=source&access_token=' . \Config::get('fb.token');
+        $ch = curl_init();
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_URL, $url);
+        $result = curl_exec($ch);
+        curl_close($ch);
+        $obj = json_decode($result);
+        return $obj;
+    }
+
 
     public function getFBFeed()
     {
@@ -270,6 +285,8 @@ class FacebookController extends Controller
         $obj = json_decode($result);
         return $obj;
     }
+
+
 
     public function callback()
     {

@@ -87,7 +87,7 @@ class VideoController extends DefaultController
     {
         $response = [];
         $url = $content->content;
-        preg_match('/.*video.*.fbcdn.net.*/', $url, $fbv);
+        preg_match('/.*.fbcdn.net.*/', $url, $fbv);
         if(isset($fbv[0])){
             $response['type']='fb';
             return $response;
