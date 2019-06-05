@@ -148,7 +148,7 @@ class FacebookController extends Controller
     {
         $model = new NewsList();
         $model->group_id = $group_id;
-        $model->title = $str = strtok($fbPost->message, "\n");
+        $model->title = strtok(str_limit($fbPost->message,100), "\n");
         $model->date = \Carbon\Carbon::parse($fbPost->created_time)->toDateString();
         $model->content = nl2br($fbPost->message);
         $model->short_content = str_limit($fbPost->message, 100);
