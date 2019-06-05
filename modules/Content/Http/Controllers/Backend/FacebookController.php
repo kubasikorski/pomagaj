@@ -166,7 +166,7 @@ class FacebookController extends Controller
         $tree->slug = str_slug($tree->title);
         $tree->template = 'text_1_col';
         $tree->is_active = 1;
-        $tree->is_visible = 1;
+        $tree->is_visible = 0;
         $tree->save();
         $parent = Tree::where('id', '7')->first();
         $tree->appendToNode($parent)->save();
@@ -202,7 +202,7 @@ class FacebookController extends Controller
 
     private function createGalleryContent($treeEntity, $imageFiles)
     {
-        if (count($imageFiles) > 1) {
+        if (count($imageFiles) > 0) {
             $content = new Content();
             $content->tree_id = $treeEntity->id;
             $content->space = 'center';
