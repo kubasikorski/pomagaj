@@ -23,7 +23,8 @@ class Transactions extends Model
      */
     protected $fillable = [
         'id',
-        'dowod_ksiegowy'
+        'dowod_ksiegowy',
+        'data_operacji'
     ];
 
     public function kid()
