@@ -4,6 +4,7 @@ namespace Modules\CRM\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * Class Kids
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Kids extends Model
 {
     //use SoftDeletes;
+    use LogsActivity;
 
     /**
      * @var string
@@ -43,6 +45,8 @@ class Kids extends Model
         'diagnosis_of_the_disease'
     ];
 
+    protected static $logAttributes = ['*'];
+
     /**
      * @var array
      */
@@ -52,20 +56,20 @@ class Kids extends Model
     ];
 
     public static $fields = [
-        'birth_date'=>'Data urodzenia',
-        'join_date'=>'Data dołączenia',
-        'contract_expiration_date'=>'Data zakończenia umowy',
-        'email'=>'E-mail',
-        'phone'=>'Telefon',
-        'address'=>'Adres',
-        'correspondence_address'=>'Adres korespondencyjny',
-        'comment'=>'Uwagi',
-        'legal_guardian_name'=>'Imię i nazwisko opiekuna 1',
-        'legal_guardian_phone'=>'Telefon opiekuna 1',
-        'legal_guardian_name2'=>'Imię i nazwisko opiekuna 2',
-        'legal_guardian_phone2'=>'Telefon opiekuna 2',
-        'accountant_number'=>'Numer księgowy',
-        'diagnosis_of_the_disease'=>'Rozpoznanie choroby'
+        'birth_date' => 'Data urodzenia',
+        'join_date' => 'Data dołączenia',
+        'contract_expiration_date' => 'Data zakończenia umowy',
+        'email' => 'E-mail',
+        'phone' => 'Telefon',
+        'address' => 'Adres',
+        'correspondence_address' => 'Adres korespondencyjny',
+        'comment' => 'Uwagi',
+        'legal_guardian_name' => 'Imię i nazwisko opiekuna 1',
+        'legal_guardian_phone' => 'Telefon opiekuna 1',
+        'legal_guardian_name2' => 'Imię i nazwisko opiekuna 2',
+        'legal_guardian_phone2' => 'Telefon opiekuna 2',
+        'accountant_number' => 'Numer księgowy',
+        'diagnosis_of_the_disease' => 'Rozpoznanie choroby'
     ];
 
     /**
@@ -93,7 +97,7 @@ class Kids extends Model
 
     public function getValidCertificateAttribute()
     {
-        return \Modules\CRM\Entities\KidsCertificates::where('kid_id',$this->id)->whereDate('end_date','>=',\Carbon\Carbon::now()->toDateString())->first();
+        return \Modules\CRM\Entities\KidsCertificates::where('kid_id', $this->id)->whereDate('end_date', '>=', \Carbon\Carbon::now()->toDateString())->first();
     }
 
     public function certificates()
@@ -108,7 +112,7 @@ class Kids extends Model
 
     public function transactions()
     {
-        return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id')->orderBy('data_operacji','DESC');
+        return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id')->orderBy('data_operacji', 'DESC');
     }
 
     public function getBalanceAttribute()
@@ -125,7 +129,6 @@ class Kids extends Model
         }
         return number_format($balance, 2, '.', '');
     }
-
 
 
 }

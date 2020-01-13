@@ -6,6 +6,7 @@ use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\CRM\Entities\Kids;
 use App\User;
+use Spatie\Activitylog\Models\Activity;
 
 /**
  * Class UserController.
@@ -19,8 +20,10 @@ class KidsController extends Controller
     public function index()
     {
         $this->grant('crm-kids-index');
+        $model = Kids::get();
+        activity()->log('kids index');
         return view('crm::backend.kids.index', [
-            'list' => Kids::get(),
+            'list' => $model,
         ]);
     }
 
@@ -98,7 +101,6 @@ class KidsController extends Controller
     public function edit($id)
     {
         $this->grant('crm-kids-update');
-
         /** @var Kids $model */
         $model = Kids::findOrFail($id);
         return view('crm::backend.kids.edit', [
@@ -109,9 +111,9 @@ class KidsController extends Controller
     public function show($id)
     {
         $this->grant('crm-kids-index');
-
         /** @var Kids $model */
         $model = Kids::findOrFail($id);
+        activity()->performedOn($model)->log('kid show');
         return view('crm::backend.kids.show', [
             'model' => $model,
         ]);

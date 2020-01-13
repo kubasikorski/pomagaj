@@ -4,6 +4,7 @@ namespace Modules\CRM\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 /**
  * Class KidsCertificates
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class KidsCertificates extends Model
 {
     //use SoftDeletes;
-
+    use LogsActivity;
     /**
      * @var string
      */
@@ -29,7 +30,7 @@ class KidsCertificates extends Model
         'end_date',
         'kid_id',
     ];
-
+    protected static $logAttributes = ['*'];
 
     public function kid()
     {
