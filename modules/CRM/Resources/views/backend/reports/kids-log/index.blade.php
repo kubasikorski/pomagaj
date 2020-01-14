@@ -42,6 +42,7 @@
                     <tr>
                         <th>@gt('Data')</th>
                         <th>@gt('Użytkownik')</th>
+                        <th>@gt('Model')</th>
                         <th>@gt('Dziecko')</th>
                         <th>@gt('Akcja')</th>
                         <th>@gt('Zmiany')</th>
@@ -52,6 +53,7 @@
                         <tr>
                             <td>{{$v->created_at}}</td>
                             <td>{{$v->causer->username}}</td>
+                            <td>{{$v->subject_type}}</td>
                             <td>@if($v->subject)<a href="{{ route('backend.crm.kids.show', $v->subject->id) }}">{{$v->subject->surname}} {{$v->subject->name}}</a>@endif</td>
                             <td>{{$v->description}}</td>
                             <td><a href="{{route('backend.crm.reports.kids-log.index',$key)}}">Pokaż listę zmian</a></td>
