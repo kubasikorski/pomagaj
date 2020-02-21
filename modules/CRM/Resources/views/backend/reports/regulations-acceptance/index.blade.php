@@ -2,7 +2,10 @@
 
 @section('title', gt('Akceptacje regulaminu'))
 @section('buttons')
-
+    @if(isset($list) && !is_null($list))
+        <a href="{{ route('backend.crm.reports.regulations-acceptance.xls') }}" class="btn btn-primary"><i
+                    class="fa fa-file-excel-o"></i> Eksport do XLS</a>
+    @endif
 @endsection
 
 @section('content')

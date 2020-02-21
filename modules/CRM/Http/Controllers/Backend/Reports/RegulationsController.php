@@ -24,7 +24,17 @@ class RegulationsController extends Controller
 
     private function getList()
     {
-        return Kids::get();
+        return Kids::get(['name','surname','regulations_accept_date','statement_date']);
+    }
+
+    public function xlsExport(Request $request)
+    {
+        $array = $this->getList();
+        \Excel::create('akceptacje-regulaminu', function ($excel) use ($array) {
+            $excel->sheet('Arkusz1', function ($sheet) use ($array) {
+                $sheet->fromArray($array);
+            });
+        })->export('xls');
     }
 
 
