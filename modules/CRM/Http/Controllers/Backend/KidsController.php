@@ -84,6 +84,9 @@ class KidsController extends Controller
         $user->password = bcrypt($password);
         $user->password_expiration_date = \Carbon\Carbon::now()->addMonth();
         $user->save();
+
+
+
         return ['login' => $user->login, 'password' => $password, 'id' => $user->id];
     }
 
@@ -175,6 +178,9 @@ class KidsController extends Controller
             ]);
             alert('Wpis został zaktualizowany', 'success');
         }
+
+        $model->statement_date = $request->get('statement_date');
+        $model->save();
 
         return redirect(route('backend.crm.kids.edit', $model->id));
     }

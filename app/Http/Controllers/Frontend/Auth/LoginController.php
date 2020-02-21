@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Modules\Content\Http\Controllers\Frontend\TreeController;
 use Modules\Content\Http\Controllers\Frontend\SidebarController;
+
 /**
  * Class LoginController
  * @package App\Http\Controllers\Backend\Auth
@@ -66,14 +67,44 @@ class LoginController extends Controller
 
     protected function authenticated(Request $request, $user)
     {
+
+        $expiredPassword = $this->expiredPassword($user);
+        if ($expiredPassword) {
+            return $expiredPassword;
+        }
+
+        $newRulesRedirect = $this->newRulesRedirect($user);
+        if ($newRulesRedirect) {
+            return $newRulesRedirect;
+        }
+
+
+        //return redirect()->intended($this->redirectPath());
+        return redirect(route('frontend.parent-area.index', ['pl']));
+    }
+
+    public function newRulesRedirect($user)
+    {
+        $date = '2020-02-01';
+        $now = \Carbon\Carbon::now();
+        //
+        $newRulesDate = \Carbon\Carbon::parse($date.' 00:00:00');
+        $diffInDays = $now->diffInHours($newRulesDate,false);
+        if ($diffInDays < 0 && !$user->kid->HasAcceptedRegulations) {
+            return redirect(route('frontend.parent-area.new-regulations', ['pl']))->with('status', 'Zapoznaj się z zapisami nowego regulaminu');
+        }
+    }
+
+    public function expiredPassword($user)
+    {
         $now = \Carbon\Carbon::now();
         $diffInDays = $now->diffInHours(\Carbon\Carbon::parse($user->password_expiration_date . ' 23:59:59'), false);
         if ($diffInDays < 0) {
             auth()->logout();
             return redirect(route('frontend.password.request', ['pl']))->with('status', 'Twoje hasło utraciło ważność, użyj opcji resetowania hasła');
+        } else {
+            return false;
         }
-        //return redirect()->intended($this->redirectPath());
-        return redirect(route('frontend.parent-area.index',['pl']));
     }
 
     /**
@@ -84,7 +115,7 @@ class LoginController extends Controller
         $node = TreeController::getNode(27);
         $breadcrumbs = TreeController::getBreadcrumbs($node);
         $SidebarController = new SidebarController();
-        return self::display('frontend.auth.login',[
+        return self::display('frontend.auth.login', [
             'node' => $node,
             'breadcrumbs' => $breadcrumbs,
             'content' => TreeController::getContent($node, null),

@@ -27,3 +27,11 @@
     <label for="rodo_accept_date">@gt('Data akceptacji RODO')</label>
     <input type="text" disabled name="rodo_accept_date" value="{{ $model->user->rodo_accept_date }}"  class="form-control "/>
 </div>
+<div class="form-group">
+    <label for="rodo_accept_date">@gt('Data akceptacji regulaminu')</label>
+    <input type="text" disabled name="regulations_accept_date" value="{{ $model->regulations_accept_date }}"  class="form-control "/>
+</div>
+<div class="form-group">
+    <label for="rodo_accept_date">@gt('Data przesłania oświadczenia')</label>
+    <input type="text" name="statement_date" value="{{ $model->statement_date }}"  class="form-control datepicker"/>
+</div>

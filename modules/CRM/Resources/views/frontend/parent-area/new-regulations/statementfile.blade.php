@@ -1,0 +1,1 @@
+<img src="https://admin.pomagaj.org.pl/uploads/oswiadczenie.png" class="img-fluid">

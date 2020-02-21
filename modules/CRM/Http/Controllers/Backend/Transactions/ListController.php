@@ -30,9 +30,15 @@ class ListController extends Controller
             $list = null;
         }
         $kids = Kids::orderBy('surname', 'ASC')->get(['id', 'name', 'surname']);
+        if (isset($filter['kid_id'])) {
+            $aboutKid = Kids::whereId($filter['kid_id'])->first();
+        } else {
+            $aboutKid = null;
+        }
         return view('crm::backend.transactions.list.index', [
             'list' => $list,
             'kids' => $kids,
+            'aboutKid' => $aboutKid,
             'filter' => $filter,
             'balance' => $balance
         ]);
@@ -97,6 +103,7 @@ class ListController extends Controller
             $query->where('wyplata', '<=', $filter['wyplata_do']);
         }
     }
+
     public function filterSet(Request $request)
     {
         $filter = [];

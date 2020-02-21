@@ -12,6 +12,11 @@ Route::group([
         Route::get('rodo-acceptation/submit', 'Modules\CRM\Http\Controllers\Frontend\KidController@rodoSubmit')->name('rodo-submit');
         Route::get('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterReset')->name('transactions.filter');
         Route::post('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterSet')->name('transactions.filter');
+
+        Route::get('new-regulations', 'Modules\CRM\Http\Controllers\Frontend\NewRegulationsController@showRegulations')->name('new-regulations');
+        Route::get('new-regulations/accept', 'Modules\CRM\Http\Controllers\Frontend\NewRegulationsController@acceptRegulations')->name('new-regulations-accept');
+        Route::get('statement', 'Modules\CRM\Http\Controllers\Frontend\NewRegulationsController@showStatement')->name('new-regulations-statement');
+
     });
 });
 
@@ -64,6 +69,8 @@ Route::group([
 
     Route::get('reports/rodo-acceptance/index', 'Reports\RODOController@index')->name('reports.rodo-acceptance.index');
     Route::get('reports/rodo-acceptance/xls', 'Reports\RODOController@xlsExport')->name('reports.rodo-acceptance.xls');
+
+    Route::get('reports/regulations-acceptance/index', 'Reports\RegulationsController@index')->name('reports.regulations-acceptance.index');
 
     Route::get('reports/kids-log/index/{logid?}', 'Reports\KidsLogController@index')->name('reports.kids-log.index');
 });

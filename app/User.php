@@ -41,4 +41,10 @@ class User extends Authenticatable
     {
         $this->notify(new FrontendResetPasswordNotification($token, 'frontend.password.reset.token'));
     }
+
+    public function kid()
+    {
+        return $this->belongsTo('Modules\CRM\Entities\Kids', 'kid_id', 'id');
+    }
+
 }
