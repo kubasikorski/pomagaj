@@ -3,5 +3,6 @@
     <li class="link"><a class="@if($active == 'index')active @endif" href="{{route('frontend.parent-area.index',['pl'])}}">Informacje o dziecku</a></li>
     <li class="link"><a class="@if($active == 'transactions')active @endif" href="{{route('frontend.parent-area.transactions',['pl'])}}">Saldo i transakcje</a></li>
     <li class="link"><a class="@if($active == 'opinions')active @endif" href="{{route('frontend.parent-area.opinions',['pl'])}}">@if(!$kid->validCertificate)<i class="fa fa-warning"></i> @endif Orzeczenia</a></li>
+    <li class="link"><a class="@if($active == 'elearning')active @endif" href="{{route('frontend.parent-area.elearning.index',['pl'])}}">E-learning</a></li>
     <li class="link"><a class="@if($active == 'logout')active @endif" href="{{route('frontend.logout',['pl'])}}">Wyloguj się</a></li>
 </ul>

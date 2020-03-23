@@ -12,6 +12,8 @@ Route::group([
         Route::get('rodo-acceptation/submit', 'Modules\CRM\Http\Controllers\Frontend\KidController@rodoSubmit')->name('rodo-submit');
         Route::get('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterReset')->name('transactions.filter');
         Route::post('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterSet')->name('transactions.filter');
+        Route::get('elearning', 'Modules\CRM\Http\Controllers\Frontend\ElearningController@index')->name('elearning.index');
+        Route::get('elearning/node/{node}', 'Modules\CRM\Http\Controllers\Frontend\ElearningController@getNode')->name('elearning.getNode');
     });
 });
 
