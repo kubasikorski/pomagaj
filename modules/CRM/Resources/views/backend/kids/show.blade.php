@@ -50,6 +50,20 @@
                     @include('crm::backend.kids._certificates',['view'=>'show'])
                 </div>
             </div>
+
+            <div class="panel panel-mms">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Regulamin')</h3>
+                </div>
+                <div class="panel-body">
+                    <dl class="dl-horizontal">
+                        <dt>Data akceptacji regulaminu</dt>
+                        <dd>{{$model->regulations_accept_date}}</dd>
+                        <dt>Data wpływu oświadczenia</dt>
+                        <dd>{{$model->statement_date}}</dd>
+                    </dl>
+                </div>
+            </div>
         </div>
     </div>
 

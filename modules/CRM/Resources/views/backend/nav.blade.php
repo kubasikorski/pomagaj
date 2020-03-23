@@ -46,6 +46,10 @@
             @endgrant
             @grant('crm-reports-kidsbalance')
             <li{!! is_active_url('crm/reports/rodo-acceptance') !!}><a href="{{ route('backend.crm.reports.rodo-acceptance.index') }}">@gt('Akceptacje RODO')</a></li>
+            <li{!! is_active_url('crm/reports/regulations-acceptance') !!}><a href="{{ route('backend.crm.reports.regulations-acceptance.index') }}">@gt('Akceptacje regulaminu')</a></li>
+            @endgrant
+            @grant('crm-reports-kids-log')
+            <li{!! is_active_url('crm/reports/kids-log') !!}><a href="{{ route('backend.crm.reports.kids-log.index') }}">@gt('Historia zmian')</a></li>
             @endgrant
         </ul>
     </li>

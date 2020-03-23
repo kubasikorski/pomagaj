@@ -7,6 +7,7 @@ Route::group([
     Route::middleware(['auth:frontend'])->group(function () {
         Route::get('index', 'Modules\CRM\Http\Controllers\Frontend\KidController@index')->name('index');
         Route::get('transactions', 'Modules\CRM\Http\Controllers\Frontend\KidController@transactions')->name('transactions');
+        Route::get('documents', 'Modules\CRM\Http\Controllers\Frontend\KidController@documents')->name('documents');
         Route::get('opinions', 'Modules\CRM\Http\Controllers\Frontend\KidController@opinions')->name('opinions');
         Route::get('rodo-acceptation', 'Modules\CRM\Http\Controllers\Frontend\KidController@rodoAcceptation')->name('rodo-acceptation');
         Route::get('rodo-acceptation/submit', 'Modules\CRM\Http\Controllers\Frontend\KidController@rodoSubmit')->name('rodo-submit');
@@ -14,6 +15,11 @@ Route::group([
         Route::post('transactions.filter', 'Modules\CRM\Http\Controllers\Frontend\KidController@filterSet')->name('transactions.filter');
         Route::get('elearning', 'Modules\CRM\Http\Controllers\Frontend\ElearningController@index')->name('elearning.index');
         Route::get('elearning/node/{node}', 'Modules\CRM\Http\Controllers\Frontend\ElearningController@getNode')->name('elearning.getNode');
+
+        Route::get('new-regulations', 'Modules\CRM\Http\Controllers\Frontend\NewRegulationsController@showRegulations')->name('new-regulations');
+        Route::get('new-regulations/accept', 'Modules\CRM\Http\Controllers\Frontend\NewRegulationsController@acceptRegulations')->name('new-regulations-accept');
+        Route::get('statement', 'Modules\CRM\Http\Controllers\Frontend\NewRegulationsController@showStatement')->name('new-regulations-statement');
+
     });
 });
 
@@ -66,4 +72,9 @@ Route::group([
 
     Route::get('reports/rodo-acceptance/index', 'Reports\RODOController@index')->name('reports.rodo-acceptance.index');
     Route::get('reports/rodo-acceptance/xls', 'Reports\RODOController@xlsExport')->name('reports.rodo-acceptance.xls');
+
+    Route::get('reports/regulations-acceptance/index', 'Reports\RegulationsController@index')->name('reports.regulations-acceptance.index');
+    Route::get('reports/regulations-acceptance/xls', 'Reports\RegulationsController@xlsExport')->name('reports.regulations-acceptance.xls');
+
+    Route::get('reports/kids-log/index/{logid?}', 'Reports\KidsLogController@index')->name('reports.kids-log.index');
 });

@@ -10,6 +10,26 @@
 
 @section('content')
     @include('crm::backend.transactions.list.filter')
+
+    @if($aboutKid)
+        <div class="panel panel-mms">
+            <div class="panel-heading">
+                <h3 class="panel-title">@gt('Dziecko')</h3>
+            </div>
+            <div class="panel-body">
+                <h3><a href="{{ route('backend.crm.kids.show', $aboutKid->id) }}"
+                       class="btn btn-xs btn-default"><i class="fa fa-fw fa-search"></i></a> {{$aboutKid->surname}} {{$aboutKid->name}}</h3>
+
+                <dl class="dl-horizontal">
+                    <dt>Data akceptacji regulaminu</dt>
+                    <dd>{{$aboutKid->regulations_accept_date}}</dd>
+                    <dt>Data wpływu oświadczenia</dt>
+                    <dd>{{$aboutKid->statement_date}}</dd>
+                </dl>
+            </div>
+        </div>
+    @endif
+
     <div class="panel panel-mms">
         <div class="panel-heading">
             <h3 class="panel-title">@gt('Lista')</h3>
@@ -47,7 +67,8 @@
                     </tbody>
                 </table>
                 <hr>
-                <a href="{{ route('backend.crm.transactions.list.xls') }}" class="btn btn-primary"><i class="fa fa-file-excel-o"></i> Eksport do XLS</a>
+                <a href="{{ route('backend.crm.transactions.list.xls') }}" class="btn btn-primary"><i
+                            class="fa fa-file-excel-o"></i> Eksport do XLS</a>
             @else
                 <p>@gt('Lista jest pusta.')</p>
             @endif

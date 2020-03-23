@@ -67,6 +67,10 @@ return [
                         'name' => 'Orzeczenia o niepełnosprawności',
                         'slug' => 'crm-reports-disability',
                     ],
+                    [
+                        'name' => 'Historia zmian',
+                        'slug' => 'crm-reports-kids-log',
+                    ],
                 ],
             ],
 

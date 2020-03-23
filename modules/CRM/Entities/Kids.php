@@ -100,6 +100,14 @@ class Kids extends Model
         return \Modules\CRM\Entities\KidsCertificates::where('kid_id', $this->id)->whereDate('end_date', '>=', \Carbon\Carbon::now()->toDateString())->first();
     }
 
+    public function getHasAcceptedRegulationsAttribute(){
+        return $this->regulations_accept_date;
+    }
+
+    public function getHasAcceptedStatementAttribute(){
+        return $this->statement_date;
+    }
+
     public function certificates()
     {
         return $this->hasMany('Modules\CRM\Entities\KidsCertificates', 'kid_id', 'id');

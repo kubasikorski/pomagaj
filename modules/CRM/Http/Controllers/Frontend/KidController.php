@@ -5,6 +5,7 @@ namespace Modules\CRM\Http\Controllers\Frontend;
 use App\Http\Controllers\Frontend\Controller;
 use Illuminate\Http\Request;
 use Modules\CRM\Entities\Kids;
+use Modules\Content\Entities\Content;
 use Modules\CRM\Entities\Transactions;
 use App\User;
 use Modules\Content\Http\Controllers\Frontend\TreeController;
@@ -19,6 +20,7 @@ class KidController extends Controller
      * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
      */
 
+    const DOCUMENTS_ID = 26;
 
     public function index()
     {
@@ -30,6 +32,18 @@ class KidController extends Controller
             [
                 'kid' => $this->getKid(),
                 'top' => TreeController::getTop()
+            ]);
+    }
+
+    public function documents()
+    {
+        $kid = Kids::where('id', \Auth::user()->kid_id)->first();
+        $documents = Content::where('tree_id', self::DOCUMENTS_ID)->where('type', 'downloads')->get();
+        return self::display('crm::frontend.parent-area.documents.index',
+            [
+                'kid' => $this->getKid(),
+                'top' => TreeController::getTop(),
+                'documents' => $documents
             ]);
     }
 
