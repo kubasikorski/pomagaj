@@ -5,6 +5,7 @@ namespace Modules\CRM\Http\Controllers\Backend;
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\CRM\Entities\ElearningKids;
+use Modules\CRM\Entities\Kids;
 
 /**
  * Class UserController.
@@ -19,16 +20,9 @@ class KidsElearningController extends Controller
     public function updateKid(Request $request, $kidId)
     {
         $this->grant('crm-kids-create');
-        ElearningKids::where('kid_id', $kidId)->delete();
-        $nodes = $request->get('elearning_none');
-        if ($nodes && count($nodes) > 0) {
-            foreach ($nodes as $node => $value) {
-                $elnode = new ElearningKids();
-                $elnode->kid_id = $kidId;
-                $elnode->content_tree_id = $node;
-                $elnode->save();
-            }
-        }
+        $model = Kids::findOrFail($kidId);
+        $model->elearning_grants()->detach();
+        $model->elearning_grants()->attach($request->get('elearning_none'));
         alert('Wpis został utworzony!', 'success');
         return redirect(route('backend.crm.kids.edit', $kidId));
     }

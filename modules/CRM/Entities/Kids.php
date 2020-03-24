@@ -123,6 +123,11 @@ class Kids extends Model
         return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id')->orderBy('data_operacji', 'DESC');
     }
 
+    public function elearning_grants()
+    {
+        return $this->belongsToMany('Modules\Content\Entities\Tree', 'elearning_kids', 'kid_id', 'content_tree_id');
+    }
+
     public function getBalanceAttribute()
     {
         $balance = 0;
