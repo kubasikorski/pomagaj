@@ -13,7 +13,7 @@
 
 
 @foreach($child_nodes as $nodex)
-    @if(($check_grants && $nodex->hasKidGrants()) || !$check_grants)
+    @if(($check_grants && $nodex->hasKidGrants($kid->id)) || !$check_grants)
         <div class="row">
             <div class="col-xs-1 col-md-1">
                 <img style="width:50px;" src="/frontend/images/elearning/folder-icon.png">

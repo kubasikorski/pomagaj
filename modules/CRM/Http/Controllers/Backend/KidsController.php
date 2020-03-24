@@ -5,6 +5,7 @@ namespace Modules\CRM\Http\Controllers\Backend;
 use App\Http\Controllers\Backend\Controller;
 use Illuminate\Http\Request;
 use Modules\CRM\Entities\Kids;
+use Modules\Content\Entities\Tree;
 use App\User;
 use Spatie\Activitylog\Models\Activity;
 
@@ -108,8 +109,10 @@ class KidsController extends Controller
         $this->grant('crm-kids-update');
         /** @var Kids $model */
         $model = Kids::findOrFail($id);
+        $elearning_node = Tree::findOrFail(Tree::ELEARNING_NODE);
         return view('crm::backend.kids.edit', [
             'model' => $model,
+            'elearning_node'=>$elearning_node
         ]);
     }
 

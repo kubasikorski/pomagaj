@@ -100,17 +100,19 @@ class Tree extends Model
         }
     }
 
-    public function hasKidGrants()
+    public function hasKidGrants($kidId)
     {
-        if($this->id == self::ELEARNING_NODE){
-            return true;
-        }
         $parents = [];
         array_push($parents, $this->id);
-        foreach ($this->ancestors as $anc) {
-            array_push($parents, $anc->id);
+        // dla pozostalych galezi niz glowna automatycznie granty w dol
+        if ($this->id != self::ELEARNING_NODE) {
+            foreach ($this->ancestors as $anc) {
+                if ($anc->id != self::ELEARNING_NODE) {
+                    array_push($parents, $anc->id);
+                }
+            }
         }
-        return ElearningKids::whereIn('content_tree_id', $parents)->where('kid_id', \Auth::user()->kid->id)->first();
+        return ElearningKids::whereIn('content_tree_id', $parents)->where('kid_id', $kidId)->first();
     }
 
     /**

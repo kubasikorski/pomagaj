@@ -108,6 +108,7 @@
                     </div>
                 </div>
             </form>
+            @include('crm::backend.kids.elearning.index')
         </div>
     </div>
     @include('crm::backend.kids.modals._certmodal')

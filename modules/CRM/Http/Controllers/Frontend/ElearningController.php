@@ -17,24 +17,17 @@ class ElearningController extends Controller
 {
     const MAIN_NODE = 745;
 
-    public function index()
+    public function index($lang)
     {
-        $kid = Kids::where('id', \Auth::user()->kid_id)->first();
-        $node = Tree::findOrFail(self::MAIN_NODE);
-        return self::display('crm::frontend.parent-area.elearning.index',
-            [
-                'kid' => $kid,
-                'node' => $node,
-                'child_nodes' => $node->children()->get(),
-                'top' => TreeController::getTop()
-            ]);
+
+        return redirect(route('frontend.parent-area.elearning.getNode', [$lang, self::MAIN_NODE]));
     }
 
     public function getNode($lang, $nodeId)
     {
         $kid = Kids::where('id', \Auth::user()->kid_id)->first();
         $node = Tree::findOrFail($nodeId);
-        if (!$node->hasKidGrants()) {
+        if (!$node->hasKidGrants($kid->id)) {
             abort(403);
         }
         $content = TreeController::getContent($node, null);
