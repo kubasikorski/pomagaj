@@ -180,11 +180,18 @@ class ContentController extends Controller
      */
     protected function _view($tree_id)
     {
+        $tree = Tree::domainLocale()->defaultOrder();
+        if ($this->isGranted('content-tree-allnodes')) {
+        } else {
+            if ($this->isGranted('content-tree-elearning')) {
+                $tree = $tree->whereDescendantOrSelf(Tree::ELEARNING_NODE)->orWhereAncestorOf(Tree::ELEARNING_NODE);
+            } else {
+                $tree = $tree->where('id',0);
+            }
+        }
+        $tree = $tree->get(['id', 'title', '_lft', '_rgt', 'parent_id', 'is_active', 'is_visible', 'is_home'])->toTree();
         $data = [
-            'tree' => Tree::domainLocale()
-                ->defaultOrder()
-                ->get(['id', 'title', '_lft', '_rgt', 'parent_id', 'is_active', 'is_visible', 'is_home'])
-                ->toTree(),
+            'tree' => $tree
         ];
 
         /** @var Tree $node */
