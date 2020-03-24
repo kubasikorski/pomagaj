@@ -8,6 +8,7 @@ use Kalnoy\Nestedset\NodeTrait;
 use Rdev\MmsUrl\UrlTrait;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
+use Modules\CRM\Entities\ElearningKids;
 
 /**
  * Class Tree
@@ -21,7 +22,7 @@ class Tree extends Model
      * @var string
      */
     protected $table = 'content_tree';
-
+    const ELEARNING_NODE = 745;
     /**
      * @var array
      */
@@ -39,9 +40,9 @@ class Tree extends Model
      * @var array
      */
     protected $casts = [
-        'is_active'  => 'boolean',
+        'is_active' => 'boolean',
         'is_visible' => 'boolean',
-        'is_home'    => 'boolean',
+        'is_home' => 'boolean',
     ];
 
     /**
@@ -60,11 +61,11 @@ class Tree extends Model
     public function urlConfig()
     {
         return [
-            'slug'      => 'slug',
+            'slug' => 'slug',
             'domain_id' => session('domain.id'),
             'locale_id' => session('locale.id'),
-            'is_tree'   => true,
-            'prefix'    => session('locale.code'),
+            'is_tree' => true,
+            'prefix' => session('locale.code'),
         ];
     }
 
@@ -86,8 +87,9 @@ class Tree extends Model
         return $query->where('is_active', 1);
     }
 
-    public function badge($group_id){
-        switch($group_id){
+    public function badge($group_id)
+    {
+        switch ($group_id) {
             case '2':
                 return '<span class="badge nomargin tecza">CER Tęcza</span>';
                 break;
@@ -96,6 +98,19 @@ class Tree extends Model
                 break;
 
         }
+    }
+
+    public function hasKidGrants()
+    {
+        if($this->id == self::ELEARNING_NODE){
+            return true;
+        }
+        $parents = [];
+        array_push($parents, $this->id);
+        foreach ($this->ancestors as $anc) {
+            array_push($parents, $anc->id);
+        }
+        return ElearningKids::whereIn('content_tree_id', $parents)->where('kid_id', \Auth::user()->kid->id)->first();
     }
 
     /**

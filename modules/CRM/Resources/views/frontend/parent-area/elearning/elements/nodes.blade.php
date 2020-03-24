@@ -5,13 +5,22 @@
 {{--    @endforeach--}}
 {{--    <hr>--}}
 {{--@endif--}}
-@foreach($child_nodes as $node)
-    <div class="row">
-        <div class="col-xs-1 col-md-1">
-            <img style="width:50px;" src="/frontend/images/elearning/folder-icon.png">
+@if($use_node->parent()->first())
+    <a href="{{route('frontend.parent-area.elearning.getNode',[$lang,$use_node->parent()->first()->id])}}"><i
+                class="fa fa-backward"></i> wstecz</a>
+    <hr>
+@endif
+
+
+@foreach($child_nodes as $nodex)
+    @if(($check_grants && $nodex->hasKidGrants()) || !$check_grants)
+        <div class="row">
+            <div class="col-xs-1 col-md-1">
+                <img style="width:50px;" src="/frontend/images/elearning/folder-icon.png">
+            </div>
+            <div class="col-xs-11 col-md-11">
+                <a href="{{route('frontend.parent-area.elearning.getNode',[$lang,$nodex->id])}}">{{$nodex->title}}</a>
+            </div>
         </div>
-        <div class="col-xs-11 col-md-11">
-            <a href="{{route('frontend.parent-area.elearning.getNode',[$lang,$node->id])}}">{{$node->title}}</a>
-        </div>
-    </div>
+    @endif
 @endforeach

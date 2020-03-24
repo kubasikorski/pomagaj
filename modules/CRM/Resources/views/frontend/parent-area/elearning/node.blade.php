@@ -30,7 +30,8 @@
         </div>
         <div class="row">
             <div class="col-lg-9" id="content">
-                @include('crm::frontend.parent-area.elearning.elements.nodes',['node'=>$node,'child_nodes'=>$child_nodes])
+                @include('crm::frontend.parent-area.elearning.elements.nodes',['check_grants'=>true,'use_node'=>$node,'child_nodes'=>$child_nodes])
+                @include('crm::frontend.parent-area.elearning.elements.content',['use_node'=>$node,'content'=>$content])
             </div>
             <div class="col-lg-3 col-md-12">
                 @include('crm::frontend.parent-area.rightnav',['active'=>'elearning'])
