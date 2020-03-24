@@ -24,6 +24,14 @@ return [
                         'slug'   => 'content-tree-index',
                     ],
                     [
+                        'name'   => 'Drzewo - E-learning',
+                        'slug'   => 'content-tree-elearning',
+                    ],
+                    [
+                        'name'   => 'Drzewo - wszystkie gałęzie',
+                        'slug'   => 'content-tree-allnodes',
+                    ],
+                    [
                         'name'   => 'grant-create',
                         'slug'   => 'content-tree-create',
                     ],
@@ -65,6 +73,10 @@ return [
                     [
                         'name'   => 'grant-position',
                         'slug'   => 'content-content-position',
+                    ],
+                    [
+                        'name'   => 'Aktualności',
+                        'slug'   => 'content-content-news',
                     ],
                 ],
             ],

@@ -17,7 +17,7 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $this->grant('content-content-index');
+        $this->grant('content-content-news');
         $filter = session('content.news.filter', []);
         if (count($filter) > 0) {
             $list = $this->getList($filter);
@@ -62,7 +62,7 @@ class NewsController extends Controller
      */
     public function create()
     {
-        $this->grant('content-content-update');
+        $this->grant('content-content-news');
         $model = new NewsList();
         return view('content::backend.news.create', [
             'model' => $model,
@@ -79,7 +79,7 @@ class NewsController extends Controller
      */
     public function edit($id)
     {
-        $this->grant('content-content-update');
+        $this->grant('content-content-news');
         $model = NewsList::findOrFail($id);
         return view('content::backend.news.edit', [
             'model' => $model,
@@ -95,7 +95,7 @@ class NewsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this->grant('content-content-update');
+        $this->grant('content-content-news');
         /** @var Content $model */
         $model = NewsList::findOrFail($id);
         $request->validate([

@@ -22,6 +22,11 @@ class Controller extends BaseController
         }
     }
 
+        public function isGranted($name)
+    {
+        return app(\App\Services\Grants::class)->isGranted($name);
+    }
+
     /**
      * @param string $route
      * @param object $model

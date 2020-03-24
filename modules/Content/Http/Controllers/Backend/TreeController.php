@@ -139,14 +139,21 @@ class TreeController extends Controller
      */
     protected function _view($model)
     {
+        $tree = Tree::domainLocale()->defaultOrder();
+        if ($this->isGranted('content-tree-allnodes')) {
+        } else {
+            if ($this->isGranted('content-tree-elearning')) {
+                $tree = $tree->whereDescendantOrSelf(Tree::ELEARNING_NODE)->orWhereAncestorOf(Tree::ELEARNING_NODE);
+            } else {
+                $tree = $tree->where('id',0);
+            }
+        }
+        $tree = $tree->get(['id', 'title', '_lft', '_rgt', 'parent_id', 'is_active', 'is_visible', 'is_home'])->toTree();
         return [
-            'model'        => $model,
+            'model' => $model,
             'model_parent' => $model->parent,
-            'tree'         => Tree::domainLocale()
-                ->defaultOrder()
-                ->get(['id', 'title', '_lft', '_rgt', 'parent_id', 'is_active', 'is_visible', 'is_home'])
-                ->toTree(),
-            'templates'    => config('content.templates'),
+            'tree' => $tree,
+            'templates' => config('content.templates'),
         ];
     }
 
@@ -157,12 +164,12 @@ class TreeController extends Controller
     protected function _validate(Request $request, $id = null)
     {
         $rules = [
-            'title'    => 'required',
+            'title' => 'required',
             'template' => 'required',
         ];
 
         if ($id && $descendants = Tree::descendantsOf($id)->pluck('id')->all()) {
-            $rules['parent_id'] = 'not_in:'.implode(',', $descendants);
+            $rules['parent_id'] = 'not_in:' . implode(',', $descendants);
         }
 
         $request->validate($rules);
