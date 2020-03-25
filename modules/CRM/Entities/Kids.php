@@ -5,6 +5,7 @@ namespace Modules\CRM\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Traits\LogsActivity;
+use Modules\Content\Entities\Tree;
 
 /**
  * Class Kids
@@ -121,6 +122,10 @@ class Kids extends Model
     public function transactions()
     {
         return $this->hasMany('Modules\CRM\Entities\Transactions', 'kid_id', 'id')->orderBy('data_operacji', 'DESC');
+    }
+
+    public function getHasElearningGrantsAttribute(){
+        return ($this->elearning_grants()->where('content_tree_id',Tree::ELEARNING_NODE)->first());
     }
 
     public function elearning_grants()
