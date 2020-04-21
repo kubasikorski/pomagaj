@@ -346,11 +346,10 @@ class FacebookController extends Controller
 
     public function publishFB($id)
     {
-
         //
-        $response = $this->fb->get('/me/accounts');
+        $response = $this->fb->get('/me?fields=accounts');
         $body = json_decode($response->getBody());
-        foreach ($body->data as $page) {
+        foreach ($body->accounts->data as $page) {
             if ($page->id == '179632095392980') {
                 $access_token = $page->access_token;
             }
