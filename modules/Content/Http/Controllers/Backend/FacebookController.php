@@ -332,7 +332,7 @@ class FacebookController extends Controller
         return new \Facebook\Facebook([
             'app_id' => \Config::get('fb.app_id'),
             'app_secret' => \Config::get('fb.app_secret'),
-            'default_graph_version' => 'v2.10',
+            'default_graph_version' => 'v3.0',
             'default_access_token' => \Config::get('fb.token'),
         ]);
     }
