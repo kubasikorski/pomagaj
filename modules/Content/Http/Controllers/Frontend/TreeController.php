@@ -35,8 +35,16 @@ class TreeController extends Controller
         /** @var Collection $breadcrumbs */
         $breadcrumbs = self::getBreadcrumbs($node, $newsid);
         $SidebarController = new SidebarController();
+        $ancestor = $node->ancestors->first();
+        if(isset($ancestor)) {
+            $sidemenu = Tree::where('parent_id', $ancestor->id)->withDepth(2)->defaultOrder()->get()->toTree();
+        }else{
+            $sidemenu = null;
+        }
         return self::display('content::frontend.templates.' . $node->template, [
             'node' => $node,
+            'ancestor'=>$ancestor,
+            'sidemenu'=>$sidemenu,
             'breadcrumbs' => $breadcrumbs,
             'content' => self::getContent($node, $request),
             'newsid' => $newsid,
@@ -57,7 +65,7 @@ class TreeController extends Controller
      */
     public static function getNode($id)
     {
-        return Tree::active()
+        return Tree::defaultOrder()->active()
             ->select([
                 'id',
                 'is_home',
@@ -69,7 +77,7 @@ class TreeController extends Controller
                 'template',
                 'redirect',
             ])
-            ->defaultOrder()->findOrFail($id);
+            ->findOrFail($id);
     }
 
     /**
