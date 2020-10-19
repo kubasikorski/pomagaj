@@ -1,7 +1,7 @@
 {
     "_readme": [
         "This file locks the dependencies of your project to a known state",
-        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#composer-lock-the-lock-file",
         "This file is @generated automatically"
     ],
     "content-hash": "cd6c1db98ed5f193f50df588863d4bc5",
@@ -5295,7 +5295,6 @@
                 "mock",
                 "xunit"
             ],
-            "abandoned": true,
             "time": "2018-01-06T05:45:45+00:00"
         },
         {

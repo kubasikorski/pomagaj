@@ -69,7 +69,7 @@ class TreeController extends Controller
                 'template',
                 'redirect',
             ])
-            ->findOrFail($id);
+            ->defaultOrder()->findOrFail($id);
     }
 
     /**
