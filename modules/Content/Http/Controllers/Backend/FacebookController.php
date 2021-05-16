@@ -295,7 +295,7 @@ class FacebookController extends Controller
 
     public function getFBFeed()
     {
-        $url = 'https://graph.facebook.com/v3.2/' . \Config::get('fb.fanpage_id') . '/feed?fields=id,created_time,message,link,attachments{media}&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/v10.0/' . \Config::get('fb.fanpage_id') . '/feed?fields=id,created_time,message,attachments{media}&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -332,7 +332,7 @@ class FacebookController extends Controller
         return new \Facebook\Facebook([
             'app_id' => \Config::get('fb.app_id'),
             'app_secret' => \Config::get('fb.app_secret'),
-            'default_graph_version' => 'v3.0',
+            'default_graph_version' => 'v10.0',
             'default_access_token' => \Config::get('fb.token'),
         ]);
     }
