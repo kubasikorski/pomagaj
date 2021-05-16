@@ -78,7 +78,7 @@ class FacebookController extends Controller
             }
         }
         //
-        if (is_array($fbPost->attachments->data)) {
+        if (isset($fbPost->attachments) && is_array($fbPost->attachments->data)) {
             foreach ($fbPost->attachments->data as $data) {
                 if (isset($data->subattachments) && is_array($data->subattachments->data)) {
                     foreach ($data->subattachments->data as $subdata) {
@@ -96,8 +96,9 @@ class FacebookController extends Controller
                 }
             }
         }
+        $imagefiles = [];
         if (is_array($photos) && count($photos) > 0) {
-            $imagefiles = [];
+
             $dir = $this->createFMDir($fbPost);
             foreach ($photos as $key => $photo) {
                 $file_content = file_get_contents($photo->src);
@@ -255,7 +256,7 @@ class FacebookController extends Controller
 
     public function getFBPost($post_id)
     {
-        $url = 'https://graph.facebook.com/v3.2/' . $post_id . '/?fields=id,created_time,message,attachments&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/v10.0/' . $post_id . '/?fields=id,created_time,message,attachments&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -268,7 +269,7 @@ class FacebookController extends Controller
 
     public function getFBVideo($videoid)
     {
-        $url = 'https://graph.facebook.com/v3.2/' . $videoid . '/?fields=source&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/v10.0/' . $videoid . '/?fields=source&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -281,7 +282,7 @@ class FacebookController extends Controller
 
     public function getFBImage($imageid)
     {
-        $url = 'https://graph.facebook.com/v3.2/' . $imageid . '/?fields=images&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/v10.0/' . $imageid . '/?fields=images&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
