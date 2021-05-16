@@ -255,7 +255,7 @@ class FacebookController extends Controller
 
     public function getFBPost($post_id)
     {
-        $url = 'https://graph.facebook.com/v3.2/' . $post_id . '/?fields=id,created_time,message,link,attachments&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/v3.2/' . $post_id . '/?fields=id,created_time,message,attachments&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
