@@ -52,7 +52,7 @@ $(document).ready(function () {
  */
 
 window.fmEvent = new Vue({});
-
+Vue.component('newsletter', require('./components/newsletter.vue'));
 const app = new Vue({
     el: '#app'
 });

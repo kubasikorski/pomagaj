@@ -1,8 +1,8 @@
 {
-    "/backend/js/app.js": "/backend/js/app.js?id=a71c521b3176afa161f2",
-    "/frontend/js/app.js": "/frontend/js/app.js?id=b2489abcf536c3757a29",
-    "/frontend/css/styles.css": "/frontend/css/styles.css?id=f4337babd8c708c2f359",
-    "/backend/css/app.css": "/backend/css/app.css?id=a9edc96b74837f7f2c88",
-    "/backend/css/error.css": "/backend/css/error.css?id=02f1ce4a0b59f86e9cd5",
-    "/backend/css/plugins.css": "/backend/css/plugins.css?id=64cecba336a6e5c54be2"
+    "/backend/js/app.js": "/backend/js/app.js",
+    "/frontend/js/app.js": "/frontend/js/app.js",
+    "/frontend/css/styles.css": "/frontend/css/styles.css",
+    "/backend/css/app.css": "/backend/css/app.css",
+    "/backend/css/error.css": "/backend/css/error.css",
+    "/backend/css/plugins.css": "/backend/css/plugins.css"
 }

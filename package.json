@@ -39,7 +39,7 @@
   "dependencies": {
     "fsevents": "^1.2.9",
     "lightbox2": "^2.10.0",
-    "node-sass": "^4.13.1",
+    "node-sass": "^4.14.1",
     "popper.js": "^1.14.3",
     "slick-carousel": "^1.8.1"
   }

@@ -29,6 +29,12 @@ return [
         'secret' => env('SPARKPOST_SECRET'),
     ],
 
+    'redlink' => [
+        'user' => env('REDLINK_USER'),
+        'password' => env('REDLINK_PASSWORD'),
+        'soap' => env('REDLINK_SOAP'),
+    ],
+
     'stripe' => [
         'model' => App\User::class,
         'key' => env('STRIPE_KEY'),
