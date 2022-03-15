@@ -66,7 +66,7 @@ Route::domain(config('app.frontend') ? 'admin.'.config('app.admindomain') : null
 Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
     // root
     Route::get('/', 'Frontend\UrlController@root')->name('root');
-
+    Route::post('newsletter', 'Frontend\Newsletter\NewsletterSubmitController@submit')->name('newsletter.submit');
     // redirect
     Route::get('redir-{type}-{id}', 'Frontend\RedirectController@handle')->name('redirect');
 

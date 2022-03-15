@@ -32,7 +32,7 @@ return [
     'redlink' => [
         'user' => env('REDLINK_USER'),
         'password' => env('REDLINK_PASSWORD'),
-        'soap' => env('REDLINK_SOAP'),
+        'soap_url' => env('REDLINK_SOAP_URL'),
     ],
 
     'stripe' => [

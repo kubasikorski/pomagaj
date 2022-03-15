@@ -85395,13 +85395,18 @@ Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
 //
 //
 //
+//
+//
+//
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      email: "",
-      isModalVisible: false
+      email: "kuba.sikorski@gmail.com",
+      isModalVisible: false,
+      hasErrors: false,
+      errorContent: ""
     };
   },
 
@@ -85417,7 +85422,30 @@ Object.defineProperty(__webpack_exports__, "__esModule", { value: true });
   },
 
 
-  methods: {}
+  methods: {
+    submitForm: function submitForm() {
+      var _this = this;
+
+      axios.post('/newsletter', {
+        email: this.email
+      }).then(function (response) {
+        // console.log(response.data.AddContactResult);
+      }).catch(function (error) {
+        _this.hasErrors = true;
+        if (error.response.status == 422) {
+          _this.errorContent = error.response.data.errors.email[0];
+        }
+        if (error.response.status == 400) {
+          _this.errorContent = error.response.data.Description;
+        }
+
+        // this.errorContent = response.data.errors.email;
+      });
+    },
+    closeModal: function closeModal() {
+      $('#newsletterModalCenter').modal('hide');
+    }
+  }
 });
 
 /***/ }),
@@ -85469,7 +85497,8 @@ var render = function() {
                         expression: "email"
                       }
                     ],
-                    staticClass: "form-control",
+                    staticClass: "form-control ",
+                    class: { "is-invalid": _vm.hasErrors },
                     attrs: {
                       type: "email",
                       placeholder: "Twój adres e-mail",
@@ -85484,12 +85513,42 @@ var render = function() {
                         _vm.email = $event.target.value
                       }
                     }
-                  })
+                  }),
+                  _vm._v(" "),
+                  _vm.hasErrors
+                    ? _c("div", {
+                        staticClass: "invalid-feedback",
+                        domProps: { innerHTML: _vm._s(_vm.errorContent) }
+                      })
+                    : _vm._e()
                 ])
               ])
             ]),
             _vm._v(" "),
-            _vm._m(1)
+            _c("div", { staticClass: "modal-footer" }, [
+              _c(
+                "button",
+                {
+                  staticClass: "btn btn-primary",
+                  attrs: { type: "button" },
+                  on: {
+                    click: function($event) {
+                      _vm.submitForm()
+                    }
+                  }
+                },
+                [_vm._v("Zapisz się!")]
+              ),
+              _vm._v(" "),
+              _c(
+                "button",
+                {
+                  staticClass: "btn btn-secondary",
+                  attrs: { type: "button", "data-dismiss": "modal" }
+                },
+                [_vm._v("Nie, dziękuję")]
+              )
+            ])
           ])
         ]
       )
@@ -85522,18 +85581,6 @@ var staticRenderFns = [
           }
         },
         [_c("span", { attrs: { "aria-hidden": "true" } }, [_vm._v("×")])]
-      )
-    ])
-  },
-  function() {
-    var _vm = this
-    var _h = _vm.$createElement
-    var _c = _vm._self._c || _h
-    return _c("div", { staticClass: "modal-footer" }, [
-      _c(
-        "button",
-        { staticClass: "btn btn-primary", attrs: { type: "button" } },
-        [_vm._v("Zapisz się!")]
       )
     ])
   }
