@@ -88,7 +88,10 @@
                             KRS 0000421694<br>
                             NIP 9680972177
                         </div>
-
+                        <div class="col">
+                            <i class="fa fa-envelope"></i>
+                            <a href="#" data-toggle="modal" data-target="#newsletterModalCenter">Zapis do newsletter</a>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-auto">

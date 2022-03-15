@@ -27,9 +27,13 @@ class NewsletterSubmitController extends Controller
         $contact = $this->submitContact($validated['email']);
         if(isset($contact->AddContactResult)){
             switch($contact->AddContactResult->Code){
-                case 5:
+                case 0:
+                    return response()->json($contact->AddContactResult,200);
+                    break;
+                default:
                     return response()->json($contact->AddContactResult,400);
                     break;
+
             }
         }
         return json_encode($contact);
