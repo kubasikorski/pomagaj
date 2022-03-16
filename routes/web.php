@@ -67,6 +67,7 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
     // root
     Route::get('/', 'Frontend\UrlController@root')->name('root');
     Route::post('newsletter', 'Frontend\Newsletter\NewsletterSubmitController@submit')->name('newsletter.submit');
+    Route::get('newsletter/confirm/{token}', 'Frontend\Newsletter\NewsletterConfirmController@confirm')->name('newsletter.confirm');
     // redirect
     Route::get('redir-{type}-{id}', 'Frontend\RedirectController@handle')->name('redirect');
 

@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Http\Controllers\Frontend\Newsletter;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Frontend\Controller;
+use App\Newsletter;
+use Modules\Content\Emails\NewsletterDoubleOptInMail;
+
+class NewsletterConfirmController extends Controller
+{
+    public $soapLogin;
+    public $soapPassword;
+    public $soapUrl;
+    const CONFIRMED_ID = '82A310AB-2CAF-4BEC-9F20-640FB0FE2CA9';
+
+    public function __construct(Request $request)
+    {
+        $this->request = $request;
+        $this->soapLogin = \Config::get('services.redlink.user');
+        $this->soapPassword = \Config::get('services.redlink.password');
+        $this->soapUrl = \Config::get('services.redlink.soap_url');
+    }
+
+    public function confirm($token)
+    {
+        $add = $this->AddContactsToGroup($token);
+        if (isset($add->AddContactsToGroupResult)) {
+            switch ($add->AddContactsToGroupResult->Code) {
+                case 0:
+
+                    break;
+                case 5:
+                    d($add->AddContactsToGroupResult->Description);
+                    break;
+            }
+        }
+    }
+
+    public function AddContactsToGroup($token)
+    {
+
+        $client = new \SoapClient($this->soapUrl . '/Contacts/Contacts.asmx?WSDL');
+        $arContactIds = array();
+        $arContactIds[] = $token;
+
+        $param = new \stdClass();
+        $param->strUserName = $this->soapLogin;
+        $param->strPassword = $this->soapPassword;
+        $param->arContactIds = $arContactIds;
+        $param->strGroupId = self::CONFIRMED_ID;
+
+        return ($client->AddContactsToGroup($param));
+    }
+
+
+}

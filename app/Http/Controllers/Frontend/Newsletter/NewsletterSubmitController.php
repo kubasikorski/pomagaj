@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend\Newsletter;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Frontend\Controller;
 use App\Newsletter;
+use Modules\Content\Emails\NewsletterDoubleOptInMail;
 
 class NewsletterSubmitController extends Controller
 {
@@ -30,7 +31,8 @@ class NewsletterSubmitController extends Controller
         if (isset($contact->AddContactResult)) {
             switch ($contact->AddContactResult->Code) {
                 case 0:
-                    $this->createNewsletterEntity($validated['email']);
+                    $nE = $this->createNewsletterEntity($validated['email'],$contact->AddContactResult->Data);
+                    $this->sendDoubleOptInMail($nE);
                     //
                     return response()->json($contact->AddContactResult, 200);
                     break;
@@ -43,12 +45,16 @@ class NewsletterSubmitController extends Controller
         return json_encode($contact);
     }
 
-    private function createNewsletterEntity($email)
+    private function createNewsletterEntity($email,$token)
     {
         $n = Newsletter::firstOrCreate(['email'=>$email]);
-        $n->token = uniqid();
+        $n->token = $token;
         $n->save();
         return $n;
+    }
+
+    private function sendDoubleOptInMail($newsletterEntity){
+        \Mail::to($newsletterEntity->email, $newsletterEntity->email)->send(new NewsletterDoubleOptInMail($newsletterEntity));
     }
 
     public function submitContact($email)
