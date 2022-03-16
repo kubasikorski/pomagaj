@@ -69,6 +69,13 @@
     </div>
 </nav>
 <div id="app">
+    @if (\Session::has('message'))
+        <div class="alert alert-success">
+            <ul>
+                <li>{!! \Session::get('message') !!}</li>
+            </ul>
+        </div>
+    @endif
     @yield('content')
     <newsletter></newsletter>
 </div>
@@ -97,7 +104,10 @@
                 <div class="col-md-auto">
                     Projekt i realizacja © 2018 - 2022<br>
                     Backend: <a href="http://cubedev.pl" target="_blank">CUBEdev.pl</a><br>UI|X: <a
-                            href="http://niesamowity.pl" target="_blank">niesamowity.pl</a> <a href="#" data-toggle="modal" data-target="#newsletterModalCenter"><i class="fa fa-envelope"></i></a>
+                            href="http://niesamowity.pl" target="_blank">niesamowity.pl</a> <a href="#"
+                                                                                               data-toggle="modal"
+                                                                                               data-target="#newsletterModalCenter"><i
+                                class="fa fa-envelope"></i></a>
                 </div>
             </div>
         </div>

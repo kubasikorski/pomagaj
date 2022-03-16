@@ -28,10 +28,10 @@ class NewsletterConfirmController extends Controller
         if (isset($add->AddContactsToGroupResult)) {
             switch ($add->AddContactsToGroupResult->Code) {
                 case 0:
-
+                    return redirect('/pl/newsletter/twoj-adres-zostal-potwierdzony');
                     break;
-                case 5:
-                    d($add->AddContactsToGroupResult->Description);
+                default:
+                    return redirect('/pl/newsletter/kontakt-nie-zostal-odnaleziony')->with('message', $add->AddContactsToGroupResult->Description);
                     break;
             }
         }
