@@ -74,7 +74,7 @@ export default {
     var storageStatus = localStorage.getItem('newsletterModalStatus');
     if (!storageStatus) {
       document.addEventListener('DOMContentLoaded', function () {
-        $('#newsletterModalCenter').modal('show');
+        // $('#newsletterModalCenter').modal('show');
         this.isCompleted = false;
         $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
           localStorage.setItem('newsletterModalStatus', 'closed');
