@@ -43,7 +43,7 @@ export default {
   name: "Newsletter",
   data() {
     return {
-      email: "kuba.sikorski@gmail.com",
+      email: "",
       isModalVisible: false,
       hasErrors: false,
       isCompleted: false,
