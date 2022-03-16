@@ -35,22 +35,25 @@ class NewsletterConfirmController extends Controller
                     break;
             }
         }
+        return redirect('/pl/newsletter/kontakt-nie-zostal-odnaleziony')->with('message', 'Wystąpił błąd połączenia, spróbuj ponownie później!');
     }
 
     public function AddContactsToGroup($token)
     {
+        try {
+            $client = new \SoapClient($this->soapUrl . '/Contacts/Contacts.asmx?WSDL');
+            $arContactIds = array();
+            $arContactIds[] = $token;
 
-        $client = new \SoapClient($this->soapUrl . '/Contacts/Contacts.asmx?WSDL');
-        $arContactIds = array();
-        $arContactIds[] = $token;
-
-        $param = new \stdClass();
-        $param->strUserName = $this->soapLogin;
-        $param->strPassword = $this->soapPassword;
-        $param->arContactIds = $arContactIds;
-        $param->strGroupId = self::CONFIRMED_ID;
-
-        return ($client->AddContactsToGroup($param));
+            $param = new \stdClass();
+            $param->strUserName = $this->soapLogin;
+            $param->strPassword = $this->soapPassword;
+            $param->arContactIds = $arContactIds;
+            $param->strGroupId = self::CONFIRMED_ID;
+            return ($client->AddContactsToGroup($param));
+        } catch (\Exception $e) {
+            return false;
+        }
     }
 
 

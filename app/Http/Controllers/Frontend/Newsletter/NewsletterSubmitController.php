@@ -31,7 +31,7 @@ class NewsletterSubmitController extends Controller
         if (isset($contact->AddContactResult)) {
             switch ($contact->AddContactResult->Code) {
                 case 0:
-                    $nE = $this->createNewsletterEntity($validated['email'],$contact->AddContactResult->Data);
+                    $nE = $this->createNewsletterEntity($validated['email'], $contact->AddContactResult->Data);
                     $this->sendDoubleOptInMail($nE);
                     //
                     return response()->json($contact->AddContactResult, 200);
@@ -42,35 +42,38 @@ class NewsletterSubmitController extends Controller
 
             }
         }
-        return json_encode($contact);
+        return response()->json(['Code'=>5,'Description'=>'Wystąpił błąd połączenia, spróbuj ponownie później!'], 400);
     }
 
-    private function createNewsletterEntity($email,$token)
+    private function createNewsletterEntity($email, $token)
     {
-        $n = Newsletter::firstOrCreate(['email'=>$email]);
+        $n = Newsletter::firstOrCreate(['email' => $email]);
         $n->token = $token;
         $n->save();
         return $n;
     }
 
-    private function sendDoubleOptInMail($newsletterEntity){
+    private function sendDoubleOptInMail($newsletterEntity)
+    {
         \Mail::to($newsletterEntity->email, $newsletterEntity->email)->send(new NewsletterDoubleOptInMail($newsletterEntity));
     }
 
     public function submitContact($email)
     {
+        try {
+            $client = new \SoapClient($this->soapUrl . '/Contacts/Contacts.asmx?WSDL');
 
-        $client = new \SoapClient($this->soapUrl . '/Contacts/Contacts.asmx?WSDL');
+            $data = array();
+            $data['Email'] = $email;
 
-        $data = array();
-        $data['Email'] = $email;
+            $param = new \stdClass();
+            $param->strUserName = $this->soapLogin;
+            $param->strPassword = $this->soapPassword;
+            $param->data = $data;
+            return ($client->AddContact($param));
+        } catch (\Exception $e) {
 
-        $param = new \stdClass();
-        $param->strUserName = $this->soapLogin;
-        $param->strPassword = $this->soapPassword;
-        $param->data = $data;
-
-        return ($client->AddContact($param));
+        }
     }
 
 
