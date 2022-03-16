@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend\Newsletter;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Frontend\Controller;
+use App\Newsletter;
 
 class NewsletterSubmitController extends Controller
 {
@@ -26,18 +27,28 @@ class NewsletterSubmitController extends Controller
             'approvals' => 'accepted',
         ]);
         $contact = $this->submitContact($validated['email']);
-        if(isset($contact->AddContactResult)){
-            switch($contact->AddContactResult->Code){
+        if (isset($contact->AddContactResult)) {
+            switch ($contact->AddContactResult->Code) {
                 case 0:
-                    return response()->json($contact->AddContactResult,200);
+                    $this->createNewsletterEntity($validated['email']);
+                    //
+                    return response()->json($contact->AddContactResult, 200);
                     break;
                 default:
-                    return response()->json($contact->AddContactResult,400);
+                    return response()->json($contact->AddContactResult, 400);
                     break;
 
             }
         }
         return json_encode($contact);
+    }
+
+    private function createNewsletterEntity($email)
+    {
+        $n = Newsletter::firstOrCreate(['email'=>$email]);
+        $n->token = uniqid();
+        $n->save();
+        return $n;
     }
 
     public function submitContact($email)

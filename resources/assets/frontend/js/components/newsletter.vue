@@ -78,6 +78,8 @@ export default {
         this.isCompleted = false;
         $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
           localStorage.setItem('newsletterModalStatus', 'closed');
+          this.isCompleted = false;
+          this.email = "";
         })
       });
     }
@@ -85,6 +87,12 @@ export default {
 
   methods: {
     submitForm() {
+
+      this.isCompleted = false;
+      this.hasErrors = false;
+      this.errorContent = '';
+      this.approvalsError = false;
+
       axios.post('/newsletter', {
         email: this.email,
         approvals: this.approvals
@@ -93,9 +101,10 @@ export default {
         localStorage.setItem('newsletterModalStatus', 'completed');
       }).catch(error => {
         this.hasErrors = true;
-        this.isCompleted = false;
         if (error.response.status == 422) {
-          this.errorContent = error.response.data.errors.email[0];
+          if(error.response.data.errors.email) {
+            this.errorContent = error.response.data.errors.email[0];
+          }
           this.approvalsError = (error.response.data.errors.approvals ? true : false);
         }
         if (error.response.status == 400) {
