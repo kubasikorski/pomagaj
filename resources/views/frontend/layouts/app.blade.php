@@ -89,15 +89,15 @@
                             NIP 9680972177
                         </div>
                         <div class="col">
-                            <i class="fa fa-envelope"></i>
-                            <a href="#" data-toggle="modal" data-target="#newsletterModalCenter">Zapis do newsletter</a>
+
+
                         </div>
                     </div>
                 </div>
                 <div class="col-md-auto">
                     Projekt i realizacja © 2018 - 2022<br>
                     Backend: <a href="http://cubedev.pl" target="_blank">CUBEdev.pl</a><br>UI|X: <a
-                            href="http://niesamowity.pl" target="_blank">niesamowity.pl</a>
+                            href="http://niesamowity.pl" target="_blank">niesamowity.pl</a> <a href="#" data-toggle="modal" data-target="#newsletterModalCenter"><i class="fa fa-envelope"></i></a>
                 </div>
             </div>
         </div>
