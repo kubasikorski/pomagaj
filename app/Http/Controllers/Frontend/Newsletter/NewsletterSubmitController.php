@@ -31,7 +31,7 @@ class NewsletterSubmitController extends Controller
         if (isset($contact->AddContactResult)) {
             switch ($contact->AddContactResult->Code) {
                 case 0:
-                    $this->sendDoubleOptInMail($validated['email'], $contact->AddContactResult->Data);
+//                    $this->sendDoubleOptInMail($validated['email'], $contact->AddContactResult->Data);
                     //
                     return response()->json($contact->AddContactResult, 200);
                     break;
