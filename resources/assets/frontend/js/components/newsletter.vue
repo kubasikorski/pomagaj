@@ -43,7 +43,7 @@ export default {
   name: "Newsletter",
   data() {
     return {
-      email: "kuba.sikorski@gmail.com",
+      email: "",
       isModalVisible: false,
       hasErrors: false,
       isCompleted: false,
@@ -58,7 +58,7 @@ export default {
     var storageStatus = localStorage.getItem('newsletterModalStatus');
     if (!storageStatus) {
       document.addEventListener('DOMContentLoaded', function () {
-        $('#newsletterModalCenter').modal('show');
+        // $('#newsletterModalCenter').modal('show');
         this.isCompleted = false;
         $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
           localStorage.setItem('newsletterModalStatus', 'closed');
