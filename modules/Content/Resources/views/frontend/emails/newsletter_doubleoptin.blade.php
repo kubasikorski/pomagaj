@@ -6,7 +6,7 @@ Musimy potwierdzić Twój adres mailowy, abyś był na bieżąco z najnowszymi i
 <br>
 Wystarczy jedno kliknięcie.<br>
 <br>
-@component('mail::button', ['url' => route('frontend.newsletter.confirm',$newsletterEntity->token)])
+@component('mail::button', ['url' => route('frontend.newsletter.confirm',$token)])
 Potwierdź teraz
 @endcomponent
 

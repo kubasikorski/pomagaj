@@ -14,15 +14,15 @@ class NewsletterDoubleOptInMail extends Mailable
     /**
      * @var array
      */
-    public $newsletterEntity;
+    public $token;
 
     /**
      * Create a new message instance.
-     * @param Newsletter $newsletterEntity
+     * @param $token
      */
-    public function __construct(Newsletter $newsletterEntity)
+    public function __construct($token)
     {
-        $this->newsletterEntity = $newsletterEntity;
+        $this->token = $token;
     }
 
     /**

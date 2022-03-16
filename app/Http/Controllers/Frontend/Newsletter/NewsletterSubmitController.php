@@ -31,8 +31,7 @@ class NewsletterSubmitController extends Controller
         if (isset($contact->AddContactResult)) {
             switch ($contact->AddContactResult->Code) {
                 case 0:
-                    $nE = $this->createNewsletterEntity($validated['email'], $contact->AddContactResult->Data);
-                    $this->sendDoubleOptInMail($nE);
+                    $this->sendDoubleOptInMail($validated['email'], $contact->AddContactResult->Data);
                     //
                     return response()->json($contact->AddContactResult, 200);
                     break;
@@ -42,7 +41,7 @@ class NewsletterSubmitController extends Controller
 
             }
         }
-        return response()->json(['Code'=>5,'Description'=>'Wystąpił błąd połączenia, spróbuj ponownie później!'], 400);
+        return response()->json(['Code' => 5, 'Description' => 'Wystąpił błąd połączenia, spróbuj ponownie później!'], 400);
     }
 
     private function createNewsletterEntity($email, $token)
@@ -53,9 +52,9 @@ class NewsletterSubmitController extends Controller
         return $n;
     }
 
-    private function sendDoubleOptInMail($newsletterEntity)
+    private function sendDoubleOptInMail($email, $token)
     {
-        \Mail::to($newsletterEntity->email, $newsletterEntity->email)->send(new NewsletterDoubleOptInMail($newsletterEntity));
+        \Mail::to($email, $email)->send(new NewsletterDoubleOptInMail($token));
     }
 
     public function submitContact($email)

@@ -41,6 +41,8 @@ class NewsletterConfirmController extends Controller
     public function AddContactsToGroup($token)
     {
         try {
+
+
             $client = new \SoapClient($this->soapUrl . '/Contacts/Contacts.asmx?WSDL');
             $arContactIds = array();
             $arContactIds[] = $token;
