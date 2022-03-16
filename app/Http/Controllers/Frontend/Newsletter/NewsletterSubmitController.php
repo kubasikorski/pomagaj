@@ -23,6 +23,7 @@ class NewsletterSubmitController extends Controller
     {
         $validated = $this->request->validate([
             'email' => 'required|email',
+            'approvals' => 'accepted',
         ]);
         $contact = $this->submitContact($validated['email']);
         if(isset($contact->AddContactResult)){

@@ -16,6 +16,15 @@
               <label for="email" class="col-form-label">Zapisz się do naszego newslettera:</label>
               <newsletter-form v-model="email" :hasErrors="hasErrors" :errorContent="errorContent"></newsletter-form>
             </div>
+            <div class="form-check">
+              <input v-model="approvals" value="1" type="checkbox" class="form-check-input" v-bind:class="{ 'is-invalid': approvalsError }" id="approvals">
+              <label class="form-check-label small" for="approvals">Wyrażam zgodę na przetwarzanie moich danych osobowych
+                przez Fundację Dzieciom POMAGAJ w celu korzystania z usługi „Newsletter”. Oświadczam, że zapoznałem/am
+                się z pouczeniem dotyczącym prawa dostępu do treści moich danych i możliwości ich poprawiania. Jestem
+                świadom/a, iż moja zgoda może być odwołana w każdym czasie, co skutkować będzie usunięciem moich danych
+                osobowych z bazy danych Fundacji. Oświadczam, iz zapoznałem/am się z <a target="_blank" href="/pl/rodo/informacje-ogolne">informacją dot. przetwarzania
+                  danych osobowych</a> oraz <a target="_blank" href="/pl/rodo/polityka-prywatnosci">polityką prywatności</a>.</label>
+            </div>
           </form>
           <div v-else>
             <h3>Dziękujemy!</h3>
@@ -44,10 +53,12 @@ export default {
   data() {
     return {
       email: "",
+      approvals: false,
       isModalVisible: false,
       hasErrors: false,
       isCompleted: false,
-      errorContent: ""
+      errorContent: "",
+      approvalsError:false,
     }
   },
 
@@ -56,21 +67,21 @@ export default {
   },
   mounted() {
     var storageStatus = localStorage.getItem('newsletterModalStatus');
-    if (!storageStatus) {
-      document.addEventListener('DOMContentLoaded', function () {
-        // $('#newsletterModalCenter').modal('show');
-        this.isCompleted = false;
-        $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
-          localStorage.setItem('newsletterModalStatus', 'closed');
-        })
-      });
-    }
+    document.addEventListener('DOMContentLoaded', function () {
+      $('#newsletterModalCenter').modal('show');
+      this.isCompleted = false;
+      $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
+        localStorage.setItem('newsletterModalStatus', 'closed');
+      })
+    });
+
   },
 
   methods: {
     submitForm() {
       axios.post('/newsletter', {
-        email: this.email
+        email: this.email,
+        approvals: this.approvals
       }).then(response => {
         this.isCompleted = true;
         localStorage.setItem('newsletterModalStatus', 'completed');
@@ -79,6 +90,7 @@ export default {
         this.isCompleted = false;
         if (error.response.status == 422) {
           this.errorContent = error.response.data.errors.email[0];
+          this.approvalsError = (error.response.data.errors.approvals ? true : false);
         }
         if (error.response.status == 400) {
           this.errorContent = error.response.data.Description;
