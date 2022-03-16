@@ -17,13 +17,18 @@
               <newsletter-form v-model="email" :hasErrors="hasErrors" :errorContent="errorContent"></newsletter-form>
             </div>
             <div class="form-check">
-              <input v-model="approvals" value="1" type="checkbox" class="form-check-input" v-bind:class="{ 'is-invalid': approvalsError }" id="approvals">
-              <label class="form-check-label small" for="approvals">Wyrażam zgodę na przetwarzanie moich danych osobowych
+              <input v-model="approvals" value="1" type="checkbox" class="form-check-input"
+                     v-bind:class="{ 'is-invalid': approvalsError }" id="approvals">
+              <label class="form-check-label small" for="approvals">Wyrażam zgodę na przetwarzanie moich danych
+                osobowych
                 przez Fundację Dzieciom POMAGAJ w celu korzystania z usługi „Newsletter”. Oświadczam, że zapoznałem/am
                 się z pouczeniem dotyczącym prawa dostępu do treści moich danych i możliwości ich poprawiania. Jestem
                 świadom/a, iż moja zgoda może być odwołana w każdym czasie, co skutkować będzie usunięciem moich danych
-                osobowych z bazy danych Fundacji. Oświadczam, iz zapoznałem/am się z <a target="_blank" href="/pl/rodo/informacje-ogolne">informacją dot. przetwarzania
-                  danych osobowych</a> oraz <a target="_blank" href="/pl/rodo/polityka-prywatnosci">polityką prywatności</a>.</label>
+                osobowych z bazy danych Fundacji. Oświadczam, iz zapoznałem/am się z <a target="_blank"
+                                                                                        href="/pl/rodo/informacje-ogolne">informacją
+                  dot. przetwarzania
+                  danych osobowych</a> oraz <a target="_blank" href="/pl/rodo/polityka-prywatnosci">polityką
+                  prywatności</a>.</label>
             </div>
           </form>
           <div v-else>
@@ -58,7 +63,7 @@ export default {
       hasErrors: false,
       isCompleted: false,
       errorContent: "",
-      approvalsError:false,
+      approvalsError: false,
     }
   },
 
@@ -67,14 +72,15 @@ export default {
   },
   mounted() {
     var storageStatus = localStorage.getItem('newsletterModalStatus');
-    document.addEventListener('DOMContentLoaded', function () {
-      $('#newsletterModalCenter').modal('show');
-      this.isCompleted = false;
-      $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
-        localStorage.setItem('newsletterModalStatus', 'closed');
-      })
-    });
-
+    if (!storageStatus) {
+      document.addEventListener('DOMContentLoaded', function () {
+        $('#newsletterModalCenter').modal('show');
+        this.isCompleted = false;
+        $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
+          localStorage.setItem('newsletterModalStatus', 'closed');
+        })
+      });
+    }
   },
 
   methods: {
