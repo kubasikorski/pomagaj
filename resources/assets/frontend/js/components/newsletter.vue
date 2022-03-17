@@ -33,7 +33,9 @@
           </form>
           <div v-else>
             <h3>Dziękujemy!</h3>
-            <p>Twój adres został zapisany do naszego newslettera!</p>
+            <br>
+            <p>Twój adres został zapisany do naszego newslettera.</p>
+            <p>Na podany przez Ciebie adres e-mail przesłaliśmy link aktywacyjny.</p>
           </div>
         </div>
         <div class="modal-footer" v-if="!isCompleted">
@@ -74,7 +76,7 @@ export default {
     var storageStatus = localStorage.getItem('newsletterModalStatus');
     if (!storageStatus) {
       document.addEventListener('DOMContentLoaded', function () {
-        // $('#newsletterModalCenter').modal('show');
+        $('#newsletterModalCenter').modal('show');
         this.isCompleted = false;
         $('#newsletterModalCenter').on('hidden.bs.modal', function (e) {
           localStorage.setItem('newsletterModalStatus', 'closed');

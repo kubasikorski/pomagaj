@@ -1,4 +1,4 @@
-@component('mail::message')
+@component('vendor.mail.html.doi')
 
 Dzień dobry,<br>
 Dziękujemy za zainteresowanie naszym newsletterem.<br>

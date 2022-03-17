@@ -57,6 +57,10 @@ class NewsletterSubmitController extends Controller
         \Mail::to($email, $email)->send(new NewsletterDoubleOptInMail($token));
     }
 
+    public function test(){
+        \Mail::to('kuba.sikorski@gmail.com', 'kuba.sikorski@gmail.com')->send(new NewsletterDoubleOptInMail('xxx'));
+    }
+
     public function submitContact($email)
     {
         try {
