@@ -69,13 +69,6 @@
     </div>
 </nav>
 <div id="app">
-    @if (\Session::has('message'))
-        <div class="alert alert-success">
-            <ul>
-                <li>{!! \Session::get('message') !!}</li>
-            </ul>
-        </div>
-    @endif
     @yield('content')
     <newsletter></newsletter>
 </div>

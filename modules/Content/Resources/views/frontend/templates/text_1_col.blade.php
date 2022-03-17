@@ -6,6 +6,13 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
+                @if (\Session::has('message'))
+                    <div class="alert alert-success">
+                        <ul>
+                            <li>{!! \Session::get('message') !!}</li>
+                        </ul>
+                    </div>
+                @endif
                 @include('frontend.partials.breadcrumbs')
             </div>
         </div>
