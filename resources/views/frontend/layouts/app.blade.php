@@ -78,6 +78,10 @@
             <div class="row justify-content-between">
                 <div class="col-md-auto mr-auto">
                     <div class="row">
+                        <div class="col">
+                            <button data-toggle="modal"
+                                    data-target="#newsletterModalCenter" class="btn btn-danger"><i class="fa fa-envelope"></i> Newsletter</button>
+                        </div>
                         <div class="col">Fundacja Dzieciom "POMAGAJ"<br>
                             REGON 300622152<br>
                             KRS 0000285433<br>
@@ -88,19 +92,13 @@
                             KRS 0000421694<br>
                             NIP 9680972177
                         </div>
-                        <div class="col">
 
-
-                        </div>
                     </div>
                 </div>
                 <div class="col-md-auto">
                     Projekt i realizacja © 2018 - 2022<br>
                     Backend: <a href="http://cubedev.pl" target="_blank">CUBEdev.pl</a><br>UI|X: <a
-                            href="http://niesamowity.pl" target="_blank">niesamowity.pl</a> <a href="#"
-                                                                                               data-toggle="modal"
-                                                                                               data-target="#newsletterModalCenter"><i
-                                class="fa fa-envelope"></i></a>
+                            href="http://niesamowity.pl" target="_blank">niesamowity.pl</a>
                 </div>
             </div>
         </div>

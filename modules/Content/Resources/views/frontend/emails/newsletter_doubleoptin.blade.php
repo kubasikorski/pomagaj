@@ -2,7 +2,8 @@
 
 Dzień dobry,<br>
 Dziękujemy za zainteresowanie naszym newsletterem.<br>
-Musimy potwierdzić Twój adres mailowy, abyś był na bieżąco z najnowszymi informacjami i  wydarzeniami.<br>
+Musimy potwierdzić Twój adres mailowy, abyś był na bieżąco<br>
+z najnowszymi informacjami i  wydarzeniami.<br>
 <br>
 Wystarczy jedno kliknięcie.<br>
 <br>
