@@ -8,9 +8,7 @@
             <div class="col-lg-12">
                 @if (\Session::has('message'))
                     <div class="alert alert-success">
-                        <ul>
-                            <li>{!! \Session::get('message') !!}</li>
-                        </ul>
+                        <p>{!! \Session::get('message') !!}</p>
                     </div>
                 @endif
                 @include('frontend.partials.breadcrumbs')
