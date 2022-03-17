@@ -6,16 +6,17 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-12">
-                @if (\Session::has('message'))
-                    <div class="alert alert-success">
-                        <p>{!! \Session::get('message') !!}</p>
-                    </div>
-                @endif
                 @include('frontend.partials.breadcrumbs')
             </div>
         </div>
         <div class="row">
             <div class="col-lg-9" id="content">
+                @if (\Session::has('message'))
+                    <div class="alert alert-success">
+                        <p>{!! \Session::get('message') !!}</p>
+                    </div>
+                    <br>
+                @endif
                 @include('content::frontend.content', ['list' => $content->center])
             </div>
             <div class="col-lg-3 col-md-12">
