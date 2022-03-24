@@ -39,7 +39,7 @@
           </div>
         </div>
         <div class="modal-footer" v-if="!isCompleted">
-          <button type="button" v-on:click="submitForm()" class="btn btn-primary">Zapisz się!</button>
+          <button type="button" v-on:click="submitForm()" :disabled="isWaiting" class="btn btn-primary"><i v-if="isWaiting" class="fa fa-fw fa-spinner fa-spin"></i> Zapisz się!</button>
           <button type="button" data-dismiss="modal" class="btn btn-secondary">Nie, dziękuję</button>
         </div>
         <div class="modal-footer" v-else>
@@ -61,6 +61,7 @@ export default {
     return {
       email: "",
       approvals: false,
+      isWaiting: false,
       isModalVisible: false,
       hasErrors: false,
       isCompleted: false,
@@ -94,15 +95,17 @@ export default {
       this.hasErrors = false;
       this.errorContent = '';
       this.approvalsError = false;
-
+      this.isWaiting = true;
       axios.post('/newsletter', {
         email: this.email,
         approvals: this.approvals
       }).then(response => {
         this.isCompleted = true;
+        this.isWaiting = false;
         localStorage.setItem('newsletterModalStatus', 'completed');
       }).catch(error => {
         this.hasErrors = true;
+        this.isWaiting = false;
         if (error.response.status == 422) {
           if(error.response.data.errors.email) {
             this.errorContent = error.response.data.errors.email[0];
