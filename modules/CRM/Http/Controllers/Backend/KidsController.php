@@ -143,6 +143,7 @@ class KidsController extends Controller
             //'username' => 'required|unique:backend_users,username,'.$model->id,
         ]);
 
+
         $model->update($request->all());
 
         if($request->get('email')!=''){

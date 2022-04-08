@@ -21,6 +21,11 @@
             </div>
             <div class="col-lg-3 col-md-12">
                 <div class="row">
+                    @if(isset($content->center) && isset($content->center[0]) && $content->center[0]->type == 'component_kidsx')
+                    <div class="col-lg-12 col-md-4 col-sm-12">
+                        @include('content::frontend.templates.elements.searchbox')
+                    </div>
+                    @endif
                     <div class="col-lg-12 col-md-4 col-sm-12">
                         @include('content::frontend.templates.elements.sidemenu')
                     </div>

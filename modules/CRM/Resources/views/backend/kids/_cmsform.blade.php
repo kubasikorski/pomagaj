@@ -12,6 +12,7 @@
 
 <div class="checkbox">
     <label for="is_visible">
+        <input type="hidden" name="is_visible" value="0">
         <input type="checkbox" name="is_visible" @if($model->is_visible == true)checked @endif value="1"
                id="is_visible"/> @gt('widoczny na stronie')
     </label>
