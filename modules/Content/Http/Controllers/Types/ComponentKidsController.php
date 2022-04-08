@@ -14,6 +14,16 @@ class ComponentKidsController extends DefaultController
 {
     public static function frontendRender(Content $content, $request)
     {
-        return Kids::Visible()->orderBy(\DB::raw('RAND(' . \Carbon\Carbon::now()->toDateString() . ')'))->paginate(10);
+        $sV = $request->session()->get('searchValue');
+        return
+            [
+                'searchvalue' => $sV,
+                'kids' => Kids::Visible()->where(function ($query) use ($sV) {
+                    if (strlen($sV) > 1) {
+                        $query->where('surname', 'LIKE', '%' . $sV . '%');
+                        $query->orWhere('name', 'LIKE', '%' . $sV . '%');
+                    }
+                })->orderBy(\DB::raw('RAND(' . \Carbon\Carbon::now()->toDateString() . ')'))->paginate((strlen($sV) > 1 ? 1000 : 10))];
+
     }
 }

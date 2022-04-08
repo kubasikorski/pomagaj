@@ -83,6 +83,7 @@ Route::middleware(['frontend.domain'])->name('frontend.')->group(function () {
             Route::post('password/reset', 'Frontend\Auth\ResetPasswordController@reset')->name('password.reset');
             Route::get('register', 'Frontend\Auth\RegisterController@showRegistrationForm')->name('register');
             Route::post('register', 'Frontend\Auth\RegisterController@register')->name('register');
+            Route::post('search', 'Frontend\SearchController@__invoke')->name('search');
         });
 
         Route::get('/{lang}/aktualnosci/{news_id}', 'Frontend\NewsController@showNews')->name('news.show-news');
