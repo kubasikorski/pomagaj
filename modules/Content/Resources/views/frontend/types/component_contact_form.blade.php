@@ -4,7 +4,7 @@
     </div>
 @endif
 
-<form action="{{ route('frontend.content.type.contact-form', $lang) }}" method="post">
+<form action="{{ route('frontend.content.type.contact-form', $lang) }}" id="contact-form" method="post">
     {{ csrf_field() }}
     {{ method_field('post') }}
 
@@ -61,6 +61,15 @@
     </div>
     
     <p>
-        <button type="submit" class="btn btn-primary">@gt('Wyślij')</button>
+        <button class="btn btn-primary g-recaptcha" data-sitekey="{{config('services.recaptcha.key')}}"
+                data-callback='onSubmit'
+                data-action='submit'>@gt('Wyślij')</button>
     </p>
 </form>
+@section('js')
+<script>
+    function onSubmit(token) {
+        document.getElementById("contact-form").submit();
+    }
+</script>
+@endsection

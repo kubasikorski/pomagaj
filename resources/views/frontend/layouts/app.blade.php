@@ -18,6 +18,7 @@
           integrity="sha384-5SOiIsAziJl6AWe0HWRKTXlfcSHKmYV4RBF18PPJ173Kzn7jzMyFuTtk8JA7QQG1" crossorigin="anonymous">
     <link href="{{ mix('frontend/css/styles.css') }}" rel="stylesheet">
     <script async src="https://www.googletagmanager.com/gtag/js?id=UA-119871045-1"></script>
+    <script src="https://www.google.com/recaptcha/api.js"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
 
