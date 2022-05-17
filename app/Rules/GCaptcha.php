@@ -33,10 +33,7 @@ class GCaptcha implements Rule
         $response = curl_exec($ch);
         curl_close($ch);
         $result = json_decode($response, true);
-        if ($result['success'] == true) {
-            return true;
-        }
-        return false;
+        return $result['success'];
         //
     }
 
@@ -47,6 +44,6 @@ class GCaptcha implements Rule
      */
     public function message()
     {
-        return 'The validation error message.';
+        return 'Wystąpił błąd weryfikacji Captcha!';
     }
 }
