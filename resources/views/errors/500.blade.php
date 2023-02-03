@@ -7,7 +7,11 @@
         @lang('error.whoops')
     </div>
     <div class="sub-header">
+        @if($exception->getMessage())
+        <br>Error message: {{ $exception->getMessage() }}
+        @else
         @lang('error.we_have_a_problem')
+        @endif
     </div>
     <hr>
     <div class="context primary-text-color">

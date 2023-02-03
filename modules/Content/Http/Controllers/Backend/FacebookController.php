@@ -304,6 +304,9 @@ class FacebookController extends Controller
         $result = curl_exec($ch);
         curl_close($ch);
         $obj = json_decode($result);
+        if(isset($obj->error)){
+            abort(500,$obj->error->message);
+        }
         return $obj;
     }
 
