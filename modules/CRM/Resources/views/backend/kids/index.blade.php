@@ -30,6 +30,7 @@
                             <th>@gt('Numer księgowy')</th>
                             <th>@gt('Opiekun')</th>
                             <th>@gt('Saldo')</th>
+                            <th>@gt('Status')</th>
                             <th class="action">@gt('Akcje')</th>
                         </tr>
                         </thead>
@@ -42,6 +43,7 @@
                                 <td>{{ $v->accountant_number }}</td>
                                 <td>{{ $v->legal_guardian_name }}<br>{{$v->legal_guardian_phone}}</td>
                                 <td> {{$v->balance}}</td>
+                                <td> {{$v->is_visible}}</td>
                                 <td class="action">
                                     @grant('crm-kids-index')
                                     <a href="{{ route('backend.crm.kids.show', $v->id) }}"
@@ -92,7 +94,7 @@
                 stateSave: true,
                 "order": [[1, "asc"]],
                 "columnDefs": [
-                    {"orderable": false, "targets": [6]},
+                    {"orderable": false, "targets": [7]},
                     {
                         "type": "polish",
                         "targets": [1, 2]
