@@ -19,6 +19,9 @@ use Modules\Content\Entities\ContentFiles;
  */
 class FacebookController extends Controller
 {
+
+    const APIV = 'v16.0';
+
     public function __construct(Request $request)
     {
         $this->fb = $this->createFB();
@@ -45,7 +48,7 @@ class FacebookController extends Controller
         ]);
 
         $fbPost = $this->getFBPost($request->get('fb_id'));
-        //dd($fbPost);
+//        dd($fbPost);
         if ($fbPost && isset($fbPost->id)) {
 
             $newsEntity = $this->createNewsEntity($request->get('group_id'), $fbPost);
@@ -256,7 +259,7 @@ class FacebookController extends Controller
 
     public function getFBPost($post_id)
     {
-        $url = 'https://graph.facebook.com/v10.0/' . $post_id . '/?fields=id,created_time,message,attachments&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/'.self::APIV.'/' . $post_id . '/?fields=id,created_time,message,attachments&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -269,7 +272,7 @@ class FacebookController extends Controller
 
     public function getFBVideo($videoid)
     {
-        $url = 'https://graph.facebook.com/v10.0/' . $videoid . '/?fields=source&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/'.self::APIV.'/' . $videoid . '/?fields=source&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -282,7 +285,7 @@ class FacebookController extends Controller
 
     public function getFBImage($imageid)
     {
-        $url = 'https://graph.facebook.com/v10.0/' . $imageid . '/?fields=images&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/'.self::APIV.'/' . $imageid . '/?fields=images&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -296,7 +299,7 @@ class FacebookController extends Controller
 
     public function getFBFeed()
     {
-        $url = 'https://graph.facebook.com/v10.0/' . \Config::get('fb.fanpage_id') . '/feed?fields=id,created_time,message,attachments{media}&access_token=' . \Config::get('fb.token');
+        $url = 'https://graph.facebook.com/'.self::APIV.'/' . \Config::get('fb.fanpage_id') . '/feed?fields=id,created_time,message,attachments{media}&access_token=' . \Config::get('fb.token');
         $ch = curl_init();
         curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -336,7 +339,7 @@ class FacebookController extends Controller
         return new \Facebook\Facebook([
             'app_id' => \Config::get('fb.app_id'),
             'app_secret' => \Config::get('fb.app_secret'),
-            'default_graph_version' => 'v10.0',
+            'default_graph_version' => self::APIV,
             'default_access_token' => \Config::get('fb.token'),
         ]);
     }

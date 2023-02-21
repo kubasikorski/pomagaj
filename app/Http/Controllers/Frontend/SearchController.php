@@ -20,7 +20,8 @@ class SearchController extends Controller
     public function __invoke($lang = 'pl')
     {
         $this->request->session()->put('searchValue', $this->request->get('search'));
-        return back();
+        $url = parse_url(back()->getTargetUrl());
+        return redirect($url['path']);
     }
 
 
