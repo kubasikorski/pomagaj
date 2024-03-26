@@ -5,7 +5,8 @@
 @section('buttons')
     <a href="{{ route('backend.content.news.create') }}" class="btn btn-success"><i class="fa fa-plus"></i> @gt('Dodaj
         wpis')</a>
-    <a href="{{ route('backend.content.news.create-fb') }}" class="btn btn-success"><i class="fa fa-facebook"></i> @gt('Utwórz z FB')</a>
+    <a href="{{ route('backend.content.news.create-fb') }}" class="btn btn-primary"><i class="fa fa-facebook"></i> @gt('Utwórz z FB')</a>
+    <a href="{{ route('backend.content.news.fb-token') }}" class="btn btn-default"><i class="fa fa-facebook"></i> @gt('Token FB')</a>
 @endsection
 
 @section('content')

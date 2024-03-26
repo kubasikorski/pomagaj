@@ -13,6 +13,8 @@ Route::group([
     Route::get('news/publish-fb/{id}', 'FacebookController@publishFB')->name('news.publish-fb');
     Route::get('news/filter', 'NewsController@filterReset')->name('news.filter');
     Route::get('news/create-fb', 'FacebookController@create')->name('news.create-fb');
+    Route::get('news/fb-token', 'FacebookTokenController@index')->name('news.fb-token');
+    Route::post('news/fb-token', 'FacebookTokenController@store')->name('news.fb-token.store');
     Route::post('news/store-fb', 'FacebookController@store')->name('news.store-fb');
     Route::resource('news', 'NewsController');
     Route::post('news/filter', 'NewsController@filterSet')->name('news.filter');
