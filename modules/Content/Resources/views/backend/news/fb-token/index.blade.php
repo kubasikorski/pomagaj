@@ -49,7 +49,6 @@
                         <label for="content">@gt('accessToken')</label>
                         <textarea class="form-control" disabled id="fb_accessToken"></textarea>
                     </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -68,6 +67,7 @@
                 $('#fb_userid').val(uid)
                 $('#fb_accessToken').val(accessToken)
             }
+
             $.ajaxSetup({cache: true});
             $.getScript('https://connect.facebook.net/en_US/sdk.js', function () {
                 FB.init({
