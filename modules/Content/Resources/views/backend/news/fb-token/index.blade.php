@@ -30,7 +30,10 @@
                 <button type="submit" class="btn btn-primary">@gt('Zapisz zmiany')</button>
             </div>
         </div>
-
+    </form>
+    <form action="{{ route('backend.content.news.fb-token.create') }}" method="post">
+        {{ csrf_field() }}
+        {{ method_field('post') }}
         <div class="panel panel-mms">
             <div class="panel-heading">
                 <h3 class="panel-title">@gt('Fb login')</h3>
@@ -39,21 +42,24 @@
                 <div id="fb">
                     <div class="form-group">
                         <label for="content">@gt('fb_appid')</label>
-                        <textarea class="form-control" disabled id="fb_appid"></textarea>
+                        <textarea class="form-control" name="fb_appid" readonly id="fb_appid"></textarea>
                     </div>
                     <div class="form-group">
                         <label for="content">@gt('fb_userid')</label>
-                        <textarea class="form-control" disabled id="fb_userid"></textarea>
+                        <textarea class="form-control" name="fb_userid" readonly id="fb_userid"></textarea>
                     </div>
                     <div class="form-group">
                         <label for="content">@gt('accessToken')</label>
-                        <textarea class="form-control" disabled id="fb_accessToken"></textarea>
+                        <textarea class="form-control" name="fb_accessToken" readonly id="fb_accessToken"></textarea>
                     </div>
                 </div>
             </div>
+            <div class="panel-footer">
+                <button type="submit" class="btn btn-primary">@gt('Wygeneruj page token')</button>
+            </div>
         </div>
-
     </form>
+
 @endsection
 
 @section('js')
