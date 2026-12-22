@@ -84,6 +84,28 @@ class ImportController extends Controller
         return redirect(route('backend.crm.transactions.import.index'));
     }
 
+    /**
+     * Ręczna zmiana statusu potwierdzenia importu przez operatora.
+     *
+     * @param Request $request
+     * @param $file
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function setConfirmation(Request $request, $file)
+    {
+        $this->grant('crm-transactions-import');
+        $this->validate($request, [
+            'is_confirmed' => 'required|in:0,1',
+        ]);
+
+        $model = ImportList::where('storage_file_name', $file)->firstOrFail();
+        $model->is_confirmed = (bool) $request->input('is_confirmed');
+        $model->save();
+
+        alert('Status potwierdzenia został zapisany.', 'success');
+        return redirect(route('backend.crm.transactions.import.confirm', $model->storage_file_name));
+    }
+
     public function revert($file)
     {
         $this->grant('crm-transactions-import');

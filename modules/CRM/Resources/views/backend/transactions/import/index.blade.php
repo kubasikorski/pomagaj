@@ -64,7 +64,13 @@
                             </td>
                             <td>{{$item->import_date}}</td>
                             <td>{{$item->is_processed}}</td>
-                            <td>{{$item->is_confirmed}}</td>
+                            <td>
+                                @if($item->is_confirmed)
+                                    <span class="label label-success">@gt('Tak')</span>
+                                @else
+                                    <span class="label label-default">@gt('Nie')</span>
+                                @endif
+                            </td>
                             <td>@if($item->import_hash !=null)<a class="btn btn-primary"
                                                                  href="{{route('backend.crm.transactions.import.confirm',[$item->storage_file_name])}}">Zobacz
                                     zawartość</a>@endif

@@ -88,6 +88,25 @@
                     &nbsp;|&nbsp; @gt('Różnica'): <strong>{{ $expectedCount - $importedCount }}</strong>
                 @endif
             </p>
+
+            <hr>
+
+            {{-- Ręczna zmiana statusu potwierdzenia przez operatora --}}
+            <form action="{{ route('backend.crm.transactions.import.confirmation', [$file]) }}" method="post"
+                  class="form-inline">
+                {{ csrf_field() }}
+                <div class="form-group">
+                    <label for="is_confirmed">@gt('Status potwierdzenia'):</label>
+                    <select name="is_confirmed" id="is_confirmed" class="form-control">
+                        <option value="1" @if($model->is_confirmed) selected @endif>@gt('Potwierdzony')</option>
+                        <option value="0" @if(!$model->is_confirmed) selected @endif>@gt('Niepotwierdzony')</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">@gt('Zapisz status')</button>
+                <span class="label label-{{ $model->is_confirmed ? 'success' : 'default' }}">
+                    @gt('Aktualnie'): {{ $model->is_confirmed ? gt('potwierdzony') : gt('niepotwierdzony') }}
+                </span>
+            </form>
         </div>
     </div>
 

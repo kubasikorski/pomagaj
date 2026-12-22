@@ -55,6 +55,7 @@ Route::group([
     Route::get('transactions/import/revert/{file}', 'Transactions\ImportController@revert')->name('transactions.import.revert');
     Route::post('transactions/import/upload', 'Transactions\ImportController@upload')->name('transactions.import.upload');
     Route::post('transactions/import/make/{file}', 'Transactions\ImportController@make')->name('transactions.import.make');
+    Route::post('transactions/import/confirmation/{file}', 'Transactions\ImportController@setConfirmation')->name('transactions.import.confirmation');
     //
     Route::get('transactions/list/index', 'Transactions\ListController@index')->name('transactions.list.index');
     Route::get('transactions/list/xls', 'Transactions\ListController@xlsExport')->name('transactions.list.xls');
