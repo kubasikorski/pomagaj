@@ -21,69 +21,123 @@
 
 @section('content')
 
-    @if(isset($transactions) && count($transactions)>0)
-        <div class="panel panel-mms">
-            <div class="panel-heading">
-                <h3 class="panel-title">@gt('Zaimportowane dane')</h3>
-            </div>
-            <div class="panel-body">
-                <table class="table table-bordered table-responsive">
-                    <thead>
-                    <tr>
-                        <th>Data operacji</th>
-                        <th>Podopieczny</th>
-                        <th>Dowód księgowy</th>
-                        <th>Wpłata</th>
-                        <th>Wypłata</th>
-                        <th>Tytułem</th>
-                        <th>Kontrahent</th>
-                        <th>Kategoria</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($transactions as $key=>$item)
-                        <tr>
-                            <td>{{$item->data_operacji}}</td>
-                            <td>@if(isset($item->kid))<a
-                                        href="{{ route('backend.crm.kids.show', $item->kid->id) }}">{{$item->kid->name}} {{$item->kid->surname}}</a> @else
-                                    ? @endif</td>
-                            <td>{{$item->dowod_ksiegowy}}</td>
-                            <td>{{$item->wplata}}</td>
-                            <td>{{$item->wyplata}}</td>
-                            <td>{{$item->tytulem}}</td>
-                            <td>{{$item->kontrahent}}</td>
-                            <td>{{$item->kategoria}}</td>
-                        </tr>
-                    @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    @endif
-
-    <div class="panel panel-mms">
-
+    {{-- Panel statusu: porównanie liczby wierszy z pliku z liczbą zaimportowanych transakcji --}}
+    @php
+        if ($model->is_processed == '0') {
+            $statusClass = 'info';
+            $statusText = gt('Plik nie został jeszcze zaimportowany.');
+        } elseif ($importedCount == $expectedCount) {
+            $statusClass = 'success';
+            $statusText = gt('Liczba zaimportowanych wierszy zgadza się z liczbą wierszy w pliku.');
+        } else {
+            $statusClass = 'danger';
+            $statusText = gt('Liczba zaimportowanych wierszy NIE zgadza się z liczbą wierszy w pliku!');
+        }
+    @endphp
+    <div class="panel panel-{{ $statusClass }}">
         <div class="panel-heading">
-            <h3 class="panel-title">@gt('Potwierdź import danych')</h3>
+            <h3 class="panel-title">@gt('Status importu')</h3>
         </div>
         <div class="panel-body">
-            @if(!empty($data) && is_array($data[0] ?? null) && count($data[0]) >= 15)
-                <table class="table table-bordered table-responsive">
-                    @foreach($data as $key => $row)
-                        @if(is_array($row) && ($row[0] ?? '') != '')
-                            <tr>
-                                @for($i = 0; $i < 15; $i++)
-                                    <td>{{ $row[$i] ?? '' }}</td>
-                                @endfor
-                            </tr>
-                        @endif
-                    @endforeach
-                </table>
-            @else
-                <p>@gt('Nieprawidłowy format danych!')</p>
-            @endif
+            <p><strong>{{ $statusText }}</strong></p>
+            <p>
+                @gt('Wiersze w pliku (do importu)'): <strong>{{ $expectedCount }}</strong>
+                &nbsp;|&nbsp;
+                @gt('Zaimportowane transakcje'): <strong>{{ $importedCount }}</strong>
+                @if($model->is_processed != '0' && $importedCount != $expectedCount)
+                    &nbsp;|&nbsp; @gt('Różnica'): <strong>{{ $expectedCount - $importedCount }}</strong>
+                @endif
+            </p>
         </div>
     </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="panel panel-mms">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Potwierdź import danych') ({{ $expectedCount }})</h3>
+                </div>
+                <div class="panel-body import-scroll">
+                    @if(!empty($data) && is_array($data[0] ?? null) && count($data[0]) >= 15)
+                        <table class="table table-bordered table-condensed">
+                            @foreach($data as $key => $row)
+                                @if(is_array($row) && ($row[0] ?? '') != '')
+                                    <tr>
+                                        @for($i = 0; $i < 15; $i++)
+                                            <td>{{ $row[$i] ?? '' }}</td>
+                                        @endfor
+                                    </tr>
+                                @endif
+                            @endforeach
+                        </table>
+                    @else
+                        <p>@gt('Nieprawidłowy format danych!')</p>
+                    @endif
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel panel-mms">
+                <div class="panel-heading">
+                    <h3 class="panel-title">@gt('Zaimportowane dane') ({{ $importedCount }})</h3>
+                </div>
+                <div class="panel-body import-scroll">
+                    @if($importedCount > 0)
+                        <table class="table table-bordered table-condensed">
+                            <thead>
+                            <tr>
+                                <th>Data operacji</th>
+                                <th>Podopieczny</th>
+                                <th>Dowód księgowy</th>
+                                <th>Wpłata</th>
+                                <th>Wypłata</th>
+                                <th>Tytułem</th>
+                                <th>Kontrahent</th>
+                                <th>Kategoria</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($transactions as $transaction)
+                                <tr>
+                                    <td>{{ $transaction->data_operacji }}</td>
+                                    <td>@if(isset($transaction->kid))<a
+                                                href="{{ route('backend.crm.kids.show', $transaction->kid->id) }}">{{ $transaction->kid->name }} {{ $transaction->kid->surname }}</a>@else
+                                            ? @endif</td>
+                                    <td>{{ $transaction->dowod_ksiegowy }}</td>
+                                    <td>{{ $transaction->wplata }}</td>
+                                    <td>{{ $transaction->wyplata }}</td>
+                                    <td>{{ $transaction->tytulem }}</td>
+                                    <td>{{ $transaction->kontrahent }}</td>
+                                    <td>{{ $transaction->kategoria }}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    @else
+                        <p>@gt('Brak zaimportowanych transakcji.')</p>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .import-scroll {
+            max-height: 600px;
+            overflow: auto;
+        }
+        .import-scroll table {
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+        .import-scroll thead th {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 1;
+        }
+    </style>
 @endsection
 
 @section('js')

@@ -49,12 +49,25 @@ class ImportController extends Controller
     public function confirm($file)
     {
         $this->grant('crm-transactions-import');
-        $model = ImportList::where('storage_file_name', $file)->first();
+        $model = ImportList::where('storage_file_name', $file)->firstOrFail();
+        $data = $this->readXLS($file);
+        $transactions = Transactions::where('import_id', $model->id)->get();
+
+        // Te same kryteria co w make(): pomijamy nagłówek i wiersze bez numeru podopiecznego
+        $expectedCount = 0;
+        foreach ($data as $key => $item) {
+            if ($key > 0 && is_array($item) && ($item[13] ?? '') != '') {
+                $expectedCount++;
+            }
+        }
+
         return view('crm::backend.transactions.import.confirm', [
             'file' => $file,
-            'data' => $this->readXLS($file),
+            'data' => $data,
             'model' => $model,
-            'transactions' => Transactions::where('import_id', $model->id)->get()
+            'transactions' => $transactions,
+            'expectedCount' => $expectedCount,
+            'importedCount' => $transactions->count(),
         ]);
     }
 
