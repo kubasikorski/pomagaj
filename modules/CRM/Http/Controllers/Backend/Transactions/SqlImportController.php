@@ -19,10 +19,10 @@ class SqlImportController extends Controller
      */
     public function import()
     {
-        \Artisan::call("crm:import:transactions");
-
+//        \Artisan::call("crm:import:transactions");
+        alert('Import starej bazy niedostępny!', 'danger');
         //
-        alert('Import został wykonany!', 'success');
+//        alert('Import został wykonany!', 'success');
         return redirect(route('backend.crm.transactions.import.index'));
     }
 

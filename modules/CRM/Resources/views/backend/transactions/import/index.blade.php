@@ -49,7 +49,8 @@
                         <th>
                             Data przesłania
                         </th>
-                        <th>Status</th>
+                        <th>Przetworzony</th>
+                        <th>Status potwierdzenia</th>
                         <th>
                             Akcje
                         </th>
@@ -63,6 +64,7 @@
                             </td>
                             <td>{{$item->import_date}}</td>
                             <td>{{$item->is_processed}}</td>
+                            <td>{{$item->is_confirmed}}</td>
                             <td>@if($item->import_hash !=null)<a class="btn btn-primary"
                                                                  href="{{route('backend.crm.transactions.import.confirm',[$item->storage_file_name])}}">Zobacz
                                     zawartość</a>@endif
