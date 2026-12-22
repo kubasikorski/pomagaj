@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Modules\Content\Http\Controllers\Frontend\TreeController;
 use Modules\Content\Http\Controllers\Frontend\SidebarController;
+use Modules\CRM\Entities\ImportList;
 
 /**
  * Class LoginController
@@ -25,7 +26,9 @@ class LoginController extends Controller
     |
     */
 
-    use AuthenticatesUsers;
+    use AuthenticatesUsers {
+        login as traitLogin;
+    }
 
     /**
      * Where to redirect users after login.
@@ -112,16 +115,66 @@ class LoginController extends Controller
      */
     public function showLoginForm()
     {
+        if (self::hasUnconfirmedImports()) {
+            return self::maintenanceView();
+        }
+
+        return self::display('frontend.auth.login', self::pageData());
+    }
+
+    /**
+     * Ekran "trwa aktualizacja subkont" - używany też przez middleware ImportMaintenance.
+     *
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public static function maintenanceView()
+    {
+        return self::display('frontend.auth.maintenance', self::pageData());
+    }
+
+    /**
+     * Wspólne dane strony logowania (węzeł 27).
+     *
+     * @return array
+     */
+    protected static function pageData()
+    {
         $node = TreeController::getNode(27);
-        $breadcrumbs = TreeController::getBreadcrumbs($node);
         $SidebarController = new SidebarController();
-        return self::display('frontend.auth.login', [
+
+        return [
             'node' => $node,
-            'breadcrumbs' => $breadcrumbs,
+            'breadcrumbs' => TreeController::getBreadcrumbs($node),
             'content' => TreeController::getContent($node, null),
             'sidebar' => $SidebarController->getSidebar(),
             'top' => TreeController::getTop()
-        ]);
+        ];
+    }
 
+    /**
+     * Blokada logowania również dla POST /login (żeby nie dało się obejść ekranu).
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse|\Symfony\Component\HttpFoundation\Response
+     */
+    public function login(Request $request)
+    {
+        if (self::hasUnconfirmedImports()) {
+            return redirect(route('frontend.login', ['pl']));
+        }
+
+        return $this->traitLogin($request);
+    }
+
+    /**
+     * Czy istnieje jakikolwiek import transakcji niepotwierdzony przez operatora.
+     *
+     * @return bool
+     */
+    public static function hasUnconfirmedImports()
+    {
+        return ImportList::where(function ($query) {
+            $query->where('is_confirmed', false)->orWhereNull('is_confirmed');
+        })->exists();
     }
 }

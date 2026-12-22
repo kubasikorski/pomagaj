@@ -60,5 +60,6 @@ class Kernel extends HttpKernel
 
         'frontend.domain' => \App\Http\Middleware\Frontend\Domain::class,
         'frontend.locale' => \App\Http\Middleware\Frontend\Locale::class,
+        'frontend.import-maintenance' => \App\Http\Middleware\Frontend\ImportMaintenance::class,
     ];
 }

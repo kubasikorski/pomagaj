@@ -4,7 +4,7 @@ Route::group([
     'prefix'     => '{lang}/parent-area',
     'as'         => 'frontend.parent-area.',
 ], function() {
-    Route::middleware(['auth:frontend'])->group(function () {
+    Route::middleware(['auth:frontend', 'frontend.import-maintenance'])->group(function () {
         Route::get('index', 'Modules\CRM\Http\Controllers\Frontend\KidController@index')->name('index');
         Route::get('transactions', 'Modules\CRM\Http\Controllers\Frontend\KidController@transactions')->name('transactions');
         Route::get('documents', 'Modules\CRM\Http\Controllers\Frontend\KidController@documents')->name('documents');
