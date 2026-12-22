@@ -19,6 +19,41 @@
     </form>
 @endsection
 
+@section('css')
+    <style>
+        .import-columns > [class*="col-"] {
+            min-width: 0;
+        }
+        .import-panel-body {
+            padding: 0;
+        }
+        .import-panel-body > p {
+            padding: 15px;
+            margin: 0;
+        }
+        .import-scroll {
+            display: block;
+            width: 100%;
+            max-height: 60vh;
+            overflow: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        .import-scroll > table {
+            width: auto !important;
+            min-width: 100%;
+            max-width: none !important;
+            white-space: nowrap;
+            margin-bottom: 0;
+        }
+        .import-scroll thead th {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            z-index: 1;
+        }
+    </style>
+@endsection
+
 @section('content')
 
     {{-- Panel statusu: porównanie liczby wierszy z pliku z liczbą zaimportowanych transakcji --}}
@@ -51,14 +86,15 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row import-columns">
         <div class="col-md-6">
             <div class="panel panel-mms">
                 <div class="panel-heading">
                     <h3 class="panel-title">@gt('Potwierdź import danych') ({{ $expectedCount }})</h3>
                 </div>
-                <div class="panel-body import-scroll">
+                <div class="panel-body import-panel-body">
                     @if(!empty($data) && is_array($data[0] ?? null) && count($data[0]) >= 15)
+                        <div class="import-scroll">
                         <table class="table table-bordered table-condensed">
                             @foreach($data as $key => $row)
                                 @if(is_array($row) && ($row[0] ?? '') != '')
@@ -70,6 +106,7 @@
                                 @endif
                             @endforeach
                         </table>
+                        </div>
                     @else
                         <p>@gt('Nieprawidłowy format danych!')</p>
                     @endif
@@ -82,8 +119,9 @@
                 <div class="panel-heading">
                     <h3 class="panel-title">@gt('Zaimportowane dane') ({{ $importedCount }})</h3>
                 </div>
-                <div class="panel-body import-scroll">
+                <div class="panel-body import-panel-body">
                     @if($importedCount > 0)
+                        <div class="import-scroll">
                         <table class="table table-bordered table-condensed">
                             <thead>
                             <tr>
@@ -114,6 +152,7 @@
                             @endforeach
                             </tbody>
                         </table>
+                        </div>
                     @else
                         <p>@gt('Brak zaimportowanych transakcji.')</p>
                     @endif
@@ -122,22 +161,6 @@
         </div>
     </div>
 
-    <style>
-        .import-scroll {
-            max-height: 600px;
-            overflow: auto;
-        }
-        .import-scroll table {
-            white-space: nowrap;
-            margin-bottom: 0;
-        }
-        .import-scroll thead th {
-            position: sticky;
-            top: 0;
-            background: #fff;
-            z-index: 1;
-        }
-    </style>
 @endsection
 
 @section('js')
