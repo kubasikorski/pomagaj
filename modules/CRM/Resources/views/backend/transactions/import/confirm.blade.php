@@ -44,12 +44,17 @@
             max-width: none !important;
             white-space: nowrap;
             margin-bottom: 0;
+            /* przy border-collapse: collapse ramki sticky nagłówka "odjeżdżają" */
+            border-collapse: separate;
+            border-spacing: 0;
         }
         .import-scroll thead th {
+            position: -webkit-sticky;
             position: sticky;
             top: 0;
-            background: #fff;
-            z-index: 1;
+            z-index: 2;
+            background: #f5f5f5;
+            box-shadow: inset 0 -2px 0 #ddd;
         }
     </style>
 @endsection
@@ -96,7 +101,15 @@
                     @if(!empty($data) && is_array($data[0] ?? null) && count($data[0]) >= 15)
                         <div class="import-scroll">
                         <table class="table table-bordered table-condensed">
-                            @foreach($data as $key => $row)
+                            <thead>
+                            <tr>
+                                @for($i = 0; $i < 15; $i++)
+                                    <th>{{ $data[0][$i] ?? '' }}</th>
+                                @endfor
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach(array_slice($data, 1) as $row)
                                 @if(is_array($row) && ($row[0] ?? '') != '')
                                     <tr>
                                         @for($i = 0; $i < 15; $i++)
@@ -105,6 +118,7 @@
                                     </tr>
                                 @endif
                             @endforeach
+                            </tbody>
                         </table>
                         </div>
                     @else
